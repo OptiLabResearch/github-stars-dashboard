@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - codex/github-stars-dashboard
   schedule:
     - cron: "0 4 * * *"   # daily at 04:00 UTC
   workflow_dispatch:        # allow manual trigger
