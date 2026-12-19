@@ -10,10 +10,10 @@ export interface Repository {
   archived: boolean;
   fork: boolean;
   default_branch: string;
-  pushed_at: string;
-  updated_at: string;
-  starred_at: string;
-  days_since_push: number;
+  pushed_at: string | null;
+  updated_at: string | null;
+  starred_at: string | null;
+  days_since_push: number | null;
   recent_star: boolean;
   recent_activity: boolean;
   stale: boolean;
@@ -39,7 +39,7 @@ export interface Repository {
   llm_summary: string | null;
   llm_watch_note: string | null;
   llm_model: string | null;
-  llm_status: 'ok' | 'failed' | null;
+  llm_status: 'ok' | 'failed' | 'fallback' | null;
   llm_enriched_at: string | null;
   llm_content_hash: string | null;
 }

@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => ({
     react(),
     tailwindcss()
   ],
-  base: mode === 'production' ? '/starboard/' : '/',
+  base: mode === 'production' ? '/github-stars-dashboard/' : '/',
   test: {
     globals: true,
     environment: 'jsdom',

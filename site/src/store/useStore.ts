@@ -109,7 +109,7 @@ export const useStore = create<AppState>()(
       clearSelection: () => set({ selectedRepos: [] }),
     }),
     {
-      name: 'starboard-storage',
+      name: 'github-stars-dashboard-storage',
       partialize: (state) => ({ preferences: state.preferences }),
     }
   )

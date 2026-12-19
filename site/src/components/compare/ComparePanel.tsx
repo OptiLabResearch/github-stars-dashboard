@@ -25,7 +25,7 @@ export function ComparePanel() {
     const totals = selectedData.reduce(
       (acc, repo) => ({
         stars: acc.stars + repo.stargazers_count,
-        age: acc.age + repo.days_since_push,
+        age: acc.age + (repo.days_since_push ?? 365),
         watch: acc.watch + Number(repo.watch_candidate),
         cleanup: acc.cleanup + Number(repo.cleanup_candidate),
       }),
@@ -130,7 +130,7 @@ export function ComparePanel() {
                       <div className="bg-[var(--color-gh-bg)] p-2 rounded flex flex-col">
                         <span className="text-xs text-[var(--color-gh-muted)] uppercase tracking-wider mb-1">Activity</span>
                         <span className="font-semibold text-[var(--color-gh-strong)] flex items-center gap-1">
-                          <Activity className="w-3 h-3 text-green-400" /> {repo.days_since_push}d ago
+                          <Activity className="w-3 h-3 text-green-400" /> {repo.days_since_push === null ? 'Unknown' : `${repo.days_since_push}d ago`}
                         </span>
                       </div>
                     </div>

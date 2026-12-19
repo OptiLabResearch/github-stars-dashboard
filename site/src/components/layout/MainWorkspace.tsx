@@ -9,6 +9,7 @@ import { getVisibleRepos } from '../../lib/repoSelectors';
 import { StatsStrip } from './StatsStrip';
 import { TopicCloud } from './TopicCloud';
 import { ExportButton } from './ExportButton';
+import { ListSyncPlanButton } from './ListSyncPlanButton';
 import { RepoDetailModal } from './RepoDetailModal';
 import { AnalyticsWorkspace } from '../analytics/AnalyticsWorkspace';
 
@@ -82,8 +83,9 @@ export function MainWorkspace({ isLoading }: { isLoading: boolean }) {
           <div className="flex-1 flex flex-col gap-4 min-h-0">
             <div className="flex flex-col gap-3">
               <StatsStrip repos={visibleRepos} />
-              <div className="flex justify-end">
+                <div className="flex flex-wrap justify-end gap-2">
                 <ExportButton repos={visibleRepos} viewMode={viewMode} />
+                  <ListSyncPlanButton repos={visibleRepos} />
               </div>
             </div>
             <TopicCloud

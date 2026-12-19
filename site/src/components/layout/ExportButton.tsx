@@ -50,7 +50,7 @@ function timestamp(): string {
 }
 
 function buildExportName(viewMode: ViewMode, extension: 'json' | 'csv'): string {
-  return `starboard-${viewMode}-${timestamp()}.${extension}`;
+  return `github-stars-dashboard-${viewMode}-${timestamp()}.${extension}`;
 }
 
 export function ExportButton({ repos, viewMode }: ExportButtonProps) {

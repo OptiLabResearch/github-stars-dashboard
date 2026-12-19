@@ -141,7 +141,7 @@ export function RepoDetailModal({ repo, isOpen, onClose }: RepoDetailModalProps)
               <div className="bg-[var(--color-gh-bg)] rounded p-3"><span className="text-[var(--color-gh-muted)] block text-xs">Language</span>{repo.language || 'Unknown'}</div>
               <div className="bg-[var(--color-gh-bg)] rounded p-3"><span className="text-[var(--color-gh-muted)] block text-xs">Stars</span>{repo.stargazers_count.toLocaleString()}</div>
               <div className="bg-[var(--color-gh-bg)] rounded p-3"><span className="text-[var(--color-gh-muted)] block text-xs">Forks</span>{repo.forks_count.toLocaleString()}</div>
-              <div className="bg-[var(--color-gh-bg)] rounded p-3"><span className="text-[var(--color-gh-muted)] block text-xs">Days Since Push</span>{repo.days_since_push}</div>
+              <div className="bg-[var(--color-gh-bg)] rounded p-3"><span className="text-[var(--color-gh-muted)] block text-xs">Days Since Push</span>{repo.days_since_push ?? 'Unknown'}</div>
             </div>
           </section>
 

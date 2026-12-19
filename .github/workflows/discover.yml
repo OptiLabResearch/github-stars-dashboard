@@ -1,14 +1,19 @@
-name: Rebuild Discovery
+name: Rebuild Discovery Suggestions
 
 on:
   workflow_dispatch:  # manual trigger only
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   discover:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
 
     steps:
       - name: Checkout
@@ -26,7 +31,7 @@ jobs:
 
       - name: Build discovery suggestions
         env:
-          GH_STARS_PAT: ${{ secrets.GH_STARS_PAT }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/discover_similar.py
 
       - name: Commit updated discovery data
@@ -37,3 +42,24 @@ jobs:
           git diff --cached --quiet || git commit -m "chore: rebuild discovery suggestions [skip ci]"
           git pull --rebase
           git push
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build site
+        run: |
+          python scripts/build_site.py
+          cd site
+          npm ci
+          npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: site/dist/
+
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v5

@@ -9,10 +9,12 @@ export function StatsStrip({ repos }: StatsStripProps) {
   const visibleCount = repos.length;
   const watchCount = repos.filter((repo) => repo.watch_candidate).length;
   const cleanupCount = repos.filter((repo) => repo.cleanup_candidate).length;
-  const avgDaysSincePush =
-    repos.length === 0
-      ? 0
-      : Math.round(repos.reduce((acc, repo) => acc + repo.days_since_push, 0) / repos.length);
+  const knownPushAges = repos
+    .map((repo) => repo.days_since_push)
+    .filter((age): age is number => age !== null);
+  const avgDaysSincePush = knownPushAges.length === 0
+    ? null
+    : Math.round(knownPushAges.reduce((acc, age) => acc + age, 0) / knownPushAges.length);
 
   const items = [
     {
@@ -35,7 +37,7 @@ export function StatsStrip({ repos }: StatsStripProps) {
     },
     {
       label: 'Avg Push Age',
-      value: `${avgDaysSincePush}d`,
+      value: avgDaysSincePush === null ? '—' : `${avgDaysSincePush}d`,
       icon: Activity,
       accent: 'text-[var(--color-gh-strong)]',
     },

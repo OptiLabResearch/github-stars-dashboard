@@ -29,7 +29,7 @@ export function TopNavigationBar() {
           {/* Brand */}
           <div className="flex items-center gap-2">
             <GitMerge className="w-6 h-6 text-[var(--color-gh-strong)]" />
-            <span className="font-bold text-lg tracking-tight text-[var(--color-gh-strong)] hidden sm:block">Starboard</span>
+            <span className="font-bold text-lg tracking-tight text-[var(--color-gh-strong)] hidden sm:block">Star Library</span>
           </div>
 
           {/* Nav Tabs */}
