@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 
 # These imports FAIL until Task 1 creates the functions (RED state).
-from fetch_stars import content_hash, _should_preserve_llm
+from fetch_stars import content_hash, _should_preserve_llm, starred_repositories_url
 
 
 class TestContentHash:
@@ -27,6 +27,12 @@ class TestContentHash:
         repo1 = {"description": "A CLI tool", "topics": ["cli"], "language": "Go", "archived": False}
         repo2 = {"description": "A CLI tool", "topics": ["cli"], "language": "Go", "archived": False}
         assert content_hash(repo1) == content_hash(repo2)
+
+
+def test_stars_url_uses_configured_public_user_endpoint():
+    url = starred_repositories_url("OptiLabResearch")
+    assert url == "https://api.github.com/users/OptiLabResearch/starred?per_page=100&direction=desc"
+    assert "/user/starred" not in url
 
     def test_different_description_different_hash(self):
         repo1 = {"description": "Old description", "topics": [], "language": "Python", "archived": False}

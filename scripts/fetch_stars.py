@@ -1,8 +1,8 @@
 """
-fetch_stars.py – Fetch all starred repositories for the authenticated GitHub user.
+fetch_stars.py – Fetch public starred repositories for a configured GitHub user.
 
 Writes data/stars.json as the canonical source of truth.
-Includes public, private, and internal repos accessible to the token.
+Uses the public user endpoint so this workflow never needs a personal access token.
 """
 
 import base64
@@ -15,6 +15,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 import requests
 
@@ -65,9 +66,9 @@ def _should_preserve_llm(fresh_hash: str, stored: dict, max_age_days: int = 30) 
 
 
 def get_token() -> str:
-    token = os.environ.get("GH_STARS_PAT") or os.environ.get("GITHUB_TOKEN", "")
+    token = os.environ.get("GITHUB_TOKEN", "")
     if not token:
-        print("ERROR: GH_STARS_PAT (or GITHUB_TOKEN) environment variable is not set.", file=sys.stderr)
+        print("ERROR: GITHUB_TOKEN environment variable is not set.", file=sys.stderr)
         sys.exit(1)
     return token
 
@@ -81,9 +82,14 @@ def build_headers(token: str) -> dict:
 
 
 def _accept_header_for_url(url: str) -> str:
-    if url.startswith(f"{GITHUB_API}/user/starred"):
+    if "/starred" in url:
         return "application/vnd.github.star+json"
     return "application/vnd.github+json"
+
+
+def starred_repositories_url(username: str) -> str:
+    """Return the public user-star endpoint, never the authenticated viewer endpoint."""
+    return f"{GITHUB_API}/users/{quote(username, safe='')}/starred?per_page={PER_PAGE}&direction=desc"
 
 
 def _get_with_rate_limit_retry(session: requests.Session, url: str, timeout: int) -> requests.Response:
@@ -205,6 +211,46 @@ def enrich_extended_metadata(session: requests.Session, repo: dict) -> dict:
     return repo
 
 
+def enrich_dashboard_metadata(session: requests.Session, repo: dict) -> dict:
+    """Fetch only detail fields used to explain projects and assess basic health."""
+    full_name = repo["full_name"]
+    has_transient_error = False
+
+    if len((repo.get("description") or "").strip()) < 50:
+        response = _safe_api_get(session, f"{GITHUB_API}/repos/{full_name}/readme")
+        if response.ok:
+            content_b64 = response.json().get("content", "")
+            if content_b64:
+                try:
+                    decoded = base64.b64decode("".join(content_b64.split())).decode("utf-8")
+                    repo["readme_excerpt"] = decoded[:500]
+                except (binascii.Error, UnicodeDecodeError) as exc:
+                    has_transient_error = True
+                    print(f"    WARNING: failed to decode README for {full_name}: {exc}", file=sys.stderr)
+        elif response.status_code != 404:
+            has_transient_error = True
+
+    response = _safe_api_get(session, f"{GITHUB_API}/repos/{full_name}/community/profile")
+    if response.ok:
+        data = response.json()
+        files = data.get("files", {}) or {}
+        repo["community_health"] = {
+            "score": data.get("health_percentage", 0),
+            "has_code_of_conduct": bool(files.get("code_of_conduct")),
+            "has_contributing": bool(files.get("contributing")),
+            "has_issue_template": bool(files.get("issue_template")),
+            "has_pull_request_template": bool(files.get("pull_request_template")),
+            "has_license": bool(files.get("license")),
+            "has_readme": bool(files.get("readme")),
+        }
+    elif response.status_code != 404:
+        has_transient_error = True
+
+    if not has_transient_error:
+        repo["cached_pushed_at"] = repo.get("pushed_at") or repo.get("updated_at")
+    return repo
+
+
 def normalize_repo(item: dict) -> dict:
     """Extract only the fields we actually use."""
     repo = item.get("repo", item)  # star+json wraps repo under "repo"
@@ -229,7 +275,7 @@ def normalize_repo(item: dict) -> dict:
         "archived": repo.get("archived", False),
         "fork": repo.get("fork", False),
         "default_branch": repo.get("default_branch", "main"),
-        "visibility": repo.get("visibility", "public"),
+        "visibility": repo.get("visibility"),
         "pushed_at": pushed_at,
         "updated_at": repo.get("updated_at"),
         "starred_at": starred_at,
@@ -317,6 +363,10 @@ def load_existing_data() -> dict[str, dict]:
 def main() -> None:
     token = get_token()
     cfg = load_config()
+    username = os.environ.get("GITHUB_USERNAME") or cfg.get("github", {}).get("username")
+    if not username:
+        print("ERROR: Set github.username in config.json or GITHUB_USERNAME.", file=sys.stderr)
+        sys.exit(1)
 
     existing_data = load_existing_data()
     if existing_data:
@@ -327,7 +377,7 @@ def main() -> None:
 
     _reprocess_reasons: dict[str, int] = {}  # tracks why repos will be re-enriched
 
-    url = f"{GITHUB_API}/user/starred?per_page={PER_PAGE}&direction=desc"
+    url = starred_repositories_url(username)
     all_repos: list[dict] = []
     page_num = 0
 
@@ -338,6 +388,9 @@ def main() -> None:
         items, url = fetch_page(session, url)
         for item in items:
             repo = normalize_repo(item)
+            if repo.get("visibility") != "public":
+                print(f"  Skipping {repo['full_name']}: repository is not explicitly public.")
+                continue
             repo = apply_heuristics(repo, cfg)
 
             current_push = repo.get("pushed_at") or repo.get("updated_at")
@@ -350,20 +403,22 @@ def main() -> None:
                     repo.update({k: stored.get(k) for k in EXTENDED_METADATA_FIELDS})
                 else:
                     repo.update({k: stored.get(k) for k in EXTENDED_METADATA_FIELDS})
-                    repo = enrich_extended_metadata(session, repo)
+                    repo = enrich_dashboard_metadata(session, repo)
 
-                # 2. LLM caching strategy
+                # 2. Enrichment caching strategy
+                fresh = content_hash(repo)
                 if stored.get("llm_status") == "ok":
-                    fresh = content_hash(repo)
                     preserve, reason = _should_preserve_llm(fresh, stored, max_age_days=30)
                     if preserve:
                         repo.update({k: stored.get(k) for k in LLM_FIELDS})
                     else:
                         _reprocess_reasons[reason] = _reprocess_reasons.get(reason, 0) + 1
+                elif stored.get("llm_status") == "fallback" and stored.get("llm_content_hash") == fresh:
+                    repo.update({k: stored.get(k) for k in LLM_FIELDS})
                 else:
                     _reprocess_reasons["failed_previous"] = _reprocess_reasons.get("failed_previous", 0) + 1
             else:
-                repo = enrich_extended_metadata(session, repo)
+                repo = enrich_dashboard_metadata(session, repo)
                 _reprocess_reasons["new_repo"] = _reprocess_reasons.get("new_repo", 0) + 1
 
             # Always write the current content hash (reflects today's GitHub API data)

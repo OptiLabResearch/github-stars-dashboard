@@ -19,3 +19,4 @@ venv/
 /.codex
 issues_comments.json
 pulls_comments.json
+list-sync-backups/

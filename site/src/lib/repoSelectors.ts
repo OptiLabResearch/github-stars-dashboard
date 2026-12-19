@@ -43,7 +43,7 @@ function compareRepoByCriterion(a: Repository, b: Repository, criterion: SortCri
     case 'forks_count':
       return compareNumbers(a.forks_count, b.forks_count, direction);
     case 'days_since_push':
-      return compareNumbers(a.days_since_push, b.days_since_push, direction);
+      return compareNumbers(a.days_since_push ?? Number.MAX_SAFE_INTEGER, b.days_since_push ?? Number.MAX_SAFE_INTEGER, direction);
     case 'starred_at':
       return compareStrings(a.starred_at || '', b.starred_at || '', direction);
     default:

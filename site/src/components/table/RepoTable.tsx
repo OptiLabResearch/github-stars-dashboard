@@ -211,7 +211,7 @@ export function RepoTable({ repos }: RepoTableProps) {
 
                 <div className="text-right flex flex-col items-end gap-1">
                   <div className="text-xs text-[var(--color-gh-text)] flex items-center gap-1">
-                    <Clock className="w-3 h-3" /> {repo.days_since_push}d
+                    <Clock className="w-3 h-3" /> {repo.days_since_push === null ? '—' : `${repo.days_since_push}d`}
                   </div>
                   {repo.cleanup_candidate && (
                     <div className="text-xs text-[var(--color-gh-danger)] mt-1 font-medium bg-[var(--color-gh-danger)]/10 px-1.5 py-0.5 rounded">

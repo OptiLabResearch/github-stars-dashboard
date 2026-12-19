@@ -230,7 +230,7 @@ export function calculatePortfolioHealthScore(repos: Repository[]): PortfolioHea
   const freshness = roundPercent(
     average(
       repos.map((repo) => {
-        const age = Number.isFinite(repo.days_since_push) ? repo.days_since_push : 365;
+        const age = repo.days_since_push !== null && Number.isFinite(repo.days_since_push) ? repo.days_since_push : 365;
         return 100 - Math.min(100, (Math.max(0, age) / 365) * 100);
       })
     )

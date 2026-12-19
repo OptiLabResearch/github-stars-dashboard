@@ -1,6 +1,9 @@
-name: Refresh Starboard
+name: Refresh GitHub Stars Dashboard
 
 on:
+  push:
+    branches:
+      - main
   schedule:
     - cron: "0 4 * * *"   # daily at 04:00 UTC
   workflow_dispatch:        # allow manual trigger
@@ -33,22 +36,17 @@ jobs:
 
       - name: Fetch starred repositories
         env:
-          GH_STARS_PAT: ${{ secrets.GH_STARS_PAT }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_USERNAME: OptiLabResearch
         run: python scripts/fetch_stars.py
 
       - name: Enrich with GitHub Models
         env:
-          GH_STARS_PAT: ${{ secrets.GH_STARS_PAT }}
           GH_MODELS_PAT: ${{ secrets.GH_MODELS_PAT }}
         run: python scripts/enrich_stars.py
 
       - name: Build history snapshots
         run: python scripts/build_history.py
-
-      - name: Build discovery suggestions
-        env:
-          GH_STARS_PAT: ${{ secrets.GH_STARS_PAT }}
-        run: python scripts/discover_similar.py
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

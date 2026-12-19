@@ -1,4 +1,7 @@
 {
+  "github": {
+    "username": "OptiLabResearch"
+  },
   "heuristics": {
     "recent_star_days": 30,
     "recent_activity_days": 90,

@@ -74,11 +74,11 @@ class TestVisibilityField:
         result = normalize_repo(item)
         assert result["visibility"] == "internal"
 
-    def test_missing_visibility_defaults_to_public(self):
+    def test_missing_visibility_is_not_assumed_public(self):
         item = _make_api_star_item()
         del item["repo"]["visibility"]
         result = normalize_repo(item)
-        assert result["visibility"] == "public"
+        assert result["visibility"] is None
 
 
 # ---------------------------------------------------------------------------
@@ -242,7 +242,10 @@ class TestExtendedMetadataFetch:
 
         monkeypatch.setattr(fetch_stars, "STARS_PATH", stars_path)
         monkeypatch.setattr(fetch_stars, "get_token", lambda: "token")
-        monkeypatch.setattr(fetch_stars, "load_config", lambda: {"heuristics": {"recent_star_days": 30, "recent_activity_days": 90, "stale_days": 365}})
+        monkeypatch.setattr(fetch_stars, "load_config", lambda: {
+            "github": {"username": "OptiLabResearch"},
+            "heuristics": {"recent_star_days": 30, "recent_activity_days": 90, "stale_days": 365},
+        })
         monkeypatch.setattr(fetch_stars, "fetch_page", MagicMock(return_value=([_make_api_star_item()], None)))
         enrich_mock = MagicMock(side_effect=AssertionError("cached metadata should be preserved"))
         monkeypatch.setattr(fetch_stars, "enrich_extended_metadata", enrich_mock)

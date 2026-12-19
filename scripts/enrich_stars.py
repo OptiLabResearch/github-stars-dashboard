@@ -30,16 +30,8 @@ INFERENCE_URL = "https://models.github.ai/inference/chat/completions"
 _exhausted_models: set[str] = set()
 
 
-def get_token() -> str:
-    token = (
-        os.environ.get("GH_MODELS_PAT")
-        or os.environ.get("GH_STARS_PAT")
-        or os.environ.get("GITHUB_TOKEN", "")
-    )
-    if not token:
-        print("ERROR: GH_MODELS_PAT environment variable is not set.", file=sys.stderr)
-        sys.exit(1)
-    return token
+def get_token() -> str | None:
+    return os.environ.get("GH_MODELS_PAT") or None
 
 
 def load_config() -> dict:
@@ -222,9 +214,70 @@ def enrich_repo(
     return repo
 
 
-def needs_enrichment(repo: dict) -> bool:
-    """Skip repos that were successfully enriched and haven't been invalidated."""
-    return repo.get("llm_status") != "ok"
+def needs_enrichment(repo: dict, has_model_token: bool) -> bool:
+    """Skip current results; metadata fallbacks are revisited when Models is enabled."""
+    status = repo.get("llm_status")
+    if has_model_token:
+        return status != "ok"
+    return status not in {"ok", "fallback"}
+
+
+def fallback_category(repo: dict, taxonomy: list[str]) -> str:
+    """Assign a broad local category from public metadata when Models is unavailable."""
+    text = " ".join([
+        repo.get("full_name", ""),
+        repo.get("description", ""),
+        " ".join(repo.get("topics") or []),
+        repo.get("language") or "",
+    ]).lower()
+    rules = [
+        ("Security", ("security", "auth", "vulnerability", "firewall", "encryption")),
+        ("AI/ML", ("ai", "agent", "llm", "machine-learning", "machine learning", "neural", "model")),
+        ("DevOps/Infra", ("devops", "docker", "kubernetes", "terraform", "infrastructure", "observability", "deployment")),
+        ("Data/Analytics", ("analytics", "data-science", "data science", "etl", "visualization", "dataset")),
+        ("Web/Frontend", ("frontend", "front-end", "react", "vue", "svelte", "css", "web-ui", "web app")),
+        ("Backend/API", ("backend", "back-end", "api", "server", "rest", "graphql", "database")),
+        ("Mobile", ("android", "ios", "mobile", "flutter", "react-native")),
+        ("Game/Graphics", ("game", "graphics", "rendering", "unity", "unreal", "3d")),
+        ("Learning/Docs", ("tutorial", "course", "documentation", "learning", "awesome-list")),
+        ("CLI/Tooling", ("cli", "command-line", "terminal", "developer-tool", "tooling")),
+        ("Language/Framework", ("framework", "programming-language", "compiler", "interpreter")),
+    ]
+    for category, terms in rules:
+        if category in taxonomy and any(
+            re.search(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])", text)
+            for term in terms
+        ):
+            return category
+    if repo.get("language") and "Language/Framework" in taxonomy:
+        return "Language/Framework"
+    return "Other"
+
+
+def fallback_summary(repo: dict) -> str:
+    """Use a repository's own public description or a short README line as a fallback."""
+    description = " ".join((repo.get("description") or "").split())
+    if description:
+        return description[:280]
+
+    excerpt = repo.get("readme_excerpt") or ""
+    for line in excerpt.splitlines():
+        cleaned = re.sub(r"!\[[^]]*\]\([^)]*\)", "", line)
+        cleaned = re.sub(r"<[^>]+>", "", cleaned)
+        cleaned = re.sub(r"[`*_>#]", "", cleaned).strip()
+        if len(cleaned) >= 30:
+            return cleaned[:280]
+    return "No project description is available yet; open the repository README for details."
+
+
+def apply_metadata_fallback(repo: dict, taxonomy: list[str]) -> dict:
+    repo["llm_category"] = fallback_category(repo, taxonomy)
+    repo["llm_summary"] = fallback_summary(repo)
+    repo["llm_watch_note"] = None
+    repo["llm_model"] = "github-metadata-fallback"
+    repo["llm_status"] = "fallback"
+    repo["llm_enriched_at"] = None
+    return repo
 
 
 def main() -> None:
@@ -241,13 +294,21 @@ def main() -> None:
     with open(STARS_PATH, encoding="utf-8") as f:
         repos: list[dict] = json.load(f)
 
-    to_enrich = [r for r in repos if needs_enrichment(r)]
+    to_enrich = [r for r in repos if needs_enrichment(r, has_model_token=bool(token))]
     already_done = len(repos) - len(to_enrich)
     print(f"Enriching {len(to_enrich)} repos ({already_done} already done) ...")
-    print(f"Model chain ({len(model_chain)}): {[m['id'] for m in model_chain]}")
+    if token:
+        print(f"Model chain ({len(model_chain)}): {[m['id'] for m in model_chain]}")
+    else:
+        print("GH_MODELS_PAT is not configured; using repository descriptions and metadata.")
 
     for i, repo in enumerate(repos):
-        if not needs_enrichment(repo):
+        if not needs_enrichment(repo, has_model_token=bool(token)):
+            continue
+
+        if not token:
+            print(f"  [{i + 1}/{len(repos)}] {repo['full_name']} (metadata fallback)")
+            repos[i] = apply_metadata_fallback(repo, taxonomy)
             continue
 
         # Stop early if all models are exhausted — no point continuing
@@ -269,9 +330,10 @@ def main() -> None:
 
     ok = sum(1 for r in repos if r.get("llm_status") == "ok")
     failed = sum(1 for r in repos if r.get("llm_status") == "failed")
+    fallback = sum(1 for r in repos if r.get("llm_status") == "fallback")
     if _exhausted_models:
         print(f"\nExhausted models this run: {sorted(_exhausted_models)}")
-    print(f"\nDone. Enriched: {ok}  Failed: {failed}  Written to {STARS_PATH}")
+    print(f"\nDone. Enriched: {ok}  Fallback: {fallback}  Failed: {failed}  Written to {STARS_PATH}")
 
 
 if __name__ == "__main__":
