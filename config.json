@@ -5,6 +5,7 @@
   "heuristics": {
     "recent_star_days": 30,
     "recent_activity_days": 90,
+    "watch_activity_days": 30,
     "stale_days": 365
   },
   "models": {
@@ -34,17 +35,16 @@
     "per_minute_threshold_seconds": 120
   },
   "llm_category_taxonomy": [
-    "AI/ML",
-    "DevOps/Infra",
-    "Web/Frontend",
-    "Backend/API",
-    "Data/Analytics",
-    "Security",
-    "CLI/Tooling",
-    "Language/Framework",
-    "Learning/Docs",
-    "Game/Graphics",
-    "Mobile",
+    "AI Assistants",
+    "Desktop Apps",
+    "Phone Apps",
+    "Privacy & Security",
+    "System Utilities",
+    "Self-Hosted",
+    "Web Tools",
+    "Data & Research",
+    "Media & Games",
+    "Guides & Resources",
     "Other"
   ],
   "discovery": {

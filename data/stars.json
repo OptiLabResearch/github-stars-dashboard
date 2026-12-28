@@ -43,7 +43,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T12:16:04Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "An autonomous agent that conducts deep research on any data using any LLM providers",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -109,7 +109,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T09:38:17Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "JuhRadial MX 🖱️🖥️ is an alternative for the missing Logi Options + for Linux | a beautiful radial menu for Logitech MX Master mice (KDE Plasma 6, Hyprland, Wayland) - Now also supporting the new MX Keypad.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -164,7 +164,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-25T21:47:46Z",
-    "llm_category": "Mobile",
+    "llm_category": "Privacy & Security",
     "llm_summary": "Track your network and data usage with privacy",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -209,7 +209,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-14T06:00:17Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Wallpaper downloader and manager for Linux systems",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -275,7 +275,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T10:22:51Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "💚 ServerBox — Cross-platform server monitor & management app (SSH/Mosh, SFTP, Docker/Podman, Proxmox VE, BMC, AI Agent, and more) with self-hosted web Monitor, in Flutter & Rust.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -326,7 +326,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-07-08T14:37:46Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Most feature-complete Linux GUI power management solution.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -371,7 +371,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-09T16:40:04Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "A GTK user interface for TLP written in Python",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -416,7 +416,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-03T15:19:06Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "System Utilities",
     "llm_summary": "The Linux PowerTOP tool -- please post patches to the mailing list instead of using github pull requests",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -470,7 +470,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-19T22:39:36Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Windows 11 look and feel for KDE Plasma 6, with a few Windows 10 touches: Start menu, taskbar, system tray with Quick Settings, Snap Layouts, Windows shortcuts, lock and login screens, window decorations, icons, cursors. Dark and light. One ./install.sh.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -535,7 +535,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T09:18:22Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "🧡 Everything is RSSible",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -586,7 +586,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T15:57:42Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "🧡 Folo is the AI RSS Reader",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -652,7 +652,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-08-03T14:33:09Z",
-    "llm_category": "Security",
+    "llm_category": "Privacy & Security",
     "llm_summary": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world off",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -706,7 +706,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:50:16Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "The best way to control Claude Code, Codex and more from any computer or phone",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -751,7 +751,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T02:37:20Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -796,7 +796,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-23T19:49:24Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "Catalog and search books locally",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -841,7 +841,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:08:41Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "Paperweight scans your inbox to map your digital footprint, then helps you take back control and delete your data. Local-first and open source.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -886,7 +886,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T01:54:14Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "⚠️ Beta Software - Testers Only",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -948,7 +948,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T11:59:37Z",
-    "llm_category": "Security",
+    "llm_category": "Privacy & Security",
     "llm_summary": "ClamAV Desktop application ( GUI )",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1012,7 +1012,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-26T21:13:39Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Privacy & Security",
     "llm_summary": "Debloat and harden Brave Browser on Linux, macOS, and Windows using Chromium enterprise policies. Curses TUI on Linux/macOS, native GUI on Windows. 79 policies, 6 presets, zero dependencies.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1057,7 +1057,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-25T19:31:55Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Feature rich WhatsApp Client for Desktop Linux",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1111,7 +1111,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-24T12:02:32Z",
-    "llm_category": "Backend/API",
+    "llm_category": "System Utilities",
     "llm_summary": "AWX provides a web-based user interface, REST API, and task engine built on top of Ansible. It is one of the upstream projects for Red Hat Ansible Automation Platform.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1172,7 +1172,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T22:42:22Z",
-    "llm_category": "DevOps/Infra",
+    "llm_category": "Self-Hosted",
     "llm_summary": "Modern UI and powerful API for Ansible, Terraform/OpenTofu/Terragrunt, PowerShell and other DevOps tools.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1235,7 +1235,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T00:38:13Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "AI Assistants",
     "llm_summary": "Voice-to-text with push-to-talk for Wayland compositors",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1287,7 +1287,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-23T21:49:47Z",
-    "llm_category": "CLI/Tooling",
+    "llm_category": "Desktop Apps",
     "llm_summary": "An unofficial GUI wrapper around the Tailscale CLI client.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1346,7 +1346,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T09:00:13Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1398,7 +1398,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T13:58:31Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Privacy & Security",
     "llm_summary": "Browser watcher for ActivityWatch",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1452,7 +1452,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T03:29:07Z",
-    "llm_category": "Web/Frontend",
+    "llm_category": "Phone Apps",
     "llm_summary": "⚡️⚡️⚡️ Self-hosted collaborative bookmark manager to collect, read, annotate, and fully preserve what matters, all in one place.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1497,7 +1497,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-13T15:47:31Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "A collection of custom widgets for Glance made by the community",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1554,7 +1554,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T02:58:25Z",
-    "llm_category": "DevOps/Infra",
+    "llm_category": "Self-Hosted",
     "llm_summary": "BookOrbit: Your Reading Space",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1607,7 +1607,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-11-10T09:26:54Z",
-    "llm_category": "Backend/API",
+    "llm_category": "Web Tools",
     "llm_summary": "The unofficial API for blocket.se",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1617,7 +1617,7 @@
     "recent_star": true,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -1670,7 +1670,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T09:43:44Z",
-    "llm_category": "DevOps/Infra",
+    "llm_category": "Privacy & Security",
     "llm_summary": "Open-source food, supplement and body-weight tracker, sister app of openGym. Barcode scanner, 13,600 foods built in, Android and iPhone betas. Self-host it or use it on the phone alone.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1715,7 +1715,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-26T17:03:31Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "A collection of [Agent Skills](https://agentskills.io/home) for building with [OpenRouter](https://openrouter.ai) — a unified API for [600+ AI models](https://openrouter.ai/models).",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1781,7 +1781,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:12:44Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1838,7 +1838,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T06:18:44Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "TUI and CLI for browsing models.dev, benchmarks, coding agents, and statuses for AI providers.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1883,7 +1883,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:33:53Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "An open-source database of AI models.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1937,7 +1937,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-22T19:25:31Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Automated benchmark index for all free OpenRouter LLMs, tracking latency, tokens, availability, and usage over time.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -1995,7 +1995,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T05:06:07Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "An Obsidian plugin that embeds Claude Code, Codex and other agents as an AI collaborator in your vault.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -2058,7 +2058,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-24T11:05:55Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Self-Hosted",
     "llm_summary": ":cloud: Sync your bookmarks privately across browsers and devices",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -2111,7 +2111,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T08:23:18Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -2156,7 +2156,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-26T22:44:38Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Web Tools",
     "llm_summary": "📂 Web File Browser",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -2206,7 +2206,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-26T20:52:18Z",
-    "llm_category": "CLI/Tooling",
+    "llm_category": "System Utilities",
     "llm_summary": "Fast disk usage analyzer with console and web interface written in Go",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -2258,7 +2258,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-10T23:03:30Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "QDirStat - Qt-based directory statistics (KDirStat without any KDE - from the original KDirStat author)",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -2324,7 +2324,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T15:59:24Z",
-    "llm_category": "AI/ML",
+    "llm_category": "Privacy & Security",
     "llm_summary": "Self-hosted health tracking PWA for weight, blood pressure, glucose, sleep, mood, medications and cycle, with sync from Apple Health, Withings, WHOOP, Oura, Polar, Garmin, Strava, Google Health and Nightscout, a doctor report PDF and optional AI insights.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -2374,7 +2374,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T19:49:17Z",
-    "llm_category": "Mobile",
+    "llm_category": "Phone Apps",
     "llm_summary": "A search-focused Android launcher",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -2474,7 +2474,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-06T14:50:49Z",
-    "llm_category": "Mobile",
+    "llm_category": "Phone Apps",
     "llm_summary": "An F-Droid client with modern UI and an arsenal of extra features.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -2540,7 +2540,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:31:53Z",
-    "llm_category": "Mobile",
+    "llm_category": "Privacy & Security",
     "llm_summary": "A to-do list, time tracker and daily planner for focused personal work. Private, offline-first and open source.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -2605,7 +2605,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:39:02Z",
-    "llm_category": "Security",
+    "llm_category": "Privacy & Security",
     "llm_summary": "Your tasks, your server. An open-source, local-first task manager you can host yourself. Everything you expect from a commercial task app, without the subscription or the lock-in.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -2663,7 +2663,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T10:44:03Z",
-    "llm_category": "Data/Analytics",
+    "llm_category": "Privacy & Security",
     "llm_summary": "The best free and open-source automated time tracker. Cross-platform, extensible, privacy-focused.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -2724,7 +2724,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:49:04Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Self-hosted platform to unify wearable health data through one AI-ready API.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -2783,7 +2783,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T10:19:48Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Privacy & Security",
     "llm_summary": "⚡️A native, local-first alternative to Logitech Options+, written in Rust 🦀 — remap buttons, DPI, and SmartShift over HID++. No account, no telemetry.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -2849,7 +2849,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T08:18:01Z",
-    "llm_category": "Security",
+    "llm_category": "Privacy & Security",
     "llm_summary": "An open-source engine that turns continuous content streams into search and monitoring. Durable ingestion, hybrid search, alerts, and plugins for formats, models and business rules.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -2899,7 +2899,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T10:17:29Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Hindsight: Agent Memory That Learns",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -2965,7 +2965,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:49:53Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3024,7 +3024,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:08:03Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3076,7 +3076,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-24T07:24:56Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Privacy & Security",
     "llm_summary": "Diff and deduplicate Bitwarden and Proton Pass vaults — migrate without duplicates",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3140,7 +3140,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T03:57:50Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3197,7 +3197,7 @@
     "commit_activity_52w": null,
     "community_health": null,
     "cached_pushed_at": "2026-12-28T06:06:00Z",
-    "llm_category": "Mobile",
+    "llm_category": "Privacy & Security",
     "llm_summary": "WizeStream is an independent, NewPipe-based streaming client for Android. It combines a modern Material 3 Expressive interface with privacy-friendly playback, useful local-first features, and support for multiple streaming platforms.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3263,7 +3263,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:16:43Z",
-    "llm_category": "DevOps/Infra",
+    "llm_category": "Privacy & Security",
     "llm_summary": "Open-source gym & body-weight tracker, now in the App Store (iPhone + Apple Watch) and as an Android APK. Plan routines, log workouts, see which muscles are trained, import from Strong/Hevy/FitNotes. Self-host it or use it on the phone alone.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3300,7 +3300,7 @@
     "commit_activity_52w": null,
     "community_health": null,
     "cached_pushed_at": "2026-09-05T17:28:40Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "AI Assistants",
     "llm_summary": "A Chrome extension that makes long ChatGPT conversations fast again by virtualizing off-screen messages without losing any context.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3366,7 +3366,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-26T04:08:14Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Compare ChatGPT, Claude, Gemini, Grok, DeepSeek, Kimi, Qwen—plus custom AI sites (Perplexity, Poe) and OpenAI-compatible APIs (Ollama, OpenRouter)—side by side in Chrome & Edge. Send prompts & PDFs once across up to 12 panels. Free, MIT, no API keys required.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3424,7 +3424,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-07T16:41:14Z",
-    "llm_category": "Data/Analytics",
+    "llm_category": "Data & Research",
     "llm_summary": "A Dockerized python Script to fetch Garmin health data and populate that in a InfluxDB Database, for visualization long term health trends with Grafana",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3486,7 +3486,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-18T20:58:14Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Privacy & Security",
     "llm_summary": "SpotX Mac and Linux adblocker for the Spotify desktop client, in Bash",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3541,7 +3541,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:32:20Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Self-Hosted",
     "llm_summary": "Unofficial Linux app for Garmin watches: Garmin Connect sync, software updates, maps, Connect IQ apps and music over USB",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3598,7 +3598,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:36:30Z",
-    "llm_category": "Mobile",
+    "llm_category": "Phone Apps",
     "llm_summary": "Your Android phone and your PC, working as one. Windows, Mac and Linux. Local-first, end-to-end encrypted, no account.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3643,7 +3643,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-10-21T07:59:15Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "AI Assistants",
     "llm_summary": "An MCP server for the open APIs of Arbetsförmedlingen (the Swedish Public Employment Service, [JobTech](https://jobtechdev.se)). It lets an AI assistant search Platsbanken job ads, read full ad texts, get labour-market statistics and look up taxonomy codes - using plain words, no",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3653,7 +3653,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -3709,7 +3709,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-24T13:41:54Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Free practice questions and a timed mock exam for the AWS Certified AI Business Strategist (AIB-C01) exam: 340 original scenario questions, 85 per domain, with a rationale for every option. No signup, no ads.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3719,7 +3719,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -3760,7 +3760,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-21T16:16:54Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "Search plugins for qBittorrent search feature",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3770,7 +3770,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -3805,7 +3805,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T04:02:14Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "qBittorrent Search Plugins - Complete Collection",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3815,7 +3815,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -3867,7 +3867,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-03T11:07:46Z",
-    "llm_category": "Mobile",
+    "llm_category": "AI Assistants",
     "llm_summary": "Speak into any Android app — and have it write in another language. A dictation orb that appears only when a text field has focus, cleans up what you said, translates it if you ask, and writes it straight into the box. Gemini, Groq, Mistral, OpenRouter, OpenAI or your own endpoin",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3877,7 +3877,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -3928,7 +3928,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T05:40:37Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3938,7 +3938,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -3980,7 +3980,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T21:46:14Z",
-    "llm_category": "Learning/Docs",
+    "llm_category": "Data & Research",
     "llm_summary": "An Open Source implementation of Notebook LM with more flexibility and features",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -3990,7 +3990,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -4025,7 +4025,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T09:59:46Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "10.1 billion tokens per month. 87 free LLM providers. 1,313 free model endpoints. All behind one /v1 endpoint, plus any custom OpenAI-compatible endpoint. Smart routing, automatic failover, encrypted keys. Personal experimentation only.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4035,7 +4035,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -4091,7 +4091,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T03:00:08Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "93 free LLM API providers & 580+ free models — free AI API keys with rate limits & no-card options, verified daily. Gemini, Groq, NVIDIA NIM, OpenRouter, DeepSeek, Qwen… + Free-LLM Router: one OpenAI/Anthropic endpoint with failover for Claude Code, Codex, Cursor. JSON feed + Age",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4101,7 +4101,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -4149,7 +4149,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-08-21T21:48:04Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "This repository provides a deterministic, machine-queryable knowledge base from TradingView Pine Script v6 documentation. It includes 941 entities, 57 digests, a typed graph, and a dependency-free validator for integrity verification, enabling instant signature resolution and rel",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4206,7 +4206,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-24T21:58:56Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Open source alternative to Semrush and Ahrefs",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4216,7 +4216,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -4258,7 +4258,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-26T14:44:36Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "The open source AI research agent.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4268,7 +4268,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -4314,7 +4314,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-14T17:44:57Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4324,7 +4324,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -4379,7 +4379,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:37:17Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4389,7 +4389,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -4424,7 +4424,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-17T23:53:29Z",
-    "llm_category": "AI/ML",
+    "llm_category": "Data & Research",
     "llm_summary": "TimesFM (Time Series Foundation Model) is a pretrained time-series foundation model developed by Google Research for time-series forecasting.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4434,7 +4434,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -4475,7 +4475,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:15:26Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Open terminal for any LLM",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4485,7 +4485,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -4520,7 +4520,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-10-28T17:31:41Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "AI Assistants",
     "llm_summary": "Skills Catalog for Codex",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4530,7 +4530,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -4581,7 +4581,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T09:59:39Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Stealth headless browser for AI agents — bypass Cloudflare, bot detection, and anti-scraping. Drop-in Puppeteer/Playwright replacement.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4591,7 +4591,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -4647,7 +4647,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T03:29:00Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4657,7 +4657,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -4692,7 +4692,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-21T21:15:07Z",
-    "llm_category": "Mobile",
+    "llm_category": "Phone Apps",
     "llm_summary": "The most beautiful SMS messenger for Android - Revived",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4702,7 +4702,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -4758,7 +4758,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T11:31:12Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "A modern, cross-platform video and audio downloader for YouTube and hundreds of other sites.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4768,7 +4768,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -4803,7 +4803,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-10-18T08:04:59Z",
-    "llm_category": "Web/Frontend",
+    "llm_category": "Web Tools",
     "llm_summary": "A clean and minimal youtube frontend, without all the ads and whistles",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4813,7 +4813,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -4848,7 +4848,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-11-08T23:57:59Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Data & Research",
     "llm_summary": "Project to retrieve YouTube transcripts, create summaries, and save to obsidian as knowledge base.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4858,7 +4858,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -4914,7 +4914,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:36:37Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Universal provider proxy for OpenAI Codex & Claude Code — use any LLM (Claude, Gemini, Grok, DeepSeek, Ollama…) with Codex CLI, App, SDK, and Claude Code",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4924,7 +4924,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -4977,7 +4977,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T07:11:33Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "A Desktop App for YouTube Music",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -4987,7 +4987,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -5034,7 +5034,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T12:51:19Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Pear 🍐 is extension for music player",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5044,7 +5044,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -5091,7 +5091,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-06T13:45:37Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "MCP server for market analysis in AI assistants: quotes, options, smart-money analysis, walk-forward backtests and news sentiment for stocks, crypto, FX and metals. 13 tools. Self-host free, or use the hosted version, TradingMCP.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5101,7 +5101,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -5150,7 +5150,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T01:02:49Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "ChatGPT CLI is a powerful, multi-provider command-line interface for working with modern LLMs. It supports OpenAI, Azure, Perplexity, LLaMA, and more, with features like streaming, interactive chat, prompt files, image/audio I/O, MCP tool calls, and an experimental agent mode for",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5160,7 +5160,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -5190,7 +5190,7 @@
     "commit_activity_52w": null,
     "community_health": null,
     "cached_pushed_at": "2026-12-25T17:52:42Z",
-    "llm_category": "CLI/Tooling",
+    "llm_category": "AI Assistants",
     "llm_summary": "An opinionated Codex CLI with better DX",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5200,7 +5200,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -5238,7 +5238,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-03T01:34:39Z",
-    "llm_category": "Security",
+    "llm_category": "Privacy & Security",
     "llm_summary": "A CLI tool to switch and manage Codex accounts",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5248,7 +5248,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -5291,7 +5291,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-26T20:15:17Z",
-    "llm_category": "Data/Analytics",
+    "llm_category": "Data & Research",
     "llm_summary": "A framework for collecting and analyzing prediction market data, including the largest publicly available dataset of Polymarket and Kalshi market and trade data.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5301,7 +5301,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -5343,7 +5343,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-05-16T21:24:47Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Web Tools",
     "llm_summary": "An extension for Nautilus Trader",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5397,7 +5397,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-09-30T19:30:46Z",
-    "llm_category": "Backend/API",
+    "llm_category": "Web Tools",
     "llm_summary": "CCXT for prediction markets. PMXT is a unified API for trading on Polymarket, Kalshi, and more.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5407,7 +5407,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -5453,7 +5453,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T17:29:53Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "\"Vibe-Trading: Your Personal Trading Agent\"",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5463,7 +5463,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -5517,7 +5517,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-24T14:54:24Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Code for Machine Learning for Trading, 3rd edition — from data sourcing to live execution.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5527,7 +5527,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -5580,7 +5580,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T08:32:30Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Your AI trading terminal assistant for US stocks, commodities, forex, and crypto.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5590,7 +5590,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -5646,7 +5646,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T11:57:53Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "The most complete open-source, self-hosted Agentic Trading OS—AI research, Python strategies, factor discovery, backtesting, optimization, paper/live multi-asset execution, risk controls, monitoring, MCP, and multi-tenant SaaS in one auditable stack.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5656,7 +5656,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -5712,7 +5712,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T17:22:43Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "Algorithmic trading and quantitative trading open source platform to develop trading robots (stock markets, forex, crypto, bitcoins, and options).",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5722,7 +5722,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -5764,7 +5764,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-23T21:09:35Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "TradingAgents: Towards Agentic Finance Research",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5774,7 +5774,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -5814,7 +5814,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T09:44:47Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5824,7 +5824,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -5873,7 +5873,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T21:22:18Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Turn books and documents into structured, on-demand Agent Skills — ready to study, reference, and apply knowledge across AI agents.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5883,7 +5883,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -5929,7 +5929,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-23T20:18:22Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "12 Weeks, 24 Lessons, AI for All!",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5939,7 +5939,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -5974,7 +5974,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T20:02:00Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "A hive mind communication platform",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -5984,7 +5984,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -6019,7 +6019,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-26T05:07:03Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS frie",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6029,7 +6029,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -6084,7 +6084,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T14:09:57Z",
-    "llm_category": "Security",
+    "llm_category": "Privacy & Security",
     "llm_summary": "A free, powerful, multi-purpose tool that helps you monitor system resources, debug software and detect malware. Brought to you by Winsider Seminars & Solutions, Inc. @ https://windows-internals.com",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6094,7 +6094,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -6129,7 +6129,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:50:11Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "Traycer: Nerve Center for Agentic Coding",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6139,7 +6139,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -6181,7 +6181,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-26T06:00:54Z",
-    "llm_category": "Mobile",
+    "llm_category": "Phone Apps",
     "llm_summary": "Clutterfree F-Droid client, [mirror] https://codeberg.org/droidify/client",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6191,7 +6191,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -6241,7 +6241,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-13T21:14:58Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Automatically switches between the dark and light theme of Windows 10 and Windows 11",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6251,7 +6251,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -6304,7 +6304,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T00:06:23Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "System Utilities",
     "llm_summary": "The most customisable and low-latency cross platform/shell prompt renderer",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6314,7 +6314,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -6366,7 +6366,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-25T15:59:14Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Official Crawl4AI Cloud: a hosted web scraping, extraction, and search API for AI agents. Free API key, 1,000 credits a month, no card. Fully open source: this repo is the Apache-2.0 crawler that powers it, and you can self-host it.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6376,7 +6376,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -6431,7 +6431,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T07:02:16Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6441,7 +6441,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -6492,7 +6492,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T08:21:21Z",
-    "llm_category": "DevOps/Infra",
+    "llm_category": "Self-Hosted",
     "llm_summary": "Modern Docker Management, Designed for Everyone",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6502,7 +6502,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -6542,7 +6542,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T15:57:30Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6552,7 +6552,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -6601,7 +6601,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T07:32:06Z",
-    "llm_category": "Data/Analytics",
+    "llm_category": "Data & Research",
     "llm_summary": "A collective list of free APIs",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6611,7 +6611,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -6649,7 +6649,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:06:55Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "morphe patches for twitter and instagram",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6659,7 +6659,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -6697,7 +6697,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:28:20Z",
-    "llm_category": "Web/Frontend",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Professional Antigravity Account Manager & Switcher. One-click seamless account switching for Antigravity Tools. Built with Tauri v2 + React (Rust).专业的 Antigravity 账号管理与切换工具。为 Antigravity 提供一键无缝账号切换功能。",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6707,7 +6707,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -6763,7 +6763,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:09:18Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "250+ free LLM APIs & free API keys from 21 providers — synced daily, probed every 3 days, manually reviewed. Real rate limits, credit-card status & OpenAI-compatible endpoints for Gemini, NVIDIA NIM, Groq, OpenRouter. One-click setup for Claude Code, Cursor, Codex & OpenCode.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6773,7 +6773,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -6808,7 +6808,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-05-19T23:12:53Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "markdown file of full pinescript v6 file for LLM's to ingest",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6868,7 +6868,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T21:06:01Z",
-    "llm_category": "Mobile",
+    "llm_category": "AI Assistants",
     "llm_summary": "Android keyboard that writes down what you say, in any app: with the speech service of your choice or offline on the phone",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6878,7 +6878,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -6913,7 +6913,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-10-15T14:20:56Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Syncthing Windows Setup",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6923,7 +6923,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -6960,7 +6960,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T08:52:50Z",
-    "llm_category": "Mobile",
+    "llm_category": "Phone Apps",
     "llm_summary": "Syncthing-Fork - A Syncthing Wrapper for Android.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -6970,7 +6970,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -7005,7 +7005,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:47:51Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "npx ccusage",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7015,7 +7015,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -7071,7 +7071,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T04:07:07Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "🛰️ Track token usage across AI coding agents from your terminal. 🏅 Global leaderboard with trillions of tokens tracked.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7081,7 +7081,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -7133,7 +7133,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:45:23Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7143,7 +7143,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -7189,7 +7189,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-25T23:04:28Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Memory library for building stateful agents",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7199,7 +7199,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -7244,7 +7244,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:19:43Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Media & Games",
     "llm_summary": "Multi functional app to find duplicates, empty folders, similar images etc.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7254,7 +7254,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -7293,7 +7293,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T17:02:36Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Privacy & Security",
     "llm_summary": "Weightlifting tracker app for coders",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7303,7 +7303,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -7359,7 +7359,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T16:43:03Z",
-    "llm_category": "CLI/Tooling",
+    "llm_category": "Privacy & Security",
     "llm_summary": "A lightweight, easy-to-use PowerShell script that helps you declutter and customize Windows 10 and 11. Remove preinstalled apps, disable telemetry, get rid of ads and suggestions, and much more.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7369,7 +7369,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -7425,7 +7425,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-02-13T10:55:07Z",
-    "llm_category": "Security",
+    "llm_category": "Privacy & Security",
     "llm_summary": "Open-source tool to enforce privacy & security best-practices on Windows, macOS and Linux, because privacy is sexy",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7478,7 +7478,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-15T04:55:51Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "System Utilities",
     "llm_summary": "Office Tool Plus localization projects.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7488,7 +7488,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -7527,7 +7527,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-01-27T11:50:42Z",
-    "llm_category": "Backend/API",
+    "llm_category": "Phone Apps",
     "llm_summary": "A speech transcription Android app that works for free using Groq API",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7579,7 +7579,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:33:53Z",
-    "llm_category": "Mobile",
+    "llm_category": "Phone Apps",
     "llm_summary": "Brave browser for Android, iOS, Linux, macOS, Windows.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7589,7 +7589,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -7638,7 +7638,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-09-18T13:55:51Z",
-    "llm_category": "Security",
+    "llm_category": "Privacy & Security",
     "llm_summary": "Verify apps easily.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7697,7 +7697,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T04:00:30Z",
-    "llm_category": "Backend/API",
+    "llm_category": "Phone Apps",
     "llm_summary": "An Android native video player",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7707,7 +7707,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -7753,7 +7753,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-23T17:03:02Z",
-    "llm_category": "Security",
+    "llm_category": "Privacy & Security",
     "llm_summary": "Free Zip / Unzip software and Rar file extractor. Cross-platform file and archive manager. Features volume spanning, compression, authenticated encryption. Supports 7Z, 7-Zip sfx, ACE, ARJ, Brotli, BZ2, CAB, CHM, CPIO, DEB, GZ, ISO, JAR, LHA/LZH, NSIS, OOo, PAQ/LPAQ, PEA, QUAD, R",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7763,7 +7763,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -7798,7 +7798,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-26T19:27:07Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "Official Transmission BitTorrent client repository",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7808,7 +7808,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -7843,7 +7843,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-06-12T14:29:30Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "HTML / JS tool that renders Claude AI Conversations export for ease of navigation",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7899,7 +7899,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T07:25:26Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "An AI prompt optimizer for writing better prompts and getting better AI results.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7909,7 +7909,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -7960,7 +7960,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T23:09:30Z",
-    "llm_category": "Other",
+    "llm_category": "Privacy & Security",
     "llm_summary": "Updated list of public BitTorrent trackers",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -7970,7 +7970,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -8007,7 +8007,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:48:17Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "LLM inference in C/C++",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8017,7 +8017,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -8068,7 +8068,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-14T07:22:45Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "A Download Manager that speeds up your downloads",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8078,7 +8078,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -8113,7 +8113,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-06-30T13:04:53Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "[](https://github.com/jozef-barton/the-kitchen/actions/workflows/ci.yml)",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8164,7 +8164,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T11:14:43Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Hermes WebUI: The best way to use Hermes Agent from the web or from your phone!",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8174,7 +8174,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -8209,7 +8209,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-05-28T02:38:12Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "A low-latency hardware telemetry overlay for Windows power users. Real-time monitoring of CPU, RAM, Network, and GPU — directly on your taskbar.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8275,7 +8275,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T18:25:01Z",
-    "llm_category": "Security",
+    "llm_category": "Privacy & Security",
     "llm_summary": "BleachBit system cleaner for Windows and Linux",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8285,7 +8285,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -8334,7 +8334,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:50:53Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "The agent that grows with you",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8344,7 +8344,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -8387,7 +8387,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-06-26T17:26:01Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "A symbiotic AI agent that remembers everything, challenges you, and extends your cognition.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8437,7 +8437,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-08-02T14:19:28Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "The Enterprise-Ready OpenClaw. Your Proactive AI Assistant That Remembers Everything",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8488,7 +8488,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-19T07:05:37Z",
-    "llm_category": "Mobile",
+    "llm_category": "Phone Apps",
     "llm_summary": "Identify bird sounds in real time with this Android version of BirdNET. Bird sound recognition for more than 6,000 species worldwide.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8498,7 +8498,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -8553,7 +8553,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T04:57:50Z",
-    "llm_category": "Mobile",
+    "llm_category": "Phone Apps",
     "llm_summary": "Unlock the full potential of music: Stream effortlessly with one app!",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8563,7 +8563,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -8617,7 +8617,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T08:36:30Z",
-    "llm_category": "Backend/API",
+    "llm_category": "Phone Apps",
     "llm_summary": "A cross-platform music app using YouTube Music for backend",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8627,7 +8627,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -8675,7 +8675,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:24:59Z",
-    "llm_category": "Mobile",
+    "llm_category": "Phone Apps",
     "llm_summary": "Material Design YouTube Music client for Android, iOS and desktop",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8685,7 +8685,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -8737,7 +8737,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-23T18:56:49Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Convert PDF to markdown + JSON quickly with high accuracy",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8747,7 +8747,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -8790,7 +8790,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:50:39Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8800,7 +8800,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -8838,7 +8838,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-05-09T02:37:13Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Run OpenClaw, (formerly Moltbot, formerly Clawdbot) on Cloudflare Workers",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8895,7 +8895,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T02:34:51Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "A full-featured download manager.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8905,7 +8905,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -8945,7 +8945,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-22T05:47:39Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "A free, open source, and extensible speech-to-text application that works completely offline.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -8955,7 +8955,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -8999,7 +8999,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-24T08:42:43Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "The break time reminder app",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9009,7 +9009,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -9051,7 +9051,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T08:44:01Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "The audio player that keeps it simple",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9061,7 +9061,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -9088,7 +9088,7 @@
     "commit_activity_52w": null,
     "community_health": null,
     "cached_pushed_at": "2026-12-25T12:46:25Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Media & Games",
     "llm_summary": "Media Player Classic",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9098,7 +9098,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -9153,7 +9153,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-02-09T13:12:05Z",
-    "llm_category": "CLI/Tooling",
+    "llm_category": "Desktop Apps",
     "llm_summary": "🎞 mpv.net is a media player for Windows with a modern GUI.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9216,7 +9216,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-25T21:32:13Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Lenovo Legion Toolkit (LLT) is a Windows desktop utility created for Lenovo gaming laptops that replaces Lenovo Vantage, Legion Zone, and Legion Space.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9226,7 +9226,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -9270,7 +9270,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2025-07-24T07:13:08Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Lightweight Lenovo Vantage and Hotkeys replacement for Lenovo Legion laptops.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9336,7 +9336,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-23T07:01:40Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "🏞 A fast, open-source, modern image viewer for 90+ formats – including WEBP, GIF, SVG, AVIF, JXL, HEIC and more – built for smooth browsing across Windows, macOS, and Linux.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9346,7 +9346,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -9390,7 +9390,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-11-04T06:47:32Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Practical and minimal image viewer",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9400,7 +9400,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -9435,7 +9435,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-17T15:28:24Z",
-    "llm_category": "Web/Frontend",
+    "llm_category": "Desktop Apps",
     "llm_summary": "A GUI front-end for youtube-dl, partly based on youtube-dl-gui and written in Python 3 / Gtk 3",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9445,7 +9445,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -9480,7 +9480,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-17T16:18:31Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Windows graphical interface for yt-dlp, designed as a simple YouTube downloader",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9490,7 +9490,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -9534,7 +9534,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-26T18:30:19Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Simple GTK Paint Program",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9544,7 +9544,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -9600,7 +9600,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T04:00:02Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Sucrose is a versatile wallpaper engine that brings life to your desktop with a wide range of interactive wallpapers.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9610,7 +9610,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -9651,7 +9651,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T10:32:15Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Media & Games",
     "llm_summary": "SumatraPDF reader",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9661,7 +9661,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -9716,7 +9716,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:22:37Z",
-    "llm_category": "Mobile",
+    "llm_category": "Phone Apps",
     "llm_summary": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9726,7 +9726,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -9778,7 +9778,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-11-11T14:30:12Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with advanced troubleshooting.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9788,7 +9788,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -9815,7 +9815,7 @@
     "commit_activity_52w": null,
     "community_health": null,
     "cached_pushed_at": "2026-12-17T05:01:09Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "Set up your Stremio/Nuvio account with just a few clicks",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9825,7 +9825,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -9871,7 +9871,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T11:16:27Z",
-    "llm_category": "Mobile",
+    "llm_category": "Phone Apps",
     "llm_summary": "Display and control your Android device",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9881,7 +9881,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -9926,7 +9926,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-11-21T16:37:29Z",
-    "llm_category": "Security",
+    "llm_category": "Privacy & Security",
     "llm_summary": "ClearURLs is an add-on based on the new WebExtensions technology and will automatically remove tracking elements from URLs to help protect your privacy.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -9936,7 +9936,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -9991,7 +9991,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-23T22:53:14Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "The Fully Customizable Desktop Environment for Windows 10/11.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10001,7 +10001,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -10036,7 +10036,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-09-27T07:42:03Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "System Utilities",
     "llm_summary": "这是一个用于显示当前网速、CPU及内存利用率的桌面悬浮窗软件，并支持任务栏显示，支持更换皮肤。",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10102,7 +10102,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-11-17T04:01:54Z",
-    "llm_category": "Security",
+    "llm_category": "Privacy & Security",
     "llm_summary": "Setup guide for NextDNS, a DoH proxy with advanced capabilities",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10112,7 +10112,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -10168,7 +10168,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2024-12-17T07:11:28Z",
-    "llm_category": "Security",
+    "llm_category": "Privacy & Security",
     "llm_summary": "My recommendations for the ultimate NextDNS Configuration :)",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10234,7 +10234,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T08:30:34Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Privacy & Security",
     "llm_summary": "DNS-Blocklists: For a better internet - keep the internet clean!",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10244,7 +10244,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -10279,7 +10279,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T00:33:45Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Media & Games",
     "llm_summary": "Just a music player.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10289,7 +10289,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -10345,7 +10345,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-10-12T04:51:31Z",
-    "llm_category": "Security",
+    "llm_category": "Privacy & Security",
     "llm_summary": "Collection of blocklists to fill in the gaps",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10355,7 +10355,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -10406,7 +10406,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-26T12:40:22Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Privacy & Security",
     "llm_summary": "SearXNG is a free internet metasearch engine which aggregates results from various search services and databases. Users are neither tracked nor profiled.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10416,7 +10416,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -10457,7 +10457,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-10-31T02:57:12Z",
-    "llm_category": "Mobile",
+    "llm_category": "Phone Apps",
     "llm_summary": "A modern, feature-rich, and lightweight file manager for Android, built entirely with Kotlin and Jetpack Compose.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10467,7 +10467,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -10509,7 +10509,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-10-15T07:33:48Z",
-    "llm_category": "Mobile",
+    "llm_category": "Phone Apps",
     "llm_summary": "Material Design file manager for Android",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10519,7 +10519,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -10566,7 +10566,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T17:09:33Z",
-    "llm_category": "Web/Frontend",
+    "llm_category": "Phone Apps",
     "llm_summary": "Material design file manager for Android",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10576,7 +10576,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -10611,7 +10611,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2024-02-11T16:06:53Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "A Phyton script that removes duplicates, non pingable sites, and removes extra length in URIs",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10659,7 +10659,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-02T10:25:09Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "Find duplicate logins based on domain, from Bitwarden export. Open source for your safety.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10669,7 +10669,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -10725,7 +10725,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-26T11:43:38Z",
-    "llm_category": "Mobile",
+    "llm_category": "Privacy & Security",
     "llm_summary": "A home for your DuckDuckGo @duck.com addresses. Generate, organise and send from them in Chrome and Firefox. Open source, no tracking.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10735,7 +10735,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -10770,7 +10770,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-24T14:36:18Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "The world's most powerful open-source financial AI assistant - Access institutional-grade financial data, run complex analyses, and create stunning visualizations, all through natural conversation.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10780,7 +10780,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -10826,7 +10826,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-21T14:07:32Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "A collection of 100+ specialized Claude Code subagents covering a wide range of development use cases",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10836,7 +10836,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -10892,7 +10892,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T01:06:30Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Marketplace of plugins, agents, skills, and commands for Claude Code, Codex, Cursor, OpenCode, Antigravity, GitHub Copilot, and Pi, written once in Markdown and adapted to each tool by generators with validation and evals.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10902,7 +10902,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -10937,7 +10937,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2025-07-28T16:13:43Z",
-    "llm_category": "Other",
+    "llm_category": "AI Assistants",
     "llm_summary": "sharing current agents in use",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10988,7 +10988,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T05:46:37Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Breakthrough Method for Agile Ai Driven Development",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -10998,7 +10998,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -11047,7 +11047,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:38:26Z",
-    "llm_category": "AI/ML",
+    "llm_category": "AI Assistants",
     "llm_summary": "Use Claude Code, OpenCode, Cursor CLI, and Codex on mobile and web with CloudCLI (aka Claude Code UI). CloudCLI is a free open source webui/GUI that helps you manage your Claude Code session and projects remotely.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -11057,7 +11057,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -11092,7 +11092,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T11:44:05Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Other",
     "llm_summary": "This repository is a mirror of https://git.openwrt.org/openwrt/openwrt.git It is for reference only and is not active for check-ins. We will continue to accept Pull Requests here. They will be merged via staging trees then into openwrt.git.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -11102,7 +11102,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -11146,7 +11146,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-09T10:58:36Z",
-    "llm_category": "Other",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Personalized Unattended Answer Files that helps automatically debloat and customize Windows 10 & 11 during the installation process.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -11156,7 +11156,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -11212,7 +11212,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-26T18:15:15Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Privacy & Security",
     "llm_summary": "Application designed to optimize, customize and enhance your Windows experience.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -11222,7 +11222,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -11271,7 +11271,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-24T17:18:53Z",
-    "llm_category": "Game/Graphics",
+    "llm_category": "Desktop Apps",
     "llm_summary": "DNS Changer for Windows, Linux, Mac operating systems",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -11281,7 +11281,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -11337,7 +11337,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-03T16:12:38Z",
-    "llm_category": "Backend/API",
+    "llm_category": "Desktop Apps",
     "llm_summary": "The customization marketplace for Windows and programs. Customize the taskbar, Start menu, File Explorer and more.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -11347,7 +11347,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -11382,7 +11382,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-23T05:04:00Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Chris Titus Tech's Windows Utility - Install Programs, Tweaks, Fixes, and Updates",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -11392,7 +11392,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -11445,7 +11445,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-17T16:36:24Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Privacy & Security",
     "llm_summary": "SpotX patcher used for patching the desktop version of Spotify",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -11455,7 +11455,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -11500,7 +11500,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-11-27T12:25:54Z",
-    "llm_category": "Security",
+    "llm_category": "Privacy & Security",
     "llm_summary": "A free, secure and open source app for Android to manage your 2-step verification tokens.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -11510,7 +11510,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -11563,7 +11563,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T12:10:56Z",
-    "llm_category": "Security",
+    "llm_category": "Privacy & Security",
     "llm_summary": "💚 End-to-end encrypted cloud for everything.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -11573,7 +11573,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -11622,7 +11622,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-28T10:10:41Z",
-    "llm_category": "CLI/Tooling",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Bitwarden client apps (web, browser extension, desktop, and cli).",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -11632,7 +11632,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -11688,7 +11688,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-24T08:35:49Z",
-    "llm_category": "Language/Framework",
+    "llm_category": "Desktop Apps",
     "llm_summary": "Chromium fork named after radioactive element No. 90. Source code and Linux releases. Windows/MacOS/ARM builds served in different repos, links are towards the top of the README.md.",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -11698,7 +11698,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   },
   {
@@ -11742,7 +11742,7 @@
       "has_readme": true
     },
     "cached_pushed_at": "2026-12-27T20:02:04Z",
-    "llm_category": "Learning/Docs",
+    "llm_category": "Privacy & Security",
     "llm_summary": "A list of Free Software network services and web applications which can be hosted on your own servers",
     "llm_watch_note": null,
     "llm_model": "github-metadata-fallback",
@@ -11752,7 +11752,7 @@
     "recent_star": false,
     "recent_activity": true,
     "stale": false,
-    "watch_candidate": true,
+    "watch_candidate": false,
     "cleanup_candidate": false
   }
 ]

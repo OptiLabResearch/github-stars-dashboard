@@ -29,4 +29,14 @@ describe('discovery dataset validation', () => {
       })
     ).toBe(false);
   });
+
+  it('accepts an ungenerated placeholder dataset with null generated_at', () => {
+    expect(
+      isDiscoveryDataset({
+        generated_at: null,
+        source_repo_count: 0,
+        entries: [],
+      })
+    ).toBe(true);
+  });
 });

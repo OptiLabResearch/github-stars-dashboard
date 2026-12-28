@@ -158,11 +158,7 @@ export function AnalyticsWorkspace({ repos, visibleRepos }: AnalyticsWorkspacePr
     [scopeRepos]
   );
   const categoryBreakdown = useMemo(
-    () => bucketCounts(scopeRepos, (repo) => repo.llm_category, 6),
-    [scopeRepos]
-  );
-  const languageBreakdown = useMemo(
-    () => bucketCounts(scopeRepos, (repo) => repo.language, 6),
+    () => bucketCounts(scopeRepos, (repo) => repo.llm_category, 8),
     [scopeRepos]
   );
 
@@ -181,7 +177,7 @@ export function AnalyticsWorkspace({ repos, visibleRepos }: AnalyticsWorkspacePr
             </div>
             <h1 className="text-2xl font-semibold text-[var(--color-gh-strong)]">Portfolio overview</h1>
             <p className="max-w-3xl text-sm text-[var(--color-gh-muted)]">
-              Compare growth, health and topic mix across the currently visible repositories or the full
+              Compare growth, health, and category mix across the currently visible repositories or the full
               starred portfolio.
             </p>
           </div>
@@ -277,16 +273,11 @@ export function AnalyticsWorkspace({ repos, visibleRepos }: AnalyticsWorkspacePr
         <AnalyticsHealthScore score={portfolioScore} scopeLabel={scopeLabel} />
       </section>
 
-      <section className="grid gap-4 xl:grid-cols-2">
+      <section>
         <AnalyticsBreakdownChart
           title="Category mix"
           subtitle="Top categories with the remainder grouped into Other."
           data={categoryBreakdown}
-        />
-        <AnalyticsBreakdownChart
-          title="Language mix"
-          subtitle="Top languages in the selected scope."
-          data={languageBreakdown}
         />
       </section>
 

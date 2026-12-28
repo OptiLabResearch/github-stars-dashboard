@@ -27,28 +27,30 @@ export function TopNavigationBar() {
         <div className="flex h-16 items-center justify-between gap-4">
           
           {/* Brand */}
-          <div className="flex items-center gap-2">
-            <GitMerge className="w-6 h-6 text-[var(--color-gh-strong)]" />
-            <span className="font-bold text-lg tracking-tight text-[var(--color-gh-strong)] hidden sm:block">Star Library</span>
+          <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
+            <GitMerge className="h-5 w-5 shrink-0 text-[var(--color-gh-strong)]" />
+            <span className="hidden text-base font-bold tracking-tight text-[var(--color-gh-strong)] sm:inline">
+              Star Library
+            </span>
           </div>
 
           {/* Nav Tabs */}
-          <nav className="flex overflow-x-auto no-scrollbar items-center gap-1">
+          <nav className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setViewMode(tab.id)}
                 className={cn(
-                  "flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium transition-colors",
+                  "flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors",
                   viewMode === tab.id 
                     ? "bg-[var(--color-gh-hover)] text-[var(--color-gh-strong)]"
                     : "text-[var(--color-gh-muted)] hover:text-[var(--color-gh-strong)] hover:bg-[var(--color-gh-hover)]/50"
                 )}
               >
                 {tab.icon}
-                {tab.label}
+                <span>{tab.label}</span>
                 {tab.count !== undefined && (
-                  <span className="bg-[var(--color-gh-border)] text-xs px-2 py-0.5 rounded-full">
+                  <span className="rounded-full bg-[var(--color-gh-border)] px-1.5 py-0.5 text-[11px] leading-none">
                     {tab.count}
                   </span>
                 )}
@@ -57,27 +59,27 @@ export function TopNavigationBar() {
           </nav>
 
           {/* Search & Actions */}
-          <div className="flex-1 md:flex-none flex justify-end items-center gap-2 sm:gap-4">
-            <div className="relative w-full max-w-sm group hidden sm:block">
-              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-[var(--color-gh-muted)] group-focus-within:text-[var(--color-gh-accent)]" />
+          <div className="flex shrink-0 items-center justify-end gap-2">
+            <div className="relative hidden w-44 sm:block lg:w-56 xl:w-64 group">
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-gh-muted)] group-focus-within:text-[var(--color-gh-accent)]" />
               <input
                 id="search"
                 type="text"
-                placeholder="Search repos, summaries... (Press / to focus)"
+                placeholder="Search repos... (/)"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[var(--color-gh-bg)] border border-[var(--color-gh-border)] rounded-md pl-9 pr-4 py-1.5 text-sm focus:outline-none focus:border-[var(--color-gh-accent)] focus:ring-1 focus:ring-[var(--color-gh-accent)] transition-all placeholder-[var(--color-gh-muted)] text-[var(--color-gh-text)]"
+                className="w-full rounded-md border border-[var(--color-gh-border)] bg-[var(--color-gh-bg)] py-1.5 pl-9 pr-3 text-sm text-[var(--color-gh-text)] placeholder-[var(--color-gh-muted)] transition-all focus:border-[var(--color-gh-accent)] focus:outline-none focus:ring-1 focus:ring-[var(--color-gh-accent)]"
               />
             </div>
             <button
               type="button"
               onClick={() => setPreferences({ theme: isDarkTheme ? 'light' : 'dark' })}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-[var(--color-gh-border)] bg-[var(--color-gh-bg)] text-sm text-[var(--color-gh-text)] hover:text-[var(--color-gh-strong)] hover:border-[var(--color-gh-muted)] transition-colors"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-[var(--color-gh-border)] bg-[var(--color-gh-bg)] px-2.5 py-1.5 text-sm text-[var(--color-gh-text)] transition-colors hover:border-[var(--color-gh-muted)] hover:text-[var(--color-gh-strong)]"
               aria-label={isDarkTheme ? 'Switch to light theme' : 'Switch to dark theme'}
               title={isDarkTheme ? 'Switch to light theme' : 'Switch to dark theme'}
             >
               {isDarkTheme ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              <span className="hidden lg:inline">{isDarkTheme ? 'Light' : 'Dark'}</span>
+              <span className="hidden xl:inline">{isDarkTheme ? 'Light' : 'Dark'}</span>
             </button>
           </div>
 

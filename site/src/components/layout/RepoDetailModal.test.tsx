@@ -104,21 +104,18 @@ describe('RepoDetailModal', () => {
     const compareButton = focusable[0];
     const openRepoLink = focusable[1];
     const closeButton = focusable[2];
-    const topicButton = focusable[3];
 
     await waitFor(() => expect(compareButton).toHaveFocus());
     await user.tab();
     expect(openRepoLink).toHaveFocus();
     await user.tab();
     expect(closeButton).toHaveFocus();
-    await user.tab();
-    expect(topicButton).toHaveFocus();
 
     await user.keyboard('{Escape}');
     await waitFor(() => expect(document.body.style.overflow).toBe(''));
   });
 
-  it('toggles topic filters and compare selection from the modal', async () => {
+  it('hides developer-only language and topic clutter while keeping compare controls', async () => {
     const user = userEvent.setup();
     const repo = makeRepo();
 
@@ -138,8 +135,9 @@ describe('RepoDetailModal', () => {
 
     render(<Harness />);
 
-    await user.click(screen.getByRole('button', { name: 'cli' }));
-    expect(useStore.getState().filters.topics).toContain('cli');
+    expect(screen.queryByText('TypeScript')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /topics/i })).not.toBeInTheDocument();
+    expect(screen.getByText('CLI/Tooling')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /add to compare/i }));
     expect(useStore.getState().selectedRepos).toContain('org/repo');

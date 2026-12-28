@@ -1,7 +1,9 @@
 name: Rebuild Discovery Suggestions
 
 on:
-  workflow_dispatch:  # manual trigger only
+  schedule:
+    - cron: "0 5 * * 1"  # weekly on Mondays at 05:00 UTC
+  workflow_dispatch:     # allow manual trigger
 
 permissions:
   contents: write

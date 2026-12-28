@@ -62,12 +62,33 @@ describe('DiscoverEngine', () => {
   it('renders pipeline-generated discovery suggestions', async () => {
     render(<DiscoverEngine />);
 
-    await screen.findByText(/topic-based suggestions/i);
+    await screen.findByText(/similar projects to explore/i);
     await screen.findByText('owner/source-1');
     await screen.findByText('owner/source-5');
     expect(screen.getByText('foo/first-1')).toBeInTheDocument();
     expect(screen.getAllByText(/#claude-code/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/#gemini-cli/i).length).toBeGreaterThan(0);
+  });
+
+  it('shows a helpful empty state when discovery has not been generated yet', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        new Response(
+          JSON.stringify({
+            generated_at: null,
+            source_repo_count: 0,
+            entries: [],
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        )
+      )
+    );
+
+    render(<DiscoverEngine />);
+
+    await screen.findByText(/discovery suggestions haven't been generated yet/i);
+    expect(screen.getByText(/not run yet/i)).toBeInTheDocument();
   });
 
   it('shows a helpful empty state when the discovery dataset is missing', async () => {

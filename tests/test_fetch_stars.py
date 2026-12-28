@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 
 # These imports FAIL until Task 1 creates the functions (RED state).
-from fetch_stars import content_hash, _should_preserve_llm, starred_repositories_url
+from fetch_stars import apply_heuristics, content_hash, _should_preserve_llm, starred_repositories_url
 
 
 class TestContentHash:
@@ -144,3 +144,35 @@ class TestShouldPreserveLlm:
         stored_old = self._make_stored("abc123", days_ago=10)
         assert _should_preserve_llm("abc123", stored_fresh, max_age_days=10)[0] is True
         assert _should_preserve_llm("abc123", stored_old, max_age_days=10)[0] is False
+
+
+class TestApplyHeuristics:
+    def _cfg(self):
+        return {
+            "heuristics": {
+                "recent_star_days": 30,
+                "recent_activity_days": 90,
+                "watch_activity_days": 30,
+                "stale_days": 365,
+            }
+        }
+
+    def test_old_star_without_watch_note_is_not_watch_candidate(self):
+        old_star = (datetime.now(timezone.utc) - timedelta(days=120)).isoformat()
+        repo = {"archived": False, "starred_at": old_star, "days_since_push": 5, "llm_watch_note": None}
+        result = apply_heuristics(repo, self._cfg())
+        assert result["recent_activity"] is True
+        assert result["watch_candidate"] is False
+
+    def test_recent_active_star_is_watch_candidate(self):
+        new_star = (datetime.now(timezone.utc) - timedelta(days=5)).isoformat()
+        repo = {"archived": False, "starred_at": new_star, "days_since_push": 5, "llm_watch_note": None}
+        result = apply_heuristics(repo, self._cfg())
+        assert result["watch_candidate"] is True
+
+    def test_repo_with_watch_note_is_watch_candidate_unless_archived(self):
+        old_star = (datetime.now(timezone.utc) - timedelta(days=120)).isoformat()
+        repo = {"archived": False, "starred_at": old_star, "days_since_push": 200, "llm_watch_note": "Major release coming."}
+        assert apply_heuristics(repo, self._cfg())["watch_candidate"] is True
+        repo_archived = {**repo, "archived": True}
+        assert apply_heuristics(repo_archived, self._cfg())["watch_candidate"] is False

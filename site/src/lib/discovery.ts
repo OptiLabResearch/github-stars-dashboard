@@ -33,7 +33,7 @@ export interface DiscoveryEntry {
 }
 
 export interface DiscoveryDataset {
-  generated_at: string;
+  generated_at: string | null;
   source_repo_count: number;
   public_source_repo_count?: number;
   entries: DiscoveryEntry[];
@@ -106,7 +106,7 @@ function isDiscoveryEntry(value: unknown): value is DiscoveryEntry {
 export function isDiscoveryDataset(value: unknown): value is DiscoveryDataset {
   if (!isRecord(value)) return false;
   return (
-    typeof value.generated_at === 'string' &&
+    (typeof value.generated_at === 'string' || value.generated_at === null) &&
     typeof value.source_repo_count === 'number' &&
     Number.isFinite(value.source_repo_count) &&
     (value.public_source_repo_count === undefined ||

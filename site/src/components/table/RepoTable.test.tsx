@@ -91,4 +91,22 @@ describe('RepoTable', () => {
 
     expect(useStore.getState().activeRepoFullName).toBe('org/repo');
   });
+
+  it('shows category without programming language in the table', () => {
+    const repo = makeRepo();
+
+    useStore.setState({
+      repos: [repo],
+      viewMode: 'all',
+      searchQuery: '',
+      filters: { category: [], language: [], status: [], topics: [] },
+    });
+
+    render(<RepoTable repos={[repo]} />);
+
+    expect(screen.getByRole('button', { name: 'Category' })).toBeInTheDocument();
+    expect(screen.queryByText(/Category & Lang/i)).not.toBeInTheDocument();
+    expect(screen.getByText('CLI/Tooling')).toBeInTheDocument();
+    expect(screen.queryByText('TypeScript')).not.toBeInTheDocument();
+  });
 });

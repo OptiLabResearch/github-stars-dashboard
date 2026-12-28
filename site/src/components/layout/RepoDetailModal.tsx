@@ -15,7 +15,7 @@ function boolBadge(value: boolean): string {
 
 export function RepoDetailModal({ repo, isOpen, onClose }: RepoDetailModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
-  const { filters, setFilter, selectedRepos, toggleSelection } = useStore();
+  const { selectedRepos, toggleSelection } = useStore();
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -75,16 +75,8 @@ export function RepoDetailModal({ repo, isOpen, onClose }: RepoDetailModalProps)
 
   if (!isOpen || !repo) return null;
 
-  const selectedTopics = filters.topics;
   const isCompared = selectedRepos.includes(repo.full_name);
   const canAddToCompare = isCompared || selectedRepos.length < 6;
-
-  const toggleTopic = (topic: string) => {
-    const nextTopics = selectedTopics.includes(topic)
-      ? selectedTopics.filter((item) => item !== topic)
-      : [...selectedTopics, topic];
-    setFilter('topics', nextTopics);
-  };
 
   return (
     <div
@@ -136,9 +128,9 @@ export function RepoDetailModal({ repo, isOpen, onClose }: RepoDetailModalProps)
 
         <div className="p-5 space-y-6">
           <section>
-            <h3 className="text-sm font-semibold text-[var(--color-gh-strong)] mb-2">Core Metadata</h3>
+            <h3 className="text-sm font-semibold text-[var(--color-gh-strong)] mb-2">Overview</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
-              <div className="bg-[var(--color-gh-bg)] rounded p-3"><span className="text-[var(--color-gh-muted)] block text-xs">Language</span>{repo.language || 'Unknown'}</div>
+              <div className="bg-[var(--color-gh-bg)] rounded p-3"><span className="text-[var(--color-gh-muted)] block text-xs">Category</span>{repo.llm_category || 'Uncategorized'}</div>
               <div className="bg-[var(--color-gh-bg)] rounded p-3"><span className="text-[var(--color-gh-muted)] block text-xs">Stars</span>{repo.stargazers_count.toLocaleString()}</div>
               <div className="bg-[var(--color-gh-bg)] rounded p-3"><span className="text-[var(--color-gh-muted)] block text-xs">Forks</span>{repo.forks_count.toLocaleString()}</div>
               <div className="bg-[var(--color-gh-bg)] rounded p-3"><span className="text-[var(--color-gh-muted)] block text-xs">Days Since Push</span>{repo.days_since_push ?? 'Unknown'}</div>
@@ -146,54 +138,17 @@ export function RepoDetailModal({ repo, isOpen, onClose }: RepoDetailModalProps)
           </section>
 
           <section>
-            <h3 className="text-sm font-semibold text-[var(--color-gh-strong)] mb-2">LLM Enrichment</h3>
+            <h3 className="text-sm font-semibold text-[var(--color-gh-strong)] mb-2">About this project</h3>
             <div className="space-y-2 text-sm">
-              <p><span className="text-[var(--color-gh-muted)]">Category:</span> {repo.llm_category || 'Uncategorized'}</p>
-              <p><span className="text-[var(--color-gh-muted)]">Summary:</span> {repo.llm_summary || 'N/A'}</p>
-              <p><span className="text-[var(--color-gh-muted)]">Watch note:</span> {repo.llm_watch_note || 'N/A'}</p>
-              <p><span className="text-[var(--color-gh-muted)]">Model:</span> {repo.llm_model || 'N/A'} ({repo.llm_status || 'unknown'})</p>
-            </div>
-          </section>
-
-          <section>
-            <div className="flex items-center justify-between gap-3 mb-2">
-              <h3 className="text-sm font-semibold text-[var(--color-gh-strong)]">Topics</h3>
-              {selectedTopics.length > 0 && (
-                <button
-                  onClick={() => setFilter('topics', [])}
-                  className="text-xs text-[var(--color-gh-danger)] hover:bg-[var(--color-gh-danger)]/10 px-2 py-1 rounded-md"
-                >
-                  Clear topic filters
-                </button>
+              <p><span className="text-[var(--color-gh-muted)]">Summary:</span> {repo.llm_summary || repo.description || 'No summary available yet.'}</p>
+              {repo.llm_watch_note && (
+                <p><span className="text-[var(--color-gh-muted)]">Why watch:</span> {repo.llm_watch_note}</p>
               )}
             </div>
-            {repo.topics.length > 0 ? (
-              <div className="flex flex-wrap gap-2">
-                {repo.topics.map((topic) => {
-                  const isSelected = selectedTopics.includes(topic);
-                  return (
-                    <button
-                      key={topic}
-                      onClick={() => toggleTopic(topic)}
-                      className={`px-2.5 py-1 rounded-md border text-xs transition-colors ${
-                        isSelected
-                          ? 'border-[var(--color-gh-accent)] bg-[var(--color-gh-accent)]/15 text-[var(--color-gh-accent)]'
-                          : 'border-[var(--color-gh-border)] bg-[var(--color-gh-bg)] text-[var(--color-gh-muted)] hover:text-[var(--color-gh-strong)] hover:border-[var(--color-gh-muted)]'
-                      }`}
-                      aria-pressed={isSelected}
-                    >
-                      {topic}
-                    </button>
-                  );
-                })}
-              </div>
-            ) : (
-              <p className="text-sm text-[var(--color-gh-muted)]">No topics available for this repository.</p>
-            )}
           </section>
 
           <section>
-            <h3 className="text-sm font-semibold text-[var(--color-gh-strong)] mb-2">Phase 1 Extended Metadata</h3>
+            <h3 className="text-sm font-semibold text-[var(--color-gh-strong)] mb-2">More details</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
               <div className="bg-[var(--color-gh-bg)] rounded p-3">
                 <span className="text-[var(--color-gh-muted)] block text-xs mb-1">License</span>

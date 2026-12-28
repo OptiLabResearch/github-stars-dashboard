@@ -77,7 +77,7 @@ export function RepoTable({ repos }: RepoTableProps) {
   return (
     <div className="flex-1 flex flex-col min-h-0 bg-[var(--color-gh-card)] border border-[var(--color-gh-border)] rounded-lg shadow-sm overflow-hidden">
       {/* Header */}
-      <div className="grid grid-cols-[auto_2fr_1fr_1fr_100px_100px] gap-4 p-4 border-b border-[var(--color-gh-border)] bg-[var(--color-gh-bg)] text-xs font-semibold text-[var(--color-gh-muted)] uppercase tracking-wider">
+      <div className="grid grid-cols-[auto_2fr_1fr_90px_90px] lg:grid-cols-[auto_2fr_1fr_1.5fr_90px_90px] gap-4 p-4 border-b border-[var(--color-gh-border)] bg-[var(--color-gh-bg)] text-xs font-semibold text-[var(--color-gh-muted)] uppercase tracking-wider">
         <div className="w-8 flex items-center justify-center">
           <input type="checkbox" 
             checked={filteredRepos.length > 0 && filteredRepos.slice(0, 6).every(r => selectedRepos.includes(r.full_name))}
@@ -98,9 +98,9 @@ export function RepoTable({ repos }: RepoTableProps) {
           />
         </div>
         <SortableHeader label="Repository" sortKey="full_name" onSort={onSort} />
-        <SortableHeader label="Category & Lang" sortKey="llm_category" onSort={onSort} />
+        <SortableHeader label="Category" sortKey="llm_category" onSort={onSort} />
         <div className="hidden lg:block">
-          <SortableHeader label="Summary" sortKey="language" onSort={onSort} />
+          <SortableHeader label="Summary" sortKey="llm_summary" onSort={onSort} />
         </div>
         <div className="text-right">
           <SortableHeader label="Stats" sortKey="stargazers_count" className="justify-end w-full" onSort={onSort} />
@@ -134,7 +134,7 @@ export function RepoTable({ repos }: RepoTableProps) {
                 }}
                 role="button"
                 tabIndex={0}
-                className="grid grid-cols-[auto_2fr_1fr_1fr_100px_100px] gap-4 p-4 items-center border-b border-[var(--color-gh-border)] hover:bg-[var(--color-gh-hover)] transition-colors group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gh-accent)] focus-visible:ring-inset"
+                className="grid grid-cols-[auto_2fr_1fr_90px_90px] lg:grid-cols-[auto_2fr_1fr_1.5fr_90px_90px] gap-4 px-4 py-3 items-center overflow-hidden border-b border-[var(--color-gh-border)] hover:bg-[var(--color-gh-hover)] transition-colors group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gh-accent)] focus-visible:ring-inset"
                 onClick={() => openRepoModal(repo.full_name)}
                 onKeyDown={(event) => {
                   if (event.key === 'Enter' || event.key === ' ') {
@@ -180,24 +180,23 @@ export function RepoTable({ repos }: RepoTableProps) {
                   <div className="text-xs text-[var(--color-gh-muted)] truncate mt-1">{repo.description}</div>
                 </div>
 
-                <div className="min-w-0 flex flex-col gap-1">
+                <div className="min-w-0 flex items-center">
                   <span
                     className={cn(
-                      'text-xs font-medium px-2 py-0.5 rounded-full w-fit border',
-                      repo.llm_category === 'AI/ML'
+                      'text-xs font-medium px-2.5 py-1 rounded-full w-fit border truncate',
+                      repo.llm_category === 'AI Assistants' || repo.llm_category === 'AI/ML'
                         ? 'bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-900/30 dark:text-purple-400 dark:border-purple-800'
                         : 'bg-[var(--color-gh-border)] text-[var(--color-gh-strong)] border-[var(--color-gh-border)]'
                     )}
                   >
                     {repo.llm_category || 'Uncategorized'}
                   </span>
-                  {repo.language && <div className="text-xs text-[var(--color-gh-muted)] flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-blue-400"></span> {repo.language}
-                  </div>}
                 </div>
 
-                <div className="hidden lg:block text-xs text-[var(--color-gh-muted)] line-clamp-2 pr-4 italic">
-                  {repo.llm_summary || "Waiting for LLM enrichment..."}
+                <div className="hidden lg:block min-w-0 pr-2 overflow-hidden">
+                  <p className="text-xs text-[var(--color-gh-muted)] line-clamp-2 italic leading-relaxed">
+                    {repo.llm_summary || 'Waiting for LLM enrichment...'}
+                  </p>
                 </div>
 
                 <div className="text-right flex flex-col items-end gap-1">

@@ -311,12 +311,17 @@ def apply_heuristics(repo: dict, cfg: dict) -> dict:
 
     days = repo.get("days_since_push")
     recent_activity = days is not None and days <= h["recent_activity_days"]
+    watch_activity_days = h.get("watch_activity_days", 30)
+    watch_recent_activity = days is not None and days <= watch_activity_days
     stale = days is None or days > h["stale_days"]
 
     repo["recent_star"] = recent_star
     repo["recent_activity"] = recent_activity
     repo["stale"] = stale
-    repo["watch_candidate"] = not repo["archived"] and recent_activity
+    # Keep Watch focused on recently starred + active repos (or ones with an explicit AI watch note)
+    repo["watch_candidate"] = not repo["archived"] and (
+        bool(repo.get("llm_watch_note")) or (recent_star and watch_recent_activity)
+    )
     repo["cleanup_candidate"] = repo["archived"] or stale
     return repo
 

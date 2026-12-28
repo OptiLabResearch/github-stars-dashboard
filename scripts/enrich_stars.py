@@ -223,25 +223,23 @@ def needs_enrichment(repo: dict, has_model_token: bool) -> bool:
 
 
 def fallback_category(repo: dict, taxonomy: list[str]) -> str:
-    """Assign a broad local category from public metadata when Models is unavailable."""
+    """Assign a broad, plain-English category from public metadata when Models is unavailable."""
     text = " ".join([
         repo.get("full_name", ""),
         repo.get("description", ""),
         " ".join(repo.get("topics") or []),
-        repo.get("language") or "",
     ]).lower()
     rules = [
-        ("Security", ("security", "auth", "vulnerability", "firewall", "encryption")),
-        ("AI/ML", ("ai", "agent", "llm", "machine-learning", "machine learning", "neural", "model")),
-        ("DevOps/Infra", ("devops", "docker", "kubernetes", "terraform", "infrastructure", "observability", "deployment")),
-        ("Data/Analytics", ("analytics", "data-science", "data science", "etl", "visualization", "dataset")),
-        ("Web/Frontend", ("frontend", "front-end", "react", "vue", "svelte", "css", "web-ui", "web app")),
-        ("Backend/API", ("backend", "back-end", "api", "server", "rest", "graphql", "database")),
-        ("Mobile", ("android", "ios", "mobile", "flutter", "react-native")),
-        ("Game/Graphics", ("game", "graphics", "rendering", "unity", "unreal", "3d")),
-        ("Learning/Docs", ("tutorial", "course", "documentation", "learning", "awesome-list")),
-        ("CLI/Tooling", ("cli", "command-line", "terminal", "developer-tool", "tooling")),
-        ("Language/Framework", ("framework", "programming-language", "compiler", "interpreter")),
+        ("Privacy & Security", ("privacy", "security", "auth", "vulnerability", "firewall", "encryption", "vpn", "password", "adblock", "tracker")),
+        ("AI Assistants", ("ai", "agent", "agents", "llm", "gpt", "claude", "codex", "openai", "gemini", "ollama", "mcp", "machine-learning", "machine learning", "neural", "copilot", "chatbot", "voice")),
+        ("Phone Apps", ("android", "ios", "mobile", "flutter", "react-native", "iphone", "ipad", "apk", "termux")),
+        ("Desktop Apps", ("desktop", "gui", "gtk", "qt", "kde", "plasma", "gnome", "wayland", "hyprland", "macos", "windows", "launcher", "wallpaper", "menu", "electron", "tauri")),
+        ("Self-Hosted", ("self-hosted", "selfhosted", "homelab", "docker", "kubernetes", "server", "nas", "ssh", "monitor", "backup", "cloud", "sync")),
+        ("Media & Games", ("game", "gaming", "video", "audio", "music", "media", "image", "photo", "pdf", "graphics", "rendering", "unity", "unreal", "3d", "player", "stream", "downloader")),
+        ("Data & Research", ("analytics", "data-science", "data science", "research", "scraper", "crawler", "dataset", "etl", "visualization", "dashboard", "notes", "obsidian")),
+        ("Guides & Resources", ("tutorial", "course", "documentation", "docs", "learning", "awesome", "guide", "handbook", "prompts", "cheatsheet", "roadmap")),
+        ("System Utilities", ("cli", "command-line", "terminal", "shell", "power", "battery", "cpu", "gpu", "kernel", "driver", "utility", "tool", "automation", "dotfiles", "config", "linux")),
+        ("Web Tools", ("browser", "extension", "chrome", "firefox", "frontend", "front-end", "web-ui", "web app", "website", "api", "react", "vue", "svelte")),
     ]
     for category, terms in rules:
         if category in taxonomy and any(
@@ -249,8 +247,6 @@ def fallback_category(repo: dict, taxonomy: list[str]) -> str:
             for term in terms
         ):
             return category
-    if repo.get("language") and "Language/Framework" in taxonomy:
-        return "Language/Framework"
     return "Other"
 
 

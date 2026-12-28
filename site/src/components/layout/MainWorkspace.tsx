@@ -7,7 +7,7 @@ import { useMemo } from 'react';
 import { useUrlSync } from '../../hooks/useUrlSync';
 import { getVisibleRepos } from '../../lib/repoSelectors';
 import { StatsStrip } from './StatsStrip';
-import { TopicCloud } from './TopicCloud';
+import { FilterPills } from './FilterPills';
 import { ExportButton } from './ExportButton';
 import { ListSyncPlanButton } from './ListSyncPlanButton';
 import { RepoDetailModal } from './RepoDetailModal';
@@ -19,7 +19,6 @@ export function MainWorkspace({ isLoading }: { isLoading: boolean }) {
     repos,
     viewMode,
     filters,
-    setFilter,
     searchQuery,
     sortCriteria,
     activeRepoFullName,
@@ -43,13 +42,6 @@ export function MainWorkspace({ isLoading }: { isLoading: boolean }) {
     () => repos.find((repo) => repo.full_name === activeRepoFullName) || null,
     [repos, activeRepoFullName]
   );
-
-  const toggleTopic = (topic: string) => {
-    const nextTopics = filters.topics.includes(topic)
-      ? filters.topics.filter((item) => item !== topic)
-      : [...filters.topics, topic];
-    setFilter('topics', nextTopics);
-  };
 
   if (error) {
     return (
@@ -83,17 +75,14 @@ export function MainWorkspace({ isLoading }: { isLoading: boolean }) {
           <div className="flex-1 flex flex-col gap-4 min-h-0">
             <div className="flex flex-col gap-3">
               <StatsStrip repos={visibleRepos} />
-                <div className="flex flex-wrap justify-end gap-2">
-                <ExportButton repos={visibleRepos} viewMode={viewMode} />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <FilterPills />
+                <div className="flex flex-wrap items-center gap-2 ml-auto">
+                  <ExportButton repos={visibleRepos} viewMode={viewMode} />
                   <ListSyncPlanButton repos={visibleRepos} />
+                </div>
               </div>
             </div>
-            <TopicCloud
-              repos={visibleRepos}
-              selectedTopics={filters.topics}
-              onToggleTopic={toggleTopic}
-              onClearTopics={() => setFilter('topics', [])}
-            />
             <RepoTable repos={visibleRepos} />
           </div>
         );
