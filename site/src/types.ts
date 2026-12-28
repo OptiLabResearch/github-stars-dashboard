@@ -51,7 +51,6 @@ export type SortKey =
   | 'full_name'
   | 'llm_category'
   | 'llm_summary'
-  | 'language'
   | 'stargazers_count'
   | 'forks_count'
   | 'days_since_push'
@@ -64,5 +63,13 @@ export interface SortCriterion {
 
 export interface Preferences {
   theme: Theme;
-  density: 'compact' | 'normal' | 'comfortable';
+}
+
+export interface RepoOverride {
+  category?: string;
+  note?: string;
+}
+
+export interface RepoFilters {
+  category: string[];
 }

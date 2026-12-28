@@ -17,6 +17,7 @@ import re
 import sys
 import time
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 import requests
@@ -25,6 +26,11 @@ STARS_PATH = Path(__file__).parent.parent / "data" / "stars.json"
 CONFIG_PATH = Path(__file__).parent.parent / "config.json"
 PROMPT_PATH = Path(__file__).parent.parent / "prompts" / "enrich.txt"
 INFERENCE_URL = "https://models.github.ai/inference/chat/completions"
+MAX_PER_MINUTE_RETRIES = 5
+FALLBACK_RULE_VERSION = 2
+FALLBACK_SUMMARY_PLACEHOLDER = (
+    "No project description is available yet; open the repository README for details."
+)
 
 # Session-wide: models that returned a per-day 429 are skipped for the rest of this run.
 _exhausted_models: set[str] = set()
@@ -44,14 +50,34 @@ def load_prompt_template() -> str:
         return f.read().strip()
 
 
+def clean_readme_text(text: str) -> str:
+    """Strip HTML tags, markdown badges/images, link syntax, and raw URLs for display or prompts."""
+    # Remove nested image links like [![alt](img)](url) first
+    cleaned = re.sub(r"\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)", "", text)
+    # Remove standalone markdown images
+    cleaned = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", cleaned)
+    # Unwrap markdown links [label](url) -> label
+    cleaned = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", cleaned)
+    # Drop empty markdown links [](url)
+    cleaned = re.sub(r"\[\s*\]\([^)]*\)", "", cleaned)
+    # Strip HTML tags and bare URLs
+    cleaned = re.sub(r"<[^>]+>", " ", cleaned)
+    cleaned = re.sub(r"https?://\S+", "", cleaned)
+    cleaned = re.sub(r"[`*_>#]", "", cleaned)
+    return " ".join(cleaned.split())
+
+
 def build_prompt(repo: dict, taxonomy: list[str], template: str) -> str:
     """Substitute template placeholders. Uses .replace() to avoid KeyError on JSON braces."""
+    readme_raw = repo.get("readme_excerpt") or ""
+    readme_clean = clean_readme_text(readme_raw)[:300] if readme_raw else "(none)"
     return (
         template
         .replace("{name}", repo["full_name"].split("/")[-1])
         .replace("{description}", repo.get("description") or "(none)")
         .replace("{language}", repo.get("language") or "(unknown)")
         .replace("{topics}", ", ".join(repo.get("topics") or []) or "(none)")
+        .replace("{readme_excerpt}", readme_clean or "(none)")
         .replace("{taxonomy}", ", ".join(taxonomy))
     )
 
@@ -98,8 +124,19 @@ def _classify_retry(headers: dict, per_minute_threshold: int = 120) -> tuple[str
         ("per_minute", wait_seconds) -- transient; sleep and retry the SAME model
         ("per_day", wait_seconds)    -- daily quota hit; mark exhausted and rotate to next
     """
-    raw = headers.get("retry-after") or headers.get("Retry-After") or "0"
-    retry_after = max(int(raw), 0)
+    raw = str(headers.get("retry-after") or headers.get("Retry-After") or "0").strip()
+    retry_after = 0
+    if raw:
+        try:
+            retry_after = max(int(float(raw)), 0)
+        except ValueError:
+            try:
+                dt = parsedate_to_datetime(raw)
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                retry_after = max(int((dt - datetime.now(timezone.utc)).total_seconds()), 0)
+            except (TypeError, ValueError, OverflowError):
+                retry_after = 60
     if retry_after <= per_minute_threshold:
         return "per_minute", max(retry_after, 1)
     return "per_day", retry_after
@@ -112,7 +149,7 @@ def call_model(
     max_tokens: int,
     per_minute_threshold: int,
 ) -> dict:
-    """POST to the inference API with automatic per-minute 429 retry.
+    """POST to the inference API with bounded per-minute 429 retry.
 
     Returns one of:
         {"status": "ok", "content": str}
@@ -122,7 +159,7 @@ def call_model(
     headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
     payload = _build_payload(model_cfg, prompt, max_tokens)
 
-    while True:
+    for attempt in range(MAX_PER_MINUTE_RETRIES):
         try:
             resp = requests.post(INFERENCE_URL, headers=headers, json=payload, timeout=60)
         except requests.RequestException as exc:
@@ -131,6 +168,8 @@ def call_model(
         if resp.status_code == 429:
             limit_type, wait_secs = _classify_retry(resp.headers, per_minute_threshold)
             if limit_type == "per_minute":
+                if attempt == MAX_PER_MINUTE_RETRIES - 1:
+                    return {"status": "error", "error": f"Exceeded {MAX_PER_MINUTE_RETRIES} per-minute 429 retries"}
                 print(f"    [per-minute 429] {model_cfg['id']} -> sleeping {wait_secs}s ...", file=sys.stderr)
                 time.sleep(wait_secs + 1)
                 continue  # Retry the same model after the per-minute window resets
@@ -139,25 +178,36 @@ def call_model(
         if not resp.ok:
             return {"status": "error", "error": f"HTTP {resp.status_code}: {resp.text[:200]}"}
 
-        choices = resp.json().get("choices", [])
+        try:
+            body = resp.json()
+        except ValueError:
+            return {"status": "error", "error": "Invalid JSON response body"}
+
+        choices = body.get("choices", []) if isinstance(body, dict) else []
         if not choices:
             return {"status": "error", "error": "Empty choices in response"}
 
         content = (choices[0].get("message", {}).get("content") or "").strip()
         return {"status": "ok", "content": content}
 
+    return {"status": "error", "error": f"Exceeded {MAX_PER_MINUTE_RETRIES} per-minute 429 retries"}
+
 
 def _parse_json_response(content: str) -> dict | None:
-    """Try to parse JSON from model output. Falls back to regex extraction for markdown-wrapped JSON."""
+    """Try to parse a JSON object from model output. Falls back to regex extraction for markdown-wrapped JSON."""
     try:
-        return json.loads(content)
+        parsed = json.loads(content)
+        if isinstance(parsed, dict):
+            return parsed
     except json.JSONDecodeError:
         pass
     # Some azure_ml models wrap JSON in ```json ... ``` despite the prompt instruction.
     m = re.search(r"\{.*\}", content, re.DOTALL)
     if m:
         try:
-            return json.loads(m.group())
+            parsed = json.loads(m.group())
+            if isinstance(parsed, dict):
+                return parsed
         except json.JSONDecodeError:
             pass
     return None
@@ -190,12 +240,15 @@ def enrich_repo(
                 continue
 
             category = parsed.get("llm_category")
-            if category not in taxonomy:
+            if not isinstance(category, str) or category not in taxonomy:
                 category = "Other"
 
+            summary = parsed.get("llm_summary")
+            watch_note = parsed.get("llm_watch_note")
+
             repo["llm_category"] = category or None
-            repo["llm_summary"] = parsed.get("llm_summary") or None
-            repo["llm_watch_note"] = parsed.get("llm_watch_note") or None
+            repo["llm_summary"] = summary.strip() if isinstance(summary, str) and summary.strip() else None
+            repo["llm_watch_note"] = watch_note.strip() if isinstance(watch_note, str) and watch_note.strip() else None
             repo["llm_model"] = model_id
             repo["llm_status"] = "ok"
             repo["llm_enriched_at"] = datetime.now(timezone.utc).isoformat()
@@ -224,22 +277,65 @@ def needs_enrichment(repo: dict, has_model_token: bool) -> bool:
 
 def fallback_category(repo: dict, taxonomy: list[str]) -> str:
     """Assign a broad, plain-English category from public metadata when Models is unavailable."""
+    repo_name = (repo.get("full_name") or "").split("/")[-1]
+    repo_name_words = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", repo_name)
     text = " ".join([
-        repo.get("full_name", ""),
-        repo.get("description", ""),
+        repo_name,
+        repo_name_words,
+        repo.get("description") or "",
         " ".join(repo.get("topics") or []),
     ]).lower()
     rules = [
-        ("Privacy & Security", ("privacy", "security", "auth", "vulnerability", "firewall", "encryption", "vpn", "password", "adblock", "tracker")),
-        ("AI Assistants", ("ai", "agent", "agents", "llm", "gpt", "claude", "codex", "openai", "gemini", "ollama", "mcp", "machine-learning", "machine learning", "neural", "copilot", "chatbot", "voice")),
+        ("Privacy & Security", (
+            "security", "auth", "vulnerability", "firewall",
+            "encryption", "vpn", "password", "adblock", "ad-blocker",
+            "anti-tracker", "ad tracker", "malware", "antivirus", "clamav",
+            "hardening", "debloat",
+        )),
+        ("Data & Research", (
+            "nutrition", "calorie-counter", "health tracking", "health-tracking",
+            "time tracker", "time-tracker", "time-tracking", "to-do", "task manager",
+            "analytics", "data-science", "data science", "research", "scraper",
+            "crawler", "dataset", "etl", "visualization", "dashboard", "notes",
+            "obsidian", "trading", "quantitative",
+        )),
+        ("Privacy & Security", ("privacy",)),
+        ("AI Assistants", (
+            "ai", "agent", "agents", "llm", "gpt", "claude", "codex", "openai",
+            "gemini", "ollama", "mcp", "machine-learning", "machine learning",
+            "neural", "copilot", "chatbot", "voice", "agentic",
+        )),
         ("Phone Apps", ("android", "ios", "mobile", "flutter", "react-native", "iphone", "ipad", "apk", "termux")),
-        ("Desktop Apps", ("desktop", "gui", "gtk", "qt", "kde", "plasma", "gnome", "wayland", "hyprland", "macos", "windows", "launcher", "wallpaper", "menu", "electron", "tauri")),
-        ("Self-Hosted", ("self-hosted", "selfhosted", "homelab", "docker", "kubernetes", "server", "nas", "ssh", "monitor", "backup", "cloud", "sync")),
-        ("Media & Games", ("game", "gaming", "video", "audio", "music", "media", "image", "photo", "pdf", "graphics", "rendering", "unity", "unreal", "3d", "player", "stream", "downloader")),
-        ("Data & Research", ("analytics", "data-science", "data science", "research", "scraper", "crawler", "dataset", "etl", "visualization", "dashboard", "notes", "obsidian")),
-        ("Guides & Resources", ("tutorial", "course", "documentation", "docs", "learning", "awesome", "guide", "handbook", "prompts", "cheatsheet", "roadmap")),
-        ("System Utilities", ("cli", "command-line", "terminal", "shell", "power", "battery", "cpu", "gpu", "kernel", "driver", "utility", "tool", "automation", "dotfiles", "config", "linux")),
-        ("Web Tools", ("browser", "extension", "chrome", "firefox", "frontend", "front-end", "web-ui", "web app", "website", "api", "react", "vue", "svelte")),
+        ("Desktop Apps", (
+            "desktop", "gui", "gtk", "qt", "kde", "plasma", "gnome", "wayland",
+            "hyprland", "macos", "windows", "launcher", "wallpaper", "menu",
+            "electron", "tauri", "file explorer",
+        )),
+        ("Self-Hosted", (
+            "self-hosted", "selfhosted", "homelab", "docker", "kubernetes",
+            "server", "nas", "ssh", "monitor", "backup", "cloud", "sync",
+            "local-first", "rss",
+        )),
+        ("Media & Games", (
+            "game", "gaming", "video", "audio", "music", "media", "image",
+            "photo", "pdf", "graphics", "rendering", "unity", "unreal", "3d",
+            "player", "stream", "downloader", "books", "ebook", "torrent",
+            "qbittorrent",
+        )),
+        ("Guides & Resources", (
+            "tutorial", "course", "documentation", "docs", "learning",
+            "awesome", "guide", "handbook", "prompts", "cheatsheet", "roadmap",
+        )),
+        ("Web Tools", (
+            "browser", "extension", "chrome", "firefox", "frontend",
+            "front-end", "web-ui", "web app", "website", "api", "react",
+            "vue", "svelte", "widgets",
+        )),
+        ("System Utilities", (
+            "cli", "command-line", "terminal", "shell", "power", "battery",
+            "cpu", "gpu", "kernel", "driver", "utility", "tool", "automation",
+            "dotfiles", "config", "linux", "disk usage", "archive", "zip",
+        )),
     ]
     for category, terms in rules:
         if category in taxonomy and any(
@@ -251,19 +347,17 @@ def fallback_category(repo: dict, taxonomy: list[str]) -> str:
 
 
 def fallback_summary(repo: dict) -> str:
-    """Use a repository's own public description or a short README line as a fallback."""
+    """Use a repository's own public description or a cleaned README line as a fallback."""
     description = " ".join((repo.get("description") or "").split())
     if description:
         return description[:280]
 
     excerpt = repo.get("readme_excerpt") or ""
     for line in excerpt.splitlines():
-        cleaned = re.sub(r"!\[[^]]*\]\([^)]*\)", "", line)
-        cleaned = re.sub(r"<[^>]+>", "", cleaned)
-        cleaned = re.sub(r"[`*_>#]", "", cleaned).strip()
+        cleaned = clean_readme_text(line)
         if len(cleaned) >= 30:
             return cleaned[:280]
-    return "No project description is available yet; open the repository README for details."
+    return FALLBACK_SUMMARY_PLACEHOLDER
 
 
 def apply_metadata_fallback(repo: dict, taxonomy: list[str]) -> dict:
@@ -298,31 +392,32 @@ def main() -> None:
     else:
         print("GH_MODELS_PAT is not configured; using repository descriptions and metadata.")
 
-    for i, repo in enumerate(repos):
-        if not needs_enrichment(repo, has_model_token=bool(token)):
-            continue
+    try:
+        for i, repo in enumerate(repos):
+            if not needs_enrichment(repo, has_model_token=bool(token)):
+                continue
 
-        if not token:
-            print(f"  [{i + 1}/{len(repos)}] {repo['full_name']} (metadata fallback)")
-            repos[i] = apply_metadata_fallback(repo, taxonomy)
-            continue
+            if not token:
+                print(f"  [{i + 1}/{len(repos)}] {repo['full_name']} (metadata fallback)")
+                repos[i] = apply_metadata_fallback(repo, taxonomy)
+                continue
 
-        # Stop early if all models are exhausted — no point continuing
-        available = [m for m in model_chain if m["id"] not in _exhausted_models]
-        if not available:
-            remaining = sum(1 for r in repos[i:] if needs_enrichment(r))
-            print(f"\n  All models exhausted. {remaining} repos left unenriched.", file=sys.stderr)
-            break
+            # Stop early if all models are exhausted — no point continuing
+            available = [m for m in model_chain if m["id"] not in _exhausted_models]
+            if not available:
+                remaining = sum(1 for r in repos[i:] if needs_enrichment(r, has_model_token=bool(token)))
+                print(f"\n  All models exhausted. {remaining} repos left unenriched.", file=sys.stderr)
+                break
 
-        print(f"  [{i + 1}/{len(repos)}] {repo['full_name']}")
-        repos[i] = enrich_repo(
-            token, repo, model_chain, max_tokens, per_minute_threshold,
-            prompt_template, taxonomy,
-        )
-        time.sleep(request_delay)
-
-    with open(STARS_PATH, "w", encoding="utf-8") as f:
-        json.dump(repos, f, indent=2, ensure_ascii=False)
+            print(f"  [{i + 1}/{len(repos)}] {repo['full_name']}")
+            repos[i] = enrich_repo(
+                token, repo, model_chain, max_tokens, per_minute_threshold,
+                prompt_template, taxonomy,
+            )
+            time.sleep(request_delay)
+    finally:
+        with open(STARS_PATH, "w", encoding="utf-8") as f:
+            json.dump(repos, f, indent=2, ensure_ascii=False)
 
     ok = sum(1 for r in repos if r.get("llm_status") == "ok")
     failed = sum(1 for r in repos if r.get("llm_status") == "failed")

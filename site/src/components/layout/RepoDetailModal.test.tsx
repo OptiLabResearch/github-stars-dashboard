@@ -43,7 +43,7 @@ function makeRepo(): Repository {
       has_readme: true,
     },
     cached_pushed_at: '2026-04-01T00:00:00Z',
-    llm_category: 'CLI/Tooling',
+    llm_category: 'System Utilities',
     llm_summary: 'Summary',
     llm_watch_note: 'Watch note',
     llm_model: 'openai/gpt-4o',
@@ -58,9 +58,10 @@ beforeEach(() => {
     repos: [],
     viewMode: 'all',
     searchQuery: '',
-    filters: { category: [], language: [], status: [], topics: [] },
+    filters: { category: [] },
     sortCriteria: [],
     selectedRepos: [],
+    repoOverrides: {},
     activeRepoFullName: 'org/repo',
   });
 });
@@ -70,7 +71,7 @@ afterEach(() => {
   useStore.setState({
     activeRepoFullName: null,
     selectedRepos: [],
-    filters: { category: [], language: [], status: [], topics: [] },
+    filters: { category: [] },
   });
 });
 
@@ -137,7 +138,7 @@ describe('RepoDetailModal', () => {
 
     expect(screen.queryByText('TypeScript')).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: /topics/i })).not.toBeInTheDocument();
-    expect(screen.getByText('CLI/Tooling')).toBeInTheDocument();
+    expect(screen.getAllByText('System Utilities').length).toBeGreaterThan(0);
 
     await user.click(screen.getByRole('button', { name: /add to compare/i }));
     expect(useStore.getState().selectedRepos).toContain('org/repo');

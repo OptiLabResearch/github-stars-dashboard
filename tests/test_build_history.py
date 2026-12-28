@@ -120,11 +120,32 @@ def test_main_replaces_existing_day_snapshot(tmp_path, monkeypatch):
     ]
 
 
-def test_load_json_returns_empty_list_for_invalid_json(tmp_path):
-    invalid = tmp_path / "history.json"
-    invalid.write_text("", encoding="utf-8")
+def test_load_json_returns_empty_list_for_empty_file(tmp_path):
+    empty = tmp_path / "history.json"
+    empty.write_text("", encoding="utf-8")
 
-    assert build_history.load_json(invalid) == []
+    assert build_history.load_json(empty) == []
+
+
+def test_load_json_raises_for_corrupted_json(tmp_path):
+    corrupt = tmp_path / "history.json"
+    corrupt.write_text("{not-valid-json", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="invalid JSON"):
+        build_history.load_json(corrupt)
+
+
+def test_merge_history_snapshots_prunes_oldest_when_max_days_set():
+    existing = [
+        {"date": f"2026-04-{day:02d}", "repos": [make_repo("a/repo")]}
+        for day in range(1, 5)
+    ]
+    merged = build_history.merge_history_snapshots(
+        existing,
+        {"date": "2026-04-05", "repos": [make_repo("a/repo")]},
+        max_days=3,
+    )
+    assert [entry["date"] for entry in merged] == ["2026-04-03", "2026-04-04", "2026-04-05"]
 
 
 def test_filter_public_repos_requires_visibility():

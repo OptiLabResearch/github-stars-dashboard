@@ -4,7 +4,6 @@ const VALID_SORT_KEYS: SortKey[] = [
   'full_name',
   'llm_category',
   'llm_summary',
-  'language',
   'stargazers_count',
   'forks_count',
   'days_since_push',

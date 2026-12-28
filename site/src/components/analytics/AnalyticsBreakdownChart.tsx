@@ -32,7 +32,11 @@ export function AnalyticsBreakdownChart({
           No repos match this scope.
         </div>
       ) : (
-        <div className="h-[15rem]">
+        <div
+          className="h-[18rem]"
+          role="img"
+          aria-label={`${title}: ${data.map((item) => `${item.label} ${item.count}`).join(', ')}`}
+        >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data} layout="vertical" margin={{ top: 0, right: 12, bottom: 0, left: 8 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--color-gh-border)" />
@@ -45,7 +49,7 @@ export function AnalyticsBreakdownChart({
               <YAxis
                 type="category"
                 dataKey="label"
-                width={110}
+                width={145}
                 stroke="var(--color-gh-muted)"
                 tick={{ fill: 'var(--color-gh-muted)', fontSize: 12 }}
               />

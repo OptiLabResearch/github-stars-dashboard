@@ -1,4 +1,5 @@
 import { ArrowDownRight, ArrowUpRight, GitFork, Star } from 'lucide-react';
+import { useStore } from '../../store/useStore';
 import type { TrendingDelta } from '../../lib/analytics';
 
 interface AnalyticsTrendingPanelProps {
@@ -18,6 +19,7 @@ export function AnalyticsTrendingPanel({
   items,
   direction,
 }: AnalyticsTrendingPanelProps) {
+  const openRepoModal = useStore((state) => state.openRepoModal);
   const icon = direction === 'up' ? ArrowUpRight : ArrowDownRight;
   const tone =
     direction === 'up'
@@ -56,7 +58,15 @@ export function AnalyticsTrendingPanel({
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h3 className="truncate text-sm font-semibold text-[var(--color-gh-strong)]">{item.full_name}</h3>
+                    <h3 className="truncate text-sm font-semibold text-[var(--color-gh-strong)]">
+                      <button
+                        type="button"
+                        onClick={() => openRepoModal(item.full_name)}
+                        className="truncate text-left text-[var(--color-gh-accent)] hover:underline"
+                      >
+                        {item.full_name}
+                      </button>
+                    </h3>
                     <p className="mt-1 flex flex-wrap gap-2 text-xs text-[var(--color-gh-muted)]">
                       <span className="inline-flex items-center gap-1">
                         <Star className={`h-3 w-3 ${starTone}`} />

@@ -28,12 +28,6 @@ class TestContentHash:
         repo2 = {"description": "A CLI tool", "topics": ["cli"], "language": "Go", "archived": False}
         assert content_hash(repo1) == content_hash(repo2)
 
-
-def test_stars_url_uses_configured_public_user_endpoint():
-    url = starred_repositories_url("OptiLabResearch")
-    assert url == "https://api.github.com/users/OptiLabResearch/starred?per_page=100&direction=desc"
-    assert "/user/starred" not in url
-
     def test_different_description_different_hash(self):
         repo1 = {"description": "Old description", "topics": [], "language": "Python", "archived": False}
         repo2 = {"description": "New description", "topics": [], "language": "Python", "archived": False}
@@ -82,6 +76,16 @@ def test_stars_url_uses_configured_public_user_endpoint():
         repo2 = {"description": "test", "topics": [], "language": "Python", "archived": False,
                  "stargazers_count": 9999, "pushed_at": "2026-04-01"}
         assert content_hash(repo1) == content_hash(repo2)
+
+    def test_extra_payload_invalidates_hash(self):
+        repo = {"description": "test", "topics": [], "language": "Python", "archived": False}
+        assert content_hash(repo, extra={"fallback_version": 1}) != content_hash(repo, extra={"fallback_version": 2})
+
+
+def test_stars_url_uses_configured_public_user_endpoint():
+    url = starred_repositories_url("OptiLabResearch")
+    assert url == "https://api.github.com/users/OptiLabResearch/starred?per_page=100&direction=desc"
+    assert "/user/starred" not in url
 
 
 class TestShouldPreserveLlm:

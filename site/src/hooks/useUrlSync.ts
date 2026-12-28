@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import { useStore } from '../store/useStore';
 import type { ViewMode } from '../types';
 import {
@@ -11,8 +10,19 @@ import {
 
 const VALID_MODES: ViewMode[] = ['all', 'watch', 'discover', 'compare', 'cleanup', 'analytics'];
 
+function readStateFromLocation() {
+  const params = new URLSearchParams(window.location.search);
+  const nav = params.get('nav');
+  return {
+    viewMode: nav && VALID_MODES.includes(nav as ViewMode) ? (nav as ViewMode) : ('all' as ViewMode),
+    searchQuery: params.get('q') ?? '',
+    categories: parseCsvParam(params.get('categories')),
+    sortCriteria: parseSortParam(params.get('sort')),
+  };
+}
+
+/** Synchronize dashboard navigation, search, category filter, and sort state with URL query params. */
 export function useUrlSync() {
-  const [searchParams, setSearchParams] = useSearchParams();
   const {
     viewMode,
     setViewMode,
@@ -23,63 +33,46 @@ export function useUrlSync() {
     sortCriteria,
     setSortCriteria,
   } = useStore();
-  const writingRef = useRef(false);
+  const initializedRef = useRef(false);
 
-  // Read from URL — only reacts to actual URL changes (back/forward, external navigation)
+  // Hydrate once on mount and react to browser back/forward navigation
   useEffect(() => {
-    // Skip if the URL change originated from our own write effect
-    if (writingRef.current) {
-      writingRef.current = false;
-      return;
+    const applyFromUrl = () => {
+      const next = readStateFromLocation();
+      setViewMode(next.viewMode);
+      setSearchQuery(next.searchQuery);
+      setFilter('category', next.categories);
+      setSortCriteria(next.sortCriteria);
+    };
+
+    if (!initializedRef.current) {
+      initializedRef.current = true;
+      applyFromUrl();
     }
 
-    const nav = searchParams.get('nav');
-    if (nav && VALID_MODES.includes(nav as ViewMode)) {
-      setViewMode(nav as ViewMode);
-    } else {
-      setViewMode('all');
-    }
+    window.addEventListener('popstate', applyFromUrl);
+    return () => window.removeEventListener('popstate', applyFromUrl);
+  }, [setViewMode, setSearchQuery, setFilter, setSortCriteria]);
 
-    const q = searchParams.get('q');
-    setSearchQuery(q ?? '');
-
-    setFilter('category', parseCsvParam(searchParams.get('categories')));
-    setFilter('language', parseCsvParam(searchParams.get('languages')));
-    setFilter('topics', parseCsvParam(searchParams.get('topics')));
-
-    setSortCriteria(parseSortParam(searchParams.get('sort')));
-  }, [searchParams, setViewMode, setSearchQuery, setFilter, setSortCriteria]);
-
-  // Write to URL on state change
+  // Write store changes to URL without polluting browser history or relying on react-router
   useEffect(() => {
+    if (!initializedRef.current) return;
+
     const newParams = new URLSearchParams();
-
     if (viewMode !== 'all') newParams.set('nav', viewMode);
     if (searchQuery) newParams.set('q', searchQuery);
+
     const categories = serializeCsvParam(filters.category);
     if (categories) newParams.set('categories', categories);
-
-    const languages = serializeCsvParam(filters.language);
-    if (languages) newParams.set('languages', languages);
-
-    const topics = serializeCsvParam(filters.topics);
-    if (topics) newParams.set('topics', topics);
 
     const sort = serializeSortParam(sortCriteria);
     if (sort) newParams.set('sort', sort);
 
-    const current = new URLSearchParams(window.location.search);
-    if (current.toString() !== newParams.toString()) {
-      writingRef.current = true;
-      setSearchParams(newParams, { replace: true });
+    const nextQuery = newParams.toString();
+    const currentQuery = window.location.search.replace(/^\?/, '');
+    if (nextQuery !== currentQuery) {
+      const nextUrl = `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ''}${window.location.hash}`;
+      window.history.replaceState(null, '', nextUrl);
     }
-  }, [
-    viewMode,
-    searchQuery,
-    filters.category,
-    filters.language,
-    filters.topics,
-    sortCriteria,
-    setSearchParams,
-  ]);
+  }, [viewMode, searchQuery, filters.category, sortCriteria]);
 }

@@ -27,7 +27,7 @@ function makeRepo(fullName: string, stars: number, daysSincePush: number, watchC
     stale: false,
     watch_candidate: watchCandidate,
     cleanup_candidate: cleanupCandidate,
-    llm_category: 'CLI/Tooling',
+    llm_category: 'System Utilities',
     llm_summary: 'Summary',
     llm_watch_note: 'Watch note',
     llm_model: 'openai/gpt-4o',
@@ -40,7 +40,7 @@ function makeRepo(fullName: string, stars: number, daysSincePush: number, watchC
 beforeEach(() => {
   useStore.setState({
     searchQuery: '',
-    filters: { category: [], language: [], status: [], topics: [] },
+    filters: { category: [] },
     sortCriteria: [],
     viewMode: 'compare',
     repos: [],
@@ -62,9 +62,10 @@ describe('ComparePanel', () => {
 
     render(<ComparePanel />);
 
+    expect(screen.getByText('Compare Repos')).toBeInTheDocument();
     expect(screen.getByText('Repos').closest('div')).toHaveTextContent('2');
     expect(screen.getByText('Avg Stars').closest('div')).toHaveTextContent('15');
-    expect(screen.getByText('Avg Push Age').closest('div')).toHaveTextContent('10d');
+    expect(screen.getByText('Avg Days Since Update').closest('div')).toHaveTextContent('10d');
     expect(screen.getByText('Watch / Cleanup').closest('div')).toHaveTextContent('1 / 1');
 
     await user.click(screen.getAllByRole('button', { name: /view details/i })[0]);

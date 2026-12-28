@@ -52,3 +52,24 @@ def test_metadata_fallback_populates_dashboard_fields():
     assert result["llm_category"] == "System Utilities"
     assert result["llm_summary"] == "A CLI tool"
     assert result["llm_status"] == "fallback"
+
+
+def test_health_and_time_trackers_are_not_misclassified_as_privacy():
+    nutrition = {"full_name": "org/openNutrition", "description": "Open-source food and body-weight tracker", "topics": []}
+    activity = {"full_name": "org/activitywatch", "description": "Automated time tracker", "topics": []}
+    assert fallback_category(nutrition, TAXONOMY) == "Data & Research"
+    assert fallback_category(activity, TAXONOMY) == "Data & Research"
+
+
+def test_fallback_summary_skips_badge_only_lines_and_unwraps_links():
+    repo = {
+        "description": "",
+        "readme_excerpt": (
+            "[![CI](https://img.shields.io/badge/ci-ok)](https://github.com/org/repo/actions/workflows/ci.yml)\n"
+            "A collection of [Agent Skills](https://example.com/skills) for everyday automation tasks."
+        ),
+    }
+    summary = fallback_summary(repo)
+    assert "shields.io" not in summary
+    assert "[Agent Skills]" not in summary
+    assert "A collection of Agent Skills for everyday automation tasks." == summary

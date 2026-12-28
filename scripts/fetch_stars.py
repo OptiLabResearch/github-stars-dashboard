@@ -22,22 +22,25 @@ import requests
 GITHUB_API = "https://api.github.com"
 STARS_PATH = Path(__file__).parent.parent / "data" / "stars.json"
 PER_PAGE = 100
+FALLBACK_RULE_VERSION = 2
+MAX_RATE_LIMIT_RETRIES = 2
 
 
-def content_hash(repo: dict) -> str:
-    """Return an MD5 hex digest of the fields that influence LLM enrichment output.
+def content_hash(repo: dict, extra: dict | None = None) -> str:
+    """Return an MD5 hex digest of the fields that influence LLM/fallback enrichment output.
 
-    Only description, topics (sorted), language, and archived are included.
-    Other fields (stargazers, pushed_at, etc.) are intentionally excluded — they
-    change frequently but don't meaningfully change what an LLM would say about
-    the repo's purpose or category.
+    Only description, topics (sorted), language, and archived are included by default.
+    Pass `extra` (e.g. taxonomy + fallback_version) to invalidate caches when
+    categories or fallback rules change.
     """
-    relevant = {
+    relevant: dict = {
         "description": repo.get("description") or "",
         "topics": sorted(repo.get("topics") or []),
         "language": repo.get("language") or "",
         "archived": repo.get("archived", False),
     }
+    if extra:
+        relevant["_extra"] = extra
     return hashlib.md5(json.dumps(relevant, sort_keys=True).encode()).hexdigest()
 
 
@@ -92,13 +95,33 @@ def starred_repositories_url(username: str) -> str:
     return f"{GITHUB_API}/users/{quote(username, safe='')}/starred?per_page={PER_PAGE}&direction=desc"
 
 
+def _parse_rate_limit_wait(resp: requests.Response) -> int:
+    retry_after = resp.headers.get("Retry-After") or resp.headers.get("retry-after")
+    if retry_after:
+        try:
+            return min(max(int(float(retry_after)), 1) + 2, 120)
+        except ValueError:
+            pass
+    reset_raw = resp.headers.get("X-RateLimit-Reset")
+    if reset_raw:
+        try:
+            return min(max(int(float(reset_raw)) - int(time.time()), 1) + 2, 120)
+        except ValueError:
+            pass
+    return 60
+
+
 def _get_with_rate_limit_retry(session: requests.Session, url: str, timeout: int) -> requests.Response:
     headers = {"Accept": _accept_header_for_url(url)}
     resp = session.get(url, headers=headers, timeout=timeout)
-    if resp.status_code == 403 and "rate limit" in resp.text.lower():
-        reset_ts = int(resp.headers.get("X-RateLimit-Reset", time.time() + 60))
-        wait = max(reset_ts - int(time.time()), 1) + 2
-        print(f"  Rate limit hit. Waiting {wait}s …", file=sys.stderr)
+    for _ in range(MAX_RATE_LIMIT_RETRIES):
+        is_rate_limited = resp.status_code == 429 or (
+            resp.status_code == 403 and "rate limit" in resp.text.lower()
+        )
+        if not is_rate_limited:
+            return resp
+        wait = _parse_rate_limit_wait(resp)
+        print(f"  Rate limit hit (HTTP {resp.status_code}). Waiting {wait}s …", file=sys.stderr)
         time.sleep(wait)
         resp = session.get(url, headers=headers, timeout=timeout)
     return resp
@@ -385,6 +408,10 @@ def main() -> None:
     url = starred_repositories_url(username)
     all_repos: list[dict] = []
     page_num = 0
+    taxonomy_extra = {
+        "taxonomy": cfg.get("llm_category_taxonomy", []),
+        "fallback_version": FALLBACK_RULE_VERSION,
+    } if "llm_category_taxonomy" in cfg else None
 
     print("Fetching starred repositories …")
     while url:
@@ -403,15 +430,13 @@ def main() -> None:
                 stored = existing_data[repo["full_name"]]
 
                 # 1. Extended metadata caching strategy
+                repo.update({k: stored.get(k) for k in EXTENDED_METADATA_FIELDS})
                 cached_push = stored.get("cached_pushed_at")
-                if cached_push == current_push and current_push is not None:
-                    repo.update({k: stored.get(k) for k in EXTENDED_METADATA_FIELDS})
-                else:
-                    repo.update({k: stored.get(k) for k in EXTENDED_METADATA_FIELDS})
+                if cached_push != current_push or current_push is None:
                     repo = enrich_dashboard_metadata(session, repo)
 
-                # 2. Enrichment caching strategy
-                fresh = content_hash(repo)
+                # 2. Enrichment caching strategy (invalidated when metadata, taxonomy, or fallback rules change)
+                fresh = content_hash(repo, extra=taxonomy_extra)
                 if stored.get("llm_status") == "ok":
                     preserve, reason = _should_preserve_llm(fresh, stored, max_age_days=30)
                     if preserve:
@@ -420,14 +445,16 @@ def main() -> None:
                         _reprocess_reasons[reason] = _reprocess_reasons.get(reason, 0) + 1
                 elif stored.get("llm_status") == "fallback" and stored.get("llm_content_hash") == fresh:
                     repo.update({k: stored.get(k) for k in LLM_FIELDS})
+                elif stored.get("llm_status") == "fallback":
+                    _reprocess_reasons["rules_or_content_changed"] = _reprocess_reasons.get("rules_or_content_changed", 0) + 1
                 else:
                     _reprocess_reasons["failed_previous"] = _reprocess_reasons.get("failed_previous", 0) + 1
             else:
                 repo = enrich_dashboard_metadata(session, repo)
                 _reprocess_reasons["new_repo"] = _reprocess_reasons.get("new_repo", 0) + 1
 
-            # Always write the current content hash (reflects today's GitHub API data)
-            repo["llm_content_hash"] = content_hash(repo)
+            # Always write the current content hash (reflects today's GitHub API data + taxonomy)
+            repo["llm_content_hash"] = content_hash(repo, extra=taxonomy_extra)
             all_repos.append(repo)
 
     if _reprocess_reasons:
@@ -444,26 +471,7 @@ def main() -> None:
     with open(STARS_PATH, "w", encoding="utf-8") as f:
         json.dump(all_repos, f, indent=2, ensure_ascii=False)
 
-    print(f"\nDone. {len(all_repos)} repos written to {STARS_PATH}")
-
-    private_count = sum(1 for r in all_repos if r.get("visibility") == "private")
-    internal_count = sum(1 for r in all_repos if r.get("visibility") == "internal")
-    non_public_count = private_count + internal_count
-    if non_public_count:
-        breakdown = ", ".join(
-            part
-            for part in (
-                f"{private_count} private" if private_count else "",
-                f"{internal_count} internal" if internal_count else "",
-            )
-            if part
-        )
-        print(
-            f"\nNOTE: data/stars.json includes {non_public_count} non-public repositories "
-            f"({breakdown}) accessible to your token. Review before publishing to GitHub Pages."
-        )
-    else:
-        print("\nNOTE: data/stars.json includes only public repositories.")
+    print(f"\nDone. {len(all_repos)} public repos written to {STARS_PATH}")
 
 
 if __name__ == "__main__":

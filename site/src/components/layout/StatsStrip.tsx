@@ -36,7 +36,7 @@ export function StatsStrip({ repos }: StatsStripProps) {
       accent: 'text-[var(--color-gh-danger)]',
     },
     {
-      label: 'Avg Push Age',
+      label: 'Avg Days Since Update',
       value: avgDaysSincePush === null ? '—' : `${avgDaysSincePush}d`,
       icon: Activity,
       accent: 'text-[var(--color-gh-strong)]',

@@ -40,7 +40,7 @@ function makeRepo(overrides: Partial<Repository>): Repository {
     commit_activity_52w: null,
     community_health: null,
     cached_pushed_at: '2026-04-01T00:00:00Z',
-    llm_category: 'CLI/Tooling',
+    llm_category: 'System Utilities',
     llm_summary: 'summary',
     llm_watch_note: 'note',
     llm_model: 'openai/gpt-4o',
@@ -220,5 +220,21 @@ describe('calculatePortfolioHealthScore', () => {
       maintenanceHealth: 50,
       metadataDepth: 50,
     });
+  });
+});
+
+describe('bucketCounts collision handling', () => {
+  it('avoids colliding with an existing Other category', () => {
+    const buckets = bucketCounts(
+      [{ cat: 'Other' }, { cat: 'Other' }, { cat: 'AI Assistants' }, { cat: 'Desktop Apps' }],
+      (item) => item.cat,
+      2
+    );
+
+    expect(buckets).toEqual([
+      { label: 'Other', count: 2 },
+      { label: 'AI Assistants', count: 1 },
+      { label: 'All other categories', count: 1 },
+    ]);
   });
 });

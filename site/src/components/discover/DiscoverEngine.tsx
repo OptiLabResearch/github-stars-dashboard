@@ -1,6 +1,7 @@
 import { ExternalLink, Loader2, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { DiscoverSuggestions } from './DiscoverSuggestions';
+import { useStore } from '../../store/useStore';
 import {
   isDiscoveryDataset,
   normalizeDiscoveryDataset,
@@ -22,6 +23,7 @@ function formatCount(value: number): string {
 }
 
 export function DiscoverEngine() {
+  const { dismissedSuggestions, dismissSuggestion, clearDismissedSuggestions } = useStore();
   const [dataset, setDataset] = useState<DiscoveryDataset | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'missing' | 'error'>('loading');
   const [error, setError] = useState<string | null>(null);
@@ -58,11 +60,11 @@ export function DiscoverEngine() {
         if (controller.signal.aborted) return;
         setDataset(normalizeDiscoveryDataset(payload));
         setStatus('ready');
-      } catch (error) {
+      } catch (err) {
         if (controller.signal.aborted) return;
         setDataset(null);
         setStatus('error');
-        setError(error instanceof Error ? error.message : 'Failed to load discovery suggestions');
+        setError(err instanceof Error ? err.message : 'Failed to load discovery suggestions');
       }
     }
 
@@ -73,11 +75,24 @@ export function DiscoverEngine() {
     };
   }, []);
 
-  const entries = useMemo(() => dataset?.entries ?? [], [dataset]);
+  const dismissedSet = useMemo(() => new Set(dismissedSuggestions), [dismissedSuggestions]);
+
+  const entries = useMemo(() => {
+    const raw = dataset?.entries ?? [];
+    if (dismissedSet.size === 0) return raw;
+    return raw
+      .map((entry) => ({
+        ...entry,
+        suggestions: entry.suggestions.filter((item) => !dismissedSet.has(item.full_name)),
+      }))
+      .filter((entry) => entry.suggestions.length > 0);
+  }, [dataset, dismissedSet]);
+
   const totalSuggestions = useMemo(
     () => entries.reduce((sum, entry) => sum + entry.suggestions.length, 0),
     [entries]
   );
+
   return (
     <div className="flex min-h-0 flex-col gap-4">
       <section className="rounded-md border border-[var(--color-gh-border)] bg-[var(--color-gh-card)] p-5 shadow-sm">
@@ -89,19 +104,19 @@ export function DiscoverEngine() {
             </div>
             <h1 className="text-2xl font-semibold text-[var(--color-gh-strong)]">Similar projects to explore</h1>
             <p className="max-w-3xl text-sm text-[var(--color-gh-muted)]">
-              Find GitHub projects you haven&apos;t starred yet, matched to topics in the repositories you already save.
+              Find GitHub projects you haven&apos;t starred yet, matched to the repositories you already save.
             </p>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-md border border-[var(--color-gh-border)] bg-[var(--color-gh-bg)] p-3">
-              <div className="text-xs uppercase tracking-wide text-[var(--color-gh-muted)]">Generated</div>
+              <div className="text-xs uppercase tracking-wide text-[var(--color-gh-muted)]">Updated</div>
               <div className="mt-1 text-sm font-semibold text-[var(--color-gh-strong)]">
                 {dataset?.generated_at ? formatDateLabel(dataset.generated_at) : 'Not run yet'}
               </div>
             </div>
             <div className="rounded-md border border-[var(--color-gh-border)] bg-[var(--color-gh-bg)] p-3">
-              <div className="text-xs uppercase tracking-wide text-[var(--color-gh-muted)]">Sources</div>
+              <div className="text-xs uppercase tracking-wide text-[var(--color-gh-muted)]">Matched from</div>
               <div className="mt-1 text-sm font-semibold text-[var(--color-gh-strong)]">
                 {dataset ? formatCount(dataset.source_repo_count) : '0'}
               </div>
@@ -131,8 +146,8 @@ export function DiscoverEngine() {
 
       {status === 'missing' && (
         <div className="rounded-md border border-dashed border-[var(--color-gh-border)] bg-[var(--color-gh-card)] p-6 text-sm text-[var(--color-gh-muted)]">
-          No discovery dataset is available yet. Run <code className="rounded bg-[var(--color-gh-bg)] px-1 py-0.5">python scripts/discover_similar.py</code>{' '}
-          to generate the topic-based suggestions.
+          No discovery dataset is available yet. In GitHub, open <strong>Actions → Rebuild Discovery Suggestions → Run workflow</strong>{' '}
+          (or run <code className="rounded bg-[var(--color-gh-bg)] px-1 py-0.5">python scripts/discover_similar.py</code> locally) to generate suggestions.
         </div>
       )}
 
@@ -144,43 +159,56 @@ export function DiscoverEngine() {
                 Discovery suggestions haven&apos;t been generated yet.
               </p>
               <p>
-                In your GitHub repository, open <strong>Actions → Rebuild Discovery Suggestions → Run workflow</strong>{' '}
-                (or run <code className="rounded bg-[var(--color-gh-bg)] px-1 py-0.5">python scripts/discover_similar.py</code> locally) to populate this tab with similar projects.
+                In your GitHub repository, open <strong>Actions → Rebuild Discovery Suggestions → Run workflow</strong> to populate this tab with similar projects.
               </p>
             </div>
+          ) : dismissedSuggestions.length > 0 ? (
+            <div className="space-y-2">
+              <p>All current suggestions are hidden.</p>
+              <button
+                type="button"
+                onClick={clearDismissedSuggestions}
+                className="text-[var(--color-gh-accent)] hover:underline"
+              >
+                Show {dismissedSuggestions.length} hidden suggestion{dismissedSuggestions.length === 1 ? '' : 's'}
+              </button>
+            </div>
           ) : (
-            <p>The discovery pipeline ran successfully, but no suggestions were produced for the current dataset.</p>
+            <p>The discovery check ran, but no new suggestions were found right now.</p>
           )}
         </div>
       )}
 
-        {status === 'ready' && entries.length > 0 && (
+      {status === 'ready' && entries.length > 0 && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--color-gh-muted)]">
-            <p>
-              Showing {formatCount(entries.length)} discovery threads.
-            </p>
-            <p>
-              {dataset?.public_source_repo_count !== undefined
-                ? `${formatCount(dataset.public_source_repo_count)} public source repos in the published copy.`
-                : 'Published copy is generated from the public subset.'}
-            </p>
+            <p>Showing {formatCount(entries.length)} suggestion groups based on your saved projects.</p>
+            {dismissedSuggestions.length > 0 && (
+              <button
+                type="button"
+                onClick={clearDismissedSuggestions}
+                className="text-xs text-[var(--color-gh-accent)] hover:underline"
+              >
+                Restore {dismissedSuggestions.length} hidden
+              </button>
+            )}
           </div>
 
           <div className="space-y-4">
             {entries.map((entry, index) => (
-              <DiscoverSuggestions key={entry.source.full_name} entry={entry} rank={index + 1} />
+              <DiscoverSuggestions
+                key={entry.source.full_name}
+                entry={entry}
+                rank={index + 1}
+                onDismiss={dismissSuggestion}
+              />
             ))}
           </div>
 
           <div className="flex flex-wrap items-center gap-3 rounded-md border border-[var(--color-gh-border)] bg-[var(--color-gh-bg)] p-3 text-xs text-[var(--color-gh-muted)]">
             <span className="inline-flex items-center gap-1">
               <ExternalLink className="h-3.5 w-3.5" />
-              Suggestions are filtered to repos you have not already starred.
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <ExternalLink className="h-3.5 w-3.5" />
-              Public site data excludes non-public source repos and non-public suggestions.
+              Only public projects you haven&apos;t starred yet are shown.
             </span>
           </div>
         </div>

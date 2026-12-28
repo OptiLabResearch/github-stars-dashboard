@@ -8,7 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 
-from sync_github_lists import SyncError, build_changes, load_plan, validate_plan
+from sync_github_lists import SyncError, build_changes, load_backup, load_plan, load_plan_with_meta, validate_plan
 
 
 def test_load_plan_groups_duplicate_repo_assignments(tmp_path):
@@ -48,3 +48,34 @@ def test_membership_diff_preserves_existing_lists():
     memberships = {"owner/repo": {"AI Coding"}}
     assert build_changes(assignments, memberships) == {"owner/repo": {"AI/ML", "CLI/Tooling"}}
     assert build_changes(assignments, {"owner/repo": {"AI Coding", "AI/ML", "CLI/Tooling"}}) == {}
+
+
+def test_load_plan_enforces_32_char_list_limit_and_validates_repo_names(tmp_path):
+    too_long = tmp_path / "long.json"
+    too_long.write_text(json.dumps({
+        "version": 1,
+        "username": "OptiLabResearch",
+        "assignments": [{"repository": "owner/repo", "list": "x" * 33}],
+    }))
+    with pytest.raises(SyncError, match="1-32 characters"):
+        load_plan_with_meta(too_long)
+
+    dot_repo = tmp_path / "dot.json"
+    dot_repo.write_text(json.dumps({
+        "version": 1,
+        "username": "OptiLabResearch",
+        "assignments": [{"repository": "../repo", "list": "Apps"}],
+    }))
+    with pytest.raises(SyncError, match="Invalid repository name"):
+        load_plan_with_meta(dot_repo)
+
+
+def test_load_backup_round_trip(tmp_path):
+    backup = tmp_path / "backup.json"
+    backup.write_text(json.dumps({
+        "username": "OptiLabResearch",
+        "memberships": {"owner/repo": ["Desktop Apps", "Favorites"]},
+    }))
+    username, memberships = load_backup(backup)
+    assert username == "OptiLabResearch"
+    assert memberships == {"owner/repo": {"Desktop Apps", "Favorites"}}

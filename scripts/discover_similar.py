@@ -34,6 +34,11 @@ SEARCH_PER_PAGE = 10
 MAX_QUERY_VARIANTS = 5
 MAX_SUGGESTIONS_PER_SOURCE = 5
 SEARCH_DELAY_SECONDS = 7.0
+NO_TOPICS_SOURCE_SCORE = -9999.0
+MAX_RATE_LIMIT_RETRIES = 2
+FALLBACK_SUMMARY_PLACEHOLDER = (
+    "No project description is available yet; open the repository README for details."
+)
 GENERIC_TOPICS = {
     "ai",
     "application",
@@ -71,14 +76,16 @@ _STOPWORDS = frozenset({
     "repository", "code", "data", "build", "built", "based", "designed",
     "allows", "provides", "enables", "support", "supports", "open", "source",
     "github", "simple", "easy", "fast", "lightweight", "powerful",
+    "available", "description", "details", "readme", "http", "https",
 })
 
 
 def extract_summary_keywords(summary: str | None, max_keywords: int = 6) -> list[str]:
-    """Extract technical keywords from an LLM-generated summary (no model calls)."""
-    if not summary:
+    """Extract technical keywords from a plain-English summary (no model calls)."""
+    if not summary or summary.strip() == FALLBACK_SUMMARY_PLACEHOLDER:
         return []
-    words = re.findall(r'[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*', summary.lower())
+    cleaned = re.sub(r"https?://\S+", "", summary)
+    words = re.findall(r'[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*', cleaned.lower())
     seen: set[str] = set()
     keywords: list[str] = []
     for w in words:
@@ -245,10 +252,23 @@ def query_string(terms: Iterable[str]) -> str:
 
 def _github_get(session: requests.Session, url: str, params: dict[str, object] | None = None) -> requests.Response:
     resp = session.get(url, params=params, timeout=30)
-    if resp.status_code == 403 and "rate limit" in resp.text.lower():
-        reset_ts = int(resp.headers.get("X-RateLimit-Reset", time.time() + 60))
-        wait = max(reset_ts - int(time.time()), 1) + 2
-        print(f"  Rate limit hit. Waiting {wait}s …", file=sys.stderr)
+    for _ in range(MAX_RATE_LIMIT_RETRIES):
+        is_rate_limited = resp.status_code == 429 or (
+            resp.status_code == 403 and "rate limit" in resp.text.lower()
+        )
+        if not is_rate_limited:
+            return resp
+        retry_after = resp.headers.get("Retry-After") or resp.headers.get("retry-after")
+        reset_raw = resp.headers.get("X-RateLimit-Reset")
+        wait = 60
+        try:
+            if retry_after:
+                wait = min(max(int(float(retry_after)), 1) + 2, 120)
+            elif reset_raw:
+                wait = min(max(int(float(reset_raw)) - int(time.time()), 1) + 2, 120)
+        except ValueError:
+            wait = 60
+        print(f"  Rate limit hit (HTTP {resp.status_code}). Waiting {wait}s …", file=sys.stderr)
         time.sleep(wait)
         resp = session.get(url, params=params, timeout=30)
     return resp
@@ -372,6 +392,8 @@ def build_discovery_entry(
         return None
 
     expanded_topic_set = set(expanded_topics)
+    starred_lower = {name.casefold() for name in starred_names}
+    source_lower = repo["full_name"].casefold()
     merged: dict[str, dict] = {}
 
     for index, query in enumerate(all_queries):
@@ -383,7 +405,8 @@ def build_discovery_entry(
                 candidate = normalize_candidate(item, expanded_topic_set)
             if candidate is None:
                 continue
-            if candidate["full_name"] == repo["full_name"] or candidate["full_name"] in starred_names:
+            cand_lower = candidate["full_name"].casefold()
+            if cand_lower == source_lower or cand_lower in starred_lower:
                 continue
             candidate["score"] = (
                 score_description_candidate(candidate) if is_desc
@@ -399,6 +422,9 @@ def build_discovery_entry(
             current["score"] = max(current["score"], candidate["score"])
             current["matched_topics"] = sorted(
                 set(current.get("matched_topics") or []) | set(candidate.get("matched_topics") or [])
+            )
+            current["matched_keywords"] = sorted(
+                set(current.get("matched_keywords") or []) | set(candidate.get("matched_keywords") or [])
             )
             current["query_terms"] = sorted(set(current["query_terms"]) | {query})
             if candidate["stargazers_count"] > current["stargazers_count"]:
@@ -426,7 +452,7 @@ def build_discovery_entry(
         if len(primary_topics) > 1:
             source_score += score_topic(primary_topics[1], frequencies, topic_groups)
     else:
-        source_score = -9999.0  # no topics: guaranteed below any score_topic result, JSON-serializable
+        source_score = NO_TOPICS_SOURCE_SCORE  # no topics: guaranteed below any score_topic result, JSON-serializable
 
     return {
         "source": {

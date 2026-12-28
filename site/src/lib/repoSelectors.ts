@@ -1,11 +1,4 @@
-import type { Repository, SortCriterion, SortDirection, SortKey, ViewMode } from '../types';
-
-interface RepoFilters {
-  category: string[];
-  language: string[];
-  status: string[];
-  topics: string[];
-}
+import type { RepoFilters, RepoOverride, Repository, SortCriterion, SortDirection, SortKey, ViewMode } from '../types';
 
 interface SelectorInput {
   repos: Repository[];
@@ -13,6 +6,14 @@ interface SelectorInput {
   searchQuery: string;
   filters: RepoFilters;
   sortCriteria: SortCriterion[];
+  repoOverrides?: Record<string, RepoOverride>;
+}
+
+export function getEffectiveCategory(
+  repo: Repository,
+  repoOverrides?: Record<string, RepoOverride>
+): string | null {
+  return repoOverrides?.[repo.full_name]?.category || repo.llm_category || null;
 }
 
 function compareStrings(a: string, b: string, direction: SortDirection): number {
@@ -27,23 +28,34 @@ function compareNumbers(a: number, b: number, direction: SortDirection): number 
   return direction === 'asc' ? result : -result;
 }
 
-function compareRepoByCriterion(a: Repository, b: Repository, criterion: SortCriterion): number {
+function compareRepoByCriterion(
+  a: Repository,
+  b: Repository,
+  criterion: SortCriterion,
+  repoOverrides?: Record<string, RepoOverride>
+): number {
   const { key, direction } = criterion;
   switch (key) {
     case 'full_name':
       return compareStrings(a.full_name, b.full_name, direction);
     case 'llm_category':
-      return compareStrings(a.llm_category || '', b.llm_category || '', direction);
+      return compareStrings(
+        getEffectiveCategory(a, repoOverrides) || '',
+        getEffectiveCategory(b, repoOverrides) || '',
+        direction
+      );
     case 'llm_summary':
       return compareStrings(a.llm_summary || '', b.llm_summary || '', direction);
-    case 'language':
-      return compareStrings(a.language || '', b.language || '', direction);
     case 'stargazers_count':
       return compareNumbers(a.stargazers_count, b.stargazers_count, direction);
     case 'forks_count':
       return compareNumbers(a.forks_count, b.forks_count, direction);
     case 'days_since_push':
-      return compareNumbers(a.days_since_push ?? Number.MAX_SAFE_INTEGER, b.days_since_push ?? Number.MAX_SAFE_INTEGER, direction);
+      return compareNumbers(
+        a.days_since_push ?? Number.MAX_SAFE_INTEGER,
+        b.days_since_push ?? Number.MAX_SAFE_INTEGER,
+        direction
+      );
     case 'starred_at':
       return compareStrings(a.starred_at || '', b.starred_at || '', direction);
     default:
@@ -93,41 +105,35 @@ export function getVisibleRepos({
   searchQuery,
   filters,
   sortCriteria,
+  repoOverrides,
 }: SelectorInput): Repository[] {
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
   const filteredRepos = repos.filter((repo) => {
     if (viewMode === 'watch' && !repo.watch_candidate) return false;
     if (viewMode === 'cleanup' && !repo.cleanup_candidate) return false;
 
-    if (searchQuery) {
-      const q = searchQuery.toLowerCase();
+    const effectiveCategory = getEffectiveCategory(repo, repoOverrides);
+    const personalNote = repoOverrides?.[repo.full_name]?.note || '';
+
+    if (normalizedQuery) {
       const searchTarget = [
         repo.full_name,
         repo.description || '',
         repo.llm_summary || '',
+        effectiveCategory || '',
+        personalNote,
       ]
         .join(' ')
         .toLowerCase();
-      if (!searchTarget.includes(q)) return false;
+      if (!searchTarget.includes(normalizedQuery)) return false;
     }
 
     if (
       filters.category.length > 0 &&
-      (!repo.llm_category || !filters.category.includes(repo.llm_category))
+      (!effectiveCategory || !filters.category.includes(effectiveCategory))
     ) {
       return false;
-    }
-
-    if (
-      filters.language.length > 0 &&
-      (!repo.language || !filters.language.includes(repo.language))
-    ) {
-      return false;
-    }
-
-    if (filters.topics.length > 0) {
-      const topicSet = new Set(repo.topics || []);
-      const hasAnySelectedTopic = filters.topics.some((topic) => topicSet.has(topic));
-      if (!hasAnySelectedTopic) return false;
     }
 
     return true;
@@ -139,7 +145,7 @@ export function getVisibleRepos({
 
   withOriginalIndex.sort((a, b) => {
     for (const criterion of sortCriteria) {
-      const result = compareRepoByCriterion(a.repo, b.repo, criterion);
+      const result = compareRepoByCriterion(a.repo, b.repo, criterion, repoOverrides);
       if (result !== 0) return result;
     }
 

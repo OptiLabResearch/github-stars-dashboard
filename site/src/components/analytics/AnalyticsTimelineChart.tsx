@@ -56,7 +56,11 @@ export function AnalyticsTimelineChart({
           No history snapshots yet.
         </div>
       ) : (
-        <div className="h-[18rem]">
+        <div
+          className="h-[18rem]"
+          role="img"
+          aria-label={`Star timeline for ${scopeLabel} over ${windowLabel}: ${points.length} snapshots, latest ${latest ? `${latest.stars.toLocaleString()} stars and ${latest.forks.toLocaleString()} forks` : 'no data'}`}
+        >
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={points} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--color-gh-border)" />

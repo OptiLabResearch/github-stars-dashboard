@@ -21,9 +21,9 @@ describe('urlState csv helpers', () => {
 
 describe('urlState sort helpers', () => {
   it('parses valid sort entries and ignores invalid ones', () => {
-    expect(parseSortParam('stargazers_count:desc,bad:nope,language:asc')).toEqual([
+    expect(parseSortParam('stargazers_count:desc,bad:nope,full_name:asc,language:asc')).toEqual([
       { key: 'stargazers_count', direction: 'desc' },
-      { key: 'language', direction: 'asc' },
+      { key: 'full_name', direction: 'asc' },
     ]);
   });
 
@@ -31,9 +31,9 @@ describe('urlState sort helpers', () => {
     expect(
       serializeSortParam([
         { key: 'stargazers_count', direction: 'desc' },
-        { key: 'language', direction: 'asc' },
+        { key: 'full_name', direction: 'asc' },
       ])
-    ).toBe('stargazers_count:desc,language:asc');
+    ).toBe('stargazers_count:desc,full_name:asc');
 
     expect(serializeSortParam([])).toBeNull();
   });

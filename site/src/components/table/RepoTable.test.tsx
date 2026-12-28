@@ -34,7 +34,7 @@ function makeRepo(): Repository {
     stale: false,
     watch_candidate: true,
     cleanup_candidate: false,
-    llm_category: 'CLI/Tooling',
+    llm_category: 'System Utilities',
     llm_summary: 'Summary',
     llm_watch_note: 'Watch note',
     llm_model: 'openai/gpt-4o',
@@ -61,12 +61,12 @@ describe('RepoTable', () => {
       repos: [repo],
       viewMode: 'all',
       searchQuery: '',
-      filters: { category: [], language: [], status: [], topics: [] },
+      filters: { category: [] },
     });
 
     render(<RepoTable repos={[repo]} />);
 
-    await user.click(screen.getByRole('checkbox', { name: /select org\/repo for comparison/i }));
+    await user.click(screen.getAllByRole('checkbox', { name: /select org\/repo for comparison/i })[0]);
 
     expect(useStore.getState().selectedRepos).toContain('org/repo');
     expect(useStore.getState().activeRepoFullName).toBeNull();
@@ -80,13 +80,13 @@ describe('RepoTable', () => {
       repos: [repo],
       viewMode: 'all',
       searchQuery: '',
-      filters: { category: [], language: [], status: [], topics: [] },
+      filters: { category: [] },
     });
 
     render(<RepoTable repos={[repo]} />);
 
-    const row = screen.getByRole('button', { name: /org\/repo/i });
-    row.focus();
+    const repoButton = screen.getAllByRole('button', { name: 'org/repo' })[0];
+    repoButton.focus();
     await user.keyboard('{Enter}');
 
     expect(useStore.getState().activeRepoFullName).toBe('org/repo');
@@ -99,14 +99,14 @@ describe('RepoTable', () => {
       repos: [repo],
       viewMode: 'all',
       searchQuery: '',
-      filters: { category: [], language: [], status: [], topics: [] },
+      filters: { category: [] },
     });
 
     render(<RepoTable repos={[repo]} />);
 
     expect(screen.getByRole('button', { name: 'Category' })).toBeInTheDocument();
     expect(screen.queryByText(/Category & Lang/i)).not.toBeInTheDocument();
-    expect(screen.getByText('CLI/Tooling')).toBeInTheDocument();
+    expect(screen.getAllByText('System Utilities').length).toBeGreaterThan(0);
     expect(screen.queryByText('TypeScript')).not.toBeInTheDocument();
   });
 });

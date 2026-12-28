@@ -24,7 +24,7 @@ function makeRepo(overrides: Partial<Repository>): Repository {
     stale: false,
     watch_candidate: true,
     cleanup_candidate: false,
-    llm_category: 'CLI/Tooling',
+    llm_category: 'System Utilities',
     llm_summary: 'summary',
     llm_watch_note: 'note',
     llm_model: 'openai/gpt-4o',
@@ -77,7 +77,7 @@ describe('updateSortCriteria', () => {
       ],
       viewMode: 'all',
       searchQuery: '',
-      filters: { category: [], language: [], status: [], topics: [] },
+      filters: { category: [] },
       sortCriteria: [{ key: 'llm_summary', direction: 'asc' }],
     });
 
@@ -91,7 +91,7 @@ describe('getVisibleRepos', () => {
       full_name: 'org/a',
       stargazers_count: 20,
       forks_count: 2,
-      llm_category: 'AI/ML',
+      llm_category: 'AI Assistants',
       language: 'TypeScript',
       topics: ['ai-agents', 'mcp'],
       watch_candidate: true,
@@ -102,7 +102,7 @@ describe('getVisibleRepos', () => {
       full_name: 'org/b',
       stargazers_count: 80,
       forks_count: 5,
-      llm_category: 'CLI/Tooling',
+      llm_category: 'System Utilities',
       language: 'Python',
       topics: ['cli', 'automation'],
       watch_candidate: false,
@@ -113,7 +113,7 @@ describe('getVisibleRepos', () => {
       full_name: 'org/c',
       stargazers_count: 80,
       forks_count: 1,
-      llm_category: 'CLI/Tooling',
+      llm_category: 'System Utilities',
       language: 'Python',
       topics: ['cli', 'mcp'],
       watch_candidate: true,
@@ -122,18 +122,18 @@ describe('getVisibleRepos', () => {
     }),
   ];
 
-  it('filters by view/search/category/language/topics', () => {
+  it('filters by view, search, category, and personal note overrides', () => {
     const visible = getVisibleRepos({
       repos,
       viewMode: 'watch',
-      searchQuery: 'org',
+      searchQuery: 'my note',
       filters: {
-        category: ['CLI/Tooling'],
-        language: ['Python'],
-        status: [],
-        topics: ['mcp'],
+        category: ['System Utilities'],
       },
       sortCriteria: [],
+      repoOverrides: {
+        'org/c': { note: 'My note about this tool' },
+      },
     });
 
     expect(visible.map((repo) => repo.full_name)).toEqual(['org/c']);
@@ -144,7 +144,7 @@ describe('getVisibleRepos', () => {
       repos,
       viewMode: 'all',
       searchQuery: '',
-      filters: { category: [], language: [], status: [], topics: [] },
+      filters: { category: [] },
       sortCriteria: [
         { key: 'stargazers_count', direction: 'desc' },
         { key: 'forks_count', direction: 'asc' },

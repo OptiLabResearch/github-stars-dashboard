@@ -63,11 +63,11 @@ describe('DiscoverEngine', () => {
     render(<DiscoverEngine />);
 
     await screen.findByText(/similar projects to explore/i);
-    await screen.findByText('owner/source-1');
-    await screen.findByText('owner/source-5');
+    await screen.findByText(/owner\/source-1/i);
+    await screen.findByText(/owner\/source-5/i);
     expect(screen.getByText('foo/first-1')).toBeInTheDocument();
-    expect(screen.getAllByText(/#claude-code/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/#gemini-cli/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/related to:/i).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/#gemini-cli/i)).not.toBeInTheDocument();
   });
 
   it('shows a helpful empty state when discovery has not been generated yet', async () => {

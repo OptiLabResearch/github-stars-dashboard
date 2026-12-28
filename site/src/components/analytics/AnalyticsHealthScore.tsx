@@ -7,23 +7,23 @@ interface AnalyticsHealthScoreProps {
 }
 
 const METRICS = [
-  { key: 'freshness', label: 'Freshness' },
-  { key: 'enrichmentCoverage', label: 'Enrichment' },
-  { key: 'maintenanceHealth', label: 'Maintenance' },
-  { key: 'metadataDepth', label: 'Metadata' },
+  { key: 'freshness', label: 'Recently updated' },
+  { key: 'enrichmentCoverage', label: 'Summary coverage' },
+  { key: 'maintenanceHealth', label: 'Actively maintained' },
+  { key: 'metadataDepth', label: 'Project details' },
 ] as const;
 
 export function AnalyticsHealthScore({ score, scopeLabel }: AnalyticsHealthScoreProps) {
   return (
     <section className="rounded-lg border border-[var(--color-gh-border)] bg-[var(--color-gh-card)] p-4 shadow-sm min-h-[20rem]">
-      <div className="flex items-start justify-between gap-4 mb-4">
+      <div className="mb-4 flex items-start justify-between gap-4">
         <div>
-          <h2 className="text-base font-semibold text-[var(--color-gh-strong)]">Portfolio health</h2>
-          <p className="text-sm text-[var(--color-gh-muted)]">{scopeLabel} score blend</p>
+          <h2 className="text-base font-semibold text-[var(--color-gh-strong)]">Library health</h2>
+          <p className="text-sm text-[var(--color-gh-muted)]">Overview for {scopeLabel}</p>
         </div>
         <div className="flex items-center gap-2 rounded-full border border-[var(--color-gh-border)] bg-[var(--color-gh-bg)] px-3 py-1 text-xs text-[var(--color-gh-muted)]">
           <Gauge className="h-3.5 w-3.5 text-[var(--color-gh-accent)]" />
-          Weighted average
+          Balanced score
         </div>
       </div>
 
@@ -37,14 +37,14 @@ export function AnalyticsHealthScore({ score, scopeLabel }: AnalyticsHealthScore
         <div className="flex-1 text-sm text-[var(--color-gh-muted)]">
           <p className="text-[var(--color-gh-text)]">
             {score.score >= 80
-              ? 'This slice looks healthy and well covered.'
+              ? 'Most saved projects are active and well described.'
               : score.score >= 50
-                ? 'This slice is usable, but there is room to harden it.'
-                : 'This slice needs more enrichment before it is comfortable to rely on.'}
+                ? 'Good overall shape, with a few older or lightly described projects.'
+                : 'Many saved projects are inactive or missing descriptions.'}
           </p>
           <div className="mt-3 flex items-center gap-2 text-xs text-[var(--color-gh-muted)]">
             <Sparkles className="h-3.5 w-3.5 text-[var(--color-gh-success)]" />
-            <span>Freshness, enrichment, maintenance and metadata are blended equally.</span>
+            <span>Combines activity, summaries, maintenance, and project details equally.</span>
           </div>
         </div>
       </div>

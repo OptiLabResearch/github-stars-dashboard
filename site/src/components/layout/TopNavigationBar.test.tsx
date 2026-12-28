@@ -29,7 +29,7 @@ function makeRepo(): Repository {
     stale: false,
     watch_candidate: true,
     cleanup_candidate: false,
-    llm_category: 'CLI/Tooling',
+    llm_category: 'System Utilities',
     llm_summary: 'Summary',
     llm_watch_note: 'Watch note',
     llm_model: 'openai/gpt-4o',
@@ -56,10 +56,10 @@ beforeEach(() => {
     error: null,
     viewMode: 'all',
     searchQuery: '',
-    filters: { category: [], language: [], status: [], topics: [] },
+    filters: { category: [] },
     sortCriteria: [],
     activeRepoFullName: null,
-    preferences: { theme: 'dark', density: 'normal' },
+    preferences: { theme: 'dark' },
     selectedRepos: [],
   });
 });

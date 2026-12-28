@@ -9,6 +9,7 @@ export interface DiscoverySuggestion {
   visibility?: 'public' | 'private' | 'internal';
   score: number;
   matched_topics: string[];
+  matched_keywords?: string[];
   query_terms: string[];
 }
 
@@ -26,6 +27,7 @@ export interface DiscoverySource {
 export interface DiscoveryEntry {
   source: DiscoverySource;
   seed_topics: string[];
+  seed_keywords?: string[];
   expanded_topics: string[];
   queries: string[];
   source_score: number;

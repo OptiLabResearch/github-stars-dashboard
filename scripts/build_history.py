@@ -39,24 +39,36 @@ def build_daily_snapshot(repos: list[dict], snapshot_date: str | None = None) ->
     }
 
 
-def merge_history_snapshots(existing: list[dict], snapshot: dict) -> list[dict]:
+DEFAULT_MAX_HISTORY_DAYS = 365
+
+
+def merge_history_snapshots(
+    existing: list[dict],
+    snapshot: dict,
+    max_days: int | None = None,
+) -> list[dict]:
     merged_by_date = {
         entry["date"]: entry
         for entry in existing
         if isinstance(entry, dict) and entry.get("date")
     }
     merged_by_date[snapshot["date"]] = snapshot
-    return [merged_by_date[date] for date in sorted(merged_by_date)]
+    ordered_dates = sorted(merged_by_date)
+    if max_days is not None and max_days > 0 and len(ordered_dates) > max_days:
+        ordered_dates = ordered_dates[-max_days:]
+    return [merged_by_date[date] for date in ordered_dates]
 
 
 def load_json(path: Path) -> list[dict]:
     if not path.exists():
         return []
-    try:
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
-    except json.JSONDecodeError:
+    raw = path.read_text(encoding="utf-8")
+    if not raw.strip():
         return []
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{path} contains invalid JSON; refusing to overwrite history: {exc}") from exc
     if not isinstance(data, list):
         raise ValueError(f"{path} must contain a JSON array of snapshots")
     return data
@@ -78,7 +90,7 @@ def main() -> None:
 
     snapshot = build_daily_snapshot(repos)
     existing = load_json(HISTORY_PATH)
-    history = merge_history_snapshots(existing, snapshot)
+    history = merge_history_snapshots(existing, snapshot, max_days=DEFAULT_MAX_HISTORY_DAYS)
 
     write_json(HISTORY_PATH, history)
     write_json(PUBLIC_HISTORY_PATH, history)

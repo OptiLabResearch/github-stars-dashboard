@@ -1,6 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { ExternalLink, GitCompare, X } from 'lucide-react';
 import { useStore } from '../../store/useStore';
+import { getEffectiveCategory } from '../../lib/repoSelectors';
+import { cleanReadmeExcerpt, safeHttpsUrl } from '../../lib/utils';
 import type { Repository } from '../../types';
 
 interface RepoDetailModalProps {
@@ -9,13 +11,35 @@ interface RepoDetailModalProps {
   onClose: () => void;
 }
 
+const DEFAULT_CATEGORIES = [
+  'AI Assistants',
+  'Desktop Apps',
+  'Phone Apps',
+  'Privacy & Security',
+  'System Utilities',
+  'Self-Hosted',
+  'Web Tools',
+  'Data & Research',
+  'Media & Games',
+  'Guides & Resources',
+  'Other',
+];
+
 function boolBadge(value: boolean): string {
   return value ? 'Yes' : 'No';
 }
 
 export function RepoDetailModal({ repo, isOpen, onClose }: RepoDetailModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
-  const { selectedRepos, toggleSelection } = useStore();
+  const { selectedRepos, toggleSelection, repos, repoOverrides, setRepoOverride, clearRepoOverride } = useStore();
+
+  const categoryOptions = useMemo(() => {
+    const merged = new Set(DEFAULT_CATEGORIES);
+    repos.forEach((item) => {
+      if (item.llm_category) merged.add(item.llm_category);
+    });
+    return Array.from(merged).sort((a, b) => a.localeCompare(b));
+  }, [repos]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -77,10 +101,18 @@ export function RepoDetailModal({ repo, isOpen, onClose }: RepoDetailModalProps)
 
   const isCompared = selectedRepos.includes(repo.full_name);
   const canAddToCompare = isCompared || selectedRepos.length < 6;
+  const repoHref = safeHttpsUrl(repo.html_url);
+  const releaseHref = safeHttpsUrl(repo.latest_release?.url);
+  const effectiveCategory = getEffectiveCategory(repo, repoOverrides) || 'Uncategorized';
+  const override = repoOverrides[repo.full_name];
+  const cleanedReadme = repo.readme_excerpt ? cleanReadmeExcerpt(repo.readme_excerpt) : '';
+  const hasExtendedDetails = Boolean(
+    repo.license_spdx || repo.contributor_count !== null && repo.contributor_count !== undefined || repo.latest_release || repo.commit_activity_52w
+  );
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm p-4 md:p-8 overflow-y-auto"
+      className="fixed inset-0 z-50 overflow-y-auto bg-black/60 p-4 backdrop-blur-sm md:p-8"
       onClick={onClose}
     >
       <div
@@ -89,110 +121,190 @@ export function RepoDetailModal({ repo, isOpen, onClose }: RepoDetailModalProps)
         aria-modal="true"
         aria-label={`Repository details for ${repo.full_name}`}
         tabIndex={-1}
-        className="max-w-4xl mx-auto bg-[var(--color-gh-card)] border border-[var(--color-gh-border)] rounded-md shadow-2xl"
+        className="mx-auto max-w-4xl rounded-md border border-[var(--color-gh-border)] bg-[var(--color-gh-card)] shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 p-5 border-b border-[var(--color-gh-border)]">
-          <div>
-            <h2 className="text-lg font-semibold text-[var(--color-gh-strong)]">{repo.full_name}</h2>
-            <p className="text-sm text-[var(--color-gh-muted)] mt-1">{repo.description || 'No description'}</p>
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--color-gh-border)] p-5">
+          <div className="min-w-0 flex-1">
+            <h2 className="break-all text-lg font-semibold text-[var(--color-gh-strong)]">{repo.full_name}</h2>
+            <p className="mt-1 text-sm text-[var(--color-gh-muted)]">{repo.description || 'No description'}</p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
             <button
+              type="button"
               onClick={() => toggleSelection(repo.full_name)}
               disabled={!canAddToCompare}
-              className="inline-flex items-center gap-1.5 text-xs px-2 py-1 rounded-md border border-[var(--color-gh-border)] text-[var(--color-gh-muted)] hover:text-[var(--color-gh-strong)] hover:border-[var(--color-gh-muted)] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-gh-border)] px-2 py-1 text-xs text-[var(--color-gh-muted)] hover:border-[var(--color-gh-muted)] hover:text-[var(--color-gh-strong)] disabled:cursor-not-allowed disabled:opacity-50"
               aria-pressed={isCompared}
             >
-              <GitCompare className="w-3 h-3" />
+              <GitCompare className="h-3 w-3" />
               {isCompared ? 'Remove from compare' : 'Add to compare'}
             </button>
-            <a
-              href={repo.html_url}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-md border border-[var(--color-gh-border)] text-[var(--color-gh-muted)] hover:text-[var(--color-gh-strong)] hover:border-[var(--color-gh-muted)]"
-            >
-              Open Repo
-              <ExternalLink className="w-3 h-3" />
-            </a>
+            {repoHref && (
+              <a
+                href={repoHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 rounded-md border border-[var(--color-gh-border)] px-2 py-1 text-xs text-[var(--color-gh-muted)] hover:border-[var(--color-gh-muted)] hover:text-[var(--color-gh-strong)]"
+              >
+                Open on GitHub
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            )}
             <button
+              type="button"
               onClick={onClose}
-              className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-[var(--color-gh-border)] text-[var(--color-gh-muted)] hover:text-[var(--color-gh-strong)] hover:border-[var(--color-gh-muted)]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--color-gh-border)] text-[var(--color-gh-muted)] hover:border-[var(--color-gh-muted)] hover:text-[var(--color-gh-strong)]"
               aria-label="Close details"
             >
-              <X className="w-4 h-4" />
+              <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        <div className="p-5 space-y-6">
+        <div className="space-y-6 p-5">
           <section>
-            <h3 className="text-sm font-semibold text-[var(--color-gh-strong)] mb-2">Overview</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
-              <div className="bg-[var(--color-gh-bg)] rounded p-3"><span className="text-[var(--color-gh-muted)] block text-xs">Category</span>{repo.llm_category || 'Uncategorized'}</div>
-              <div className="bg-[var(--color-gh-bg)] rounded p-3"><span className="text-[var(--color-gh-muted)] block text-xs">Stars</span>{repo.stargazers_count.toLocaleString()}</div>
-              <div className="bg-[var(--color-gh-bg)] rounded p-3"><span className="text-[var(--color-gh-muted)] block text-xs">Forks</span>{repo.forks_count.toLocaleString()}</div>
-              <div className="bg-[var(--color-gh-bg)] rounded p-3"><span className="text-[var(--color-gh-muted)] block text-xs">Days Since Push</span>{repo.days_since_push ?? 'Unknown'}</div>
+            <h3 className="mb-2 text-sm font-semibold text-[var(--color-gh-strong)]">Overview</h3>
+            <div className="grid grid-cols-2 gap-3 text-sm md:grid-cols-4">
+              <div className="rounded bg-[var(--color-gh-bg)] p-3">
+                <span className="block text-xs text-[var(--color-gh-muted)]">Category</span>
+                {effectiveCategory}
+              </div>
+              <div className="rounded bg-[var(--color-gh-bg)] p-3">
+                <span className="block text-xs text-[var(--color-gh-muted)]">Stars</span>
+                {repo.stargazers_count.toLocaleString()}
+              </div>
+              <div className="rounded bg-[var(--color-gh-bg)] p-3">
+                <span className="block text-xs text-[var(--color-gh-muted)]">Forks</span>
+                {repo.forks_count.toLocaleString()}
+              </div>
+              <div className="rounded bg-[var(--color-gh-bg)] p-3">
+                <span className="block text-xs text-[var(--color-gh-muted)]">Last Updated</span>
+                {repo.days_since_push === null ? 'Unknown' : `${repo.days_since_push}d ago`}
+              </div>
             </div>
           </section>
 
           <section>
-            <h3 className="text-sm font-semibold text-[var(--color-gh-strong)] mb-2">About this project</h3>
+            <h3 className="mb-2 text-sm font-semibold text-[var(--color-gh-strong)]">About this project</h3>
             <div className="space-y-2 text-sm">
-              <p><span className="text-[var(--color-gh-muted)]">Summary:</span> {repo.llm_summary || repo.description || 'No summary available yet.'}</p>
+              <p>
+                <span className="text-[var(--color-gh-muted)]">Summary:</span>{' '}
+                {repo.llm_summary || repo.description || 'No summary available yet.'}
+              </p>
               {repo.llm_watch_note && (
-                <p><span className="text-[var(--color-gh-muted)]">Why watch:</span> {repo.llm_watch_note}</p>
+                <p>
+                  <span className="text-[var(--color-gh-muted)]">Why watch:</span> {repo.llm_watch_note}
+                </p>
               )}
             </div>
           </section>
 
-          <section>
-            <h3 className="text-sm font-semibold text-[var(--color-gh-strong)] mb-2">More details</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-              <div className="bg-[var(--color-gh-bg)] rounded p-3">
-                <span className="text-[var(--color-gh-muted)] block text-xs mb-1">License</span>
-                {repo.license_spdx || 'N/A'}
-              </div>
-              <div className="bg-[var(--color-gh-bg)] rounded p-3">
-                <span className="text-[var(--color-gh-muted)] block text-xs mb-1">Contributors</span>
-                {repo.contributor_count ?? 'N/A'}
-              </div>
-              <div className="bg-[var(--color-gh-bg)] rounded p-3">
-                <span className="text-[var(--color-gh-muted)] block text-xs mb-1">Latest Release</span>
-                {repo.latest_release ? (
-                  <a
-                    href={repo.latest_release.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-[var(--color-gh-accent)] hover:underline"
-                  >
-                    {repo.latest_release.tag} ({repo.latest_release.date})
-                  </a>
-                ) : (
-                  'N/A'
-                )}
-              </div>
-              <div className="bg-[var(--color-gh-bg)] rounded p-3">
-                <span className="text-[var(--color-gh-muted)] block text-xs mb-1">Commit Activity (52w)</span>
-                {repo.commit_activity_52w ? `${repo.commit_activity_52w.length} weeks captured` : 'N/A'}
-              </div>
-            </div>
-            {repo.community_health && (
-              <div className="mt-3 bg-[var(--color-gh-bg)] rounded p-3 text-sm">
-                <p><span className="text-[var(--color-gh-muted)]">Community score:</span> {repo.community_health.score}</p>
-                <p className="mt-1 text-[var(--color-gh-muted)]">
-                  COC {boolBadge(repo.community_health.has_code_of_conduct)} | Contributing {boolBadge(repo.community_health.has_contributing)} | Issue Template {boolBadge(repo.community_health.has_issue_template)} | PR Template {boolBadge(repo.community_health.has_pull_request_template)} | License {boolBadge(repo.community_health.has_license)} | README {boolBadge(repo.community_health.has_readme)}
+          <section className="rounded-md border border-[var(--color-gh-border)] bg-[var(--color-gh-bg)] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-semibold text-[var(--color-gh-strong)]">Your organization (saved in this browser)</h3>
+                <p className="text-xs text-[var(--color-gh-muted)]">
+                  Override the suggested category or jot down a quick personal note. Overrides are used in filtering and GitHub List plans.
                 </p>
               </div>
-            )}
-            {repo.readme_excerpt && (
-              <div className="mt-3 bg-[var(--color-gh-bg)] rounded p-3 text-sm">
-                <p className="text-[var(--color-gh-muted)] text-xs mb-1">README excerpt</p>
-                <p>{repo.readme_excerpt}</p>
-              </div>
-            )}
+              {override && (
+                <button
+                  type="button"
+                  onClick={() => clearRepoOverride(repo.full_name)}
+                  className="text-xs text-[var(--color-gh-danger)] hover:underline"
+                >
+                  Reset
+                </button>
+              )}
+            </div>
+            <div className="mt-3 grid gap-3 md:grid-cols-2">
+              <label className="block text-xs text-[var(--color-gh-muted)]">
+                Custom category
+                <select
+                  value={override?.category || ''}
+                  onChange={(event) => setRepoOverride(repo.full_name, { category: event.target.value })}
+                  className="mt-1 w-full rounded-md border border-[var(--color-gh-border)] bg-[var(--color-gh-card)] px-2.5 py-1.5 text-sm text-[var(--color-gh-text)]"
+                >
+                  <option value="">Use suggested ({repo.llm_category || 'Uncategorized'})</option>
+                  {categoryOptions.map((cat) => (
+                    <option key={cat} value={cat}>{cat}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="block text-xs text-[var(--color-gh-muted)]">
+                Personal note
+                <textarea
+                  rows={2}
+                  value={override?.note || ''}
+                  onChange={(event) => setRepoOverride(repo.full_name, { note: event.target.value })}
+                  placeholder="Why did I save this?"
+                  className="mt-1 w-full rounded-md border border-[var(--color-gh-border)] bg-[var(--color-gh-card)] px-2.5 py-1.5 text-sm text-[var(--color-gh-text)] placeholder:text-[var(--color-gh-muted)]"
+                />
+              </label>
+            </div>
           </section>
+
+          {(hasExtendedDetails || repo.community_health || cleanedReadme) && (
+            <section>
+              <h3 className="mb-2 text-sm font-semibold text-[var(--color-gh-strong)]">More details</h3>
+              {hasExtendedDetails && (
+                <div className="grid grid-cols-1 gap-3 text-sm md:grid-cols-2">
+                  {repo.license_spdx && (
+                    <div className="rounded bg-[var(--color-gh-bg)] p-3">
+                      <span className="mb-1 block text-xs text-[var(--color-gh-muted)]">License</span>
+                      {repo.license_spdx}
+                    </div>
+                  )}
+                  {repo.contributor_count !== null && repo.contributor_count !== undefined && (
+                    <div className="rounded bg-[var(--color-gh-bg)] p-3">
+                      <span className="mb-1 block text-xs text-[var(--color-gh-muted)]">Contributors</span>
+                      {repo.contributor_count}
+                    </div>
+                  )}
+                  {repo.latest_release && (
+                    <div className="rounded bg-[var(--color-gh-bg)] p-3">
+                      <span className="mb-1 block text-xs text-[var(--color-gh-muted)]">Latest Release</span>
+                      {releaseHref ? (
+                        <a
+                          href={releaseHref}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-[var(--color-gh-accent)] hover:underline"
+                        >
+                          {repo.latest_release.tag} ({repo.latest_release.date})
+                        </a>
+                      ) : (
+                        <span>{repo.latest_release.tag} ({repo.latest_release.date})</span>
+                      )}
+                    </div>
+                  )}
+                  {repo.commit_activity_52w && (
+                    <div className="rounded bg-[var(--color-gh-bg)] p-3">
+                      <span className="mb-1 block text-xs text-[var(--color-gh-muted)]">Activity (past year)</span>
+                      {repo.commit_activity_52w.length} weeks tracked
+                    </div>
+                  )}
+                </div>
+              )}
+              {repo.community_health && (
+                <div className="mt-3 rounded bg-[var(--color-gh-bg)] p-3 text-sm">
+                  <p>
+                    <span className="text-[var(--color-gh-muted)]">Community readiness:</span> {repo.community_health.score}%
+                  </p>
+                  <p className="mt-1 text-xs text-[var(--color-gh-muted)]">
+                    Code of conduct: {boolBadge(repo.community_health.has_code_of_conduct)} · Contributing guide: {boolBadge(repo.community_health.has_contributing)} · License: {boolBadge(repo.community_health.has_license)} · README: {boolBadge(repo.community_health.has_readme)}
+                  </p>
+                </div>
+              )}
+              {cleanedReadme && (
+                <div className="mt-3 rounded bg-[var(--color-gh-bg)] p-3 text-sm">
+                  <p className="mb-1 text-xs text-[var(--color-gh-muted)]">README snippet</p>
+                  <p className="leading-relaxed">{cleanedReadme}</p>
+                </div>
+              )}
+            </section>
+          )}
         </div>
       </div>
     </div>

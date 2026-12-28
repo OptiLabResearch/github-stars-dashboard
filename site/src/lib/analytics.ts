@@ -182,10 +182,12 @@ export function bucketCounts<T>(
   );
   const kept = sorted.slice(0, topN);
   const remainder = sorted.slice(topN).reduce((sum, [, count]) => sum + count, 0);
+  const hasOtherLabel = kept.some(([label]) => label === otherLabel);
+  const resolvedOtherLabel = hasOtherLabel ? 'All other categories' : otherLabel;
 
   return [
     ...kept.map(([label, count]) => ({ label, count })),
-    ...(remainder > 0 ? [{ label: otherLabel, count: remainder }] : []),
+    ...(remainder > 0 ? [{ label: resolvedOtherLabel, count: remainder }] : []),
   ];
 }
 
@@ -237,21 +239,52 @@ export function calculatePortfolioHealthScore(repos: Repository[]): PortfolioHea
   );
 
   const enrichmentCoverage = roundPercent(
-    (repos.filter((repo) => repo.llm_status === 'ok').length / repos.length) * 100
+    average(
+      repos.map((repo) => {
+        if (repo.llm_status === 'ok') return 100;
+        if (
+          repo.llm_status === 'fallback' &&
+          repo.llm_summary &&
+          !repo.llm_summary.startsWith('No project description is available yet')
+        ) {
+          return 70;
+        }
+        return 0;
+      })
+    )
   );
 
   const maintenanceHealth = roundPercent(
     (repos.filter((repo) => !repo.archived && !repo.stale).length / repos.length) * 100
   );
 
+  // Check at the collection level whether extended fields are collected so repos share one consistent scale
+  const collectionHasExtendedFields = repos.some((repo) =>
+    METADATA_FIELDS.some(
+      (field) =>
+        field !== 'readme_excerpt' &&
+        field !== 'community_health' &&
+        repo[field] !== null &&
+        repo[field] !== undefined
+    )
+  );
   const metadataDepth = roundPercent(
     average(
       repos.map((repo) => {
-        const presentCount = METADATA_FIELDS.filter((field) => {
-          const value = repo[field];
-          return value !== null && value !== undefined;
-        }).length;
-        return (presentCount / METADATA_FIELDS.length) * 100;
+        if (collectionHasExtendedFields) {
+          const presentCount = METADATA_FIELDS.filter((field) => {
+            const value = repo[field];
+            return value !== null && value !== undefined;
+          }).length;
+          return (presentCount / METADATA_FIELDS.length) * 100;
+        }
+        const activeSignals = [
+          Boolean(repo.description && repo.description.trim()),
+          Boolean(repo.llm_category),
+          Boolean(repo.community_health),
+          Boolean(repo.readme_excerpt || (repo.description && repo.description.trim().length >= 50)),
+        ];
+        return (activeSignals.filter(Boolean).length / activeSignals.length) * 100;
       })
     )
   );

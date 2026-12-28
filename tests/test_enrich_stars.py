@@ -11,7 +11,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 
 # These imports will FAIL until Task 3 creates the functions — that's expected (RED state).
-from enrich_stars import _build_payload, _classify_retry
+from enrich_stars import _build_payload, _classify_retry, _parse_json_response
 
 
 class TestBuildPayload:
@@ -113,3 +113,19 @@ class TestClassifyRetry:
         limit_type, wait = _classify_retry(headers)
         assert limit_type == "per_minute"
         assert wait >= 1
+
+    def test_float_retry_after_is_parsed(self):
+        limit_type, wait = _classify_retry({"retry-after": "12.5"})
+        assert limit_type == "per_minute"
+        assert wait == 12
+
+    def test_invalid_retry_after_does_not_crash(self):
+        limit_type, wait = _classify_retry({"retry-after": "not-a-number"})
+        assert limit_type == "per_minute"
+        assert wait >= 1
+
+
+def test_parse_json_response_rejects_non_dict_json():
+    assert _parse_json_response('[1, 2, 3]') is None
+    assert _parse_json_response('"hello"') is None
+    assert _parse_json_response('{"llm_category":"Other"}') == {"llm_category": "Other"}

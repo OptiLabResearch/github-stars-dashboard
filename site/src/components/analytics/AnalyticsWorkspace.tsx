@@ -2,6 +2,7 @@ import { BarChart3, Globe2, Layers3, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { Repository } from '../../types';
 import { useStore } from '../../store/useStore';
+import { getEffectiveCategory } from '../../lib/repoSelectors';
 import { ExportButton } from '../layout/ExportButton';
 import {
   bucketCounts,
@@ -76,6 +77,9 @@ interface AnalyticsWorkspaceProps {
 
 export function AnalyticsWorkspace({ repos, visibleRepos }: AnalyticsWorkspaceProps) {
   const viewMode = useStore((state) => state.viewMode);
+  const filters = useStore((state) => state.filters);
+  const searchQuery = useStore((state) => state.searchQuery);
+  const repoOverrides = useStore((state) => state.repoOverrides);
   const [scope, setScope] = useState<AnalyticsScope>('visible');
   const [timeWindow, setTimeWindow] = useState<AnalyticsWindow>('30d');
   const [history, setHistory] = useState<HistorySnapshot[]>([]);
@@ -158,9 +162,11 @@ export function AnalyticsWorkspace({ repos, visibleRepos }: AnalyticsWorkspacePr
     [scopeRepos]
   );
   const categoryBreakdown = useMemo(
-    () => bucketCounts(scopeRepos, (repo) => repo.llm_category, 8),
-    [scopeRepos]
+    () => bucketCounts(scopeRepos, (repo) => getEffectiveCategory(repo, repoOverrides), 11, 'All other categories'),
+    [scopeRepos, repoOverrides]
   );
+
+  const hasActiveFilter = filters.category.length > 0 || Boolean(searchQuery.trim());
 
   const latestPoint = timeline[timeline.length - 1] || null;
   const latestSnapshot = historyWindow[historyWindow.length - 1] || null;
@@ -238,7 +244,11 @@ export function AnalyticsWorkspace({ repos, visibleRepos }: AnalyticsWorkspacePr
               {formatInteger(scopeRepos.length)}
             </div>
             <p className="mt-1 text-sm text-[var(--color-gh-muted)]">
-              {scope === 'visible' ? 'Matches current filters and search.' : 'All loaded public starred repos.'}
+              {scope === 'visible'
+                ? hasActiveFilter
+                  ? 'Filtered by your current search or category.'
+                  : 'All loaded public starred repos.'
+                : 'All loaded public starred repos.'}
             </p>
           </div>
 

@@ -5,6 +5,10 @@ on:
     - cron: "0 5 * * 1"  # weekly on Mondays at 05:00 UTC
   workflow_dispatch:     # allow manual trigger
 
+concurrency:
+  group: stars-dashboard-pipeline
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pages: write
@@ -13,6 +17,7 @@ permissions:
 jobs:
   discover:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}

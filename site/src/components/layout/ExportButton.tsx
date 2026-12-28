@@ -1,6 +1,8 @@
 import { Download } from 'lucide-react';
-import type { Repository } from '../../types';
-import type { ViewMode } from '../../types';
+import { useStore } from '../../store/useStore';
+import { getEffectiveCategory } from '../../lib/repoSelectors';
+import { csvEscapeCell } from '../../lib/utils';
+import type { RepoOverride, Repository, ViewMode } from '../../types';
 
 interface ExportButtonProps {
   repos: Repository[];
@@ -9,8 +11,10 @@ interface ExportButtonProps {
 
 const CSV_COLUMNS = [
   'full_name',
-  'language',
+  'html_url',
   'llm_category',
+  'llm_summary',
+  'personal_note',
   'stargazers_count',
   'forks_count',
   'days_since_push',
@@ -31,16 +35,18 @@ function downloadFile(content: string, fileName: string, mimeType: string): void
   URL.revokeObjectURL(url);
 }
 
-function csvEscape(value: unknown): string {
-  const raw = value == null ? '' : String(value);
-  const escaped = raw.replaceAll('"', '""');
-  return `"${escaped}"`;
+function enrichForExport(repos: Repository[], repoOverrides: Record<string, RepoOverride>) {
+  return repos.map((repo) => ({
+    ...repo,
+    llm_category: getEffectiveCategory(repo, repoOverrides),
+    personal_note: repoOverrides[repo.full_name]?.note || null,
+  }));
 }
 
-function toCsv(repos: Repository[]): string {
+function toCsv(repos: Repository[], repoOverrides: Record<string, RepoOverride>): string {
   const header = CSV_COLUMNS.join(',');
-  const lines = repos.map((repo) =>
-    CSV_COLUMNS.map((column) => csvEscape(repo[column])).join(',')
+  const lines = enrichForExport(repos, repoOverrides).map((repo) =>
+    CSV_COLUMNS.map((column) => csvEscapeCell(repo[column])).join(',')
   );
   return [header, ...lines].join('\n');
 }
@@ -54,21 +60,37 @@ function buildExportName(viewMode: ViewMode, extension: 'json' | 'csv'): string 
 }
 
 export function ExportButton({ repos, viewMode }: ExportButtonProps) {
+  const repoOverrides = useStore((state) => state.repoOverrides);
+
   return (
     <div className="flex items-center gap-2">
       <button
-        onClick={() => downloadFile(JSON.stringify(repos, null, 2), buildExportName(viewMode, 'json'), 'application/json')}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[var(--color-gh-border)] bg-[var(--color-gh-bg)] text-xs text-[var(--color-gh-muted)] hover:text-[var(--color-gh-strong)] hover:border-[var(--color-gh-muted)]"
+        type="button"
+        onClick={() =>
+          downloadFile(
+            JSON.stringify(enrichForExport(repos, repoOverrides), null, 2),
+            buildExportName(viewMode, 'json'),
+            'application/json'
+          )
+        }
+        className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-gh-border)] bg-[var(--color-gh-bg)] px-3 py-1.5 text-xs text-[var(--color-gh-muted)] hover:border-[var(--color-gh-muted)] hover:text-[var(--color-gh-strong)]"
       >
-        <Download className="w-3.5 h-3.5" />
-        Export JSON
+        <Download className="h-3.5 w-3.5" />
+        Save JSON
       </button>
       <button
-        onClick={() => downloadFile(toCsv(repos), buildExportName(viewMode, 'csv'), 'text/csv;charset=utf-8')}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[var(--color-gh-border)] bg-[var(--color-gh-bg)] text-xs text-[var(--color-gh-muted)] hover:text-[var(--color-gh-strong)] hover:border-[var(--color-gh-muted)]"
+        type="button"
+        onClick={() =>
+          downloadFile(
+            toCsv(repos, repoOverrides),
+            buildExportName(viewMode, 'csv'),
+            'text/csv;charset=utf-8'
+          )
+        }
+        className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-gh-border)] bg-[var(--color-gh-bg)] px-3 py-1.5 text-xs text-[var(--color-gh-muted)] hover:border-[var(--color-gh-muted)] hover:text-[var(--color-gh-strong)]"
       >
-        <Download className="w-3.5 h-3.5" />
-        Export CSV
+        <Download className="h-3.5 w-3.5" />
+        Save spreadsheet
       </button>
     </div>
   );

@@ -293,6 +293,30 @@ def test_extract_summary_keywords_returns_technical_terms():
 def test_extract_summary_keywords_empty_input():
     assert discover_similar.extract_summary_keywords("") == []
     assert discover_similar.extract_summary_keywords(None) == []
+    assert discover_similar.extract_summary_keywords(discover_similar.FALLBACK_SUMMARY_PLACEHOLDER) == []
+
+
+def test_build_discovery_entry_excludes_starred_repos_case_insensitively():
+    groups = discover_similar.build_topic_groups({"claude-code": ["gemini-cli"]})
+    repos = [
+        make_repo("Owner/Source", ["claude-code"], stars=120),
+        make_repo("Owner/Starred", ["claude-code"], stars=500),
+    ]
+    frequencies = discover_similar.topic_frequency(repos)
+    starred_names = {repo["full_name"] for repo in repos}
+    session = FakeSession({
+        "topic:claude-code fork:false archived:false": [
+            FakeResponse({
+                "items": [
+                    make_repo("owner/starred", ["claude-code"], stars=500),
+                    make_repo("foo/unique", ["claude-code"], stars=300),
+                ]
+            })
+        ],
+    })
+    entry = discover_similar.build_discovery_entry(repos[0], session, frequencies, groups, starred_names)
+    assert entry is not None
+    assert [s["full_name"] for s in entry["suggestions"]] == ["foo/unique"]
 
 
 def test_build_description_queries_pairs_keywords():

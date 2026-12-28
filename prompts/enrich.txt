@@ -5,6 +5,7 @@ Given a repository with the following metadata:
 - description: {description}
 - language: {language}
 - topics: {topics}
+- readme excerpt: {readme_excerpt}
 
 Respond ONLY with a valid JSON object (no markdown fences, no explanation) containing exactly these fields:
 - "llm_category": one value from this taxonomy: {taxonomy}

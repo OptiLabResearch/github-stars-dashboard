@@ -1,72 +1,84 @@
 # GitHub Stars Dashboard
 
-A personal dashboard for browsing and understanding the public repositories starred by [OptiLabResearch](https://github.com/OptiLabResearch).
+A clean, plain-English personal dashboard for browsing and organizing the public repositories starred by [OptiLabResearch](https://github.com/OptiLabResearch).
 
 **Live dashboard:** <https://optilabresearch.github.io/github-stars-dashboard/>
 
-This project adapts [Starboard](https://github.com/nsalvacao/starboard), an MIT-licensed dashboard and data pipeline. It keeps Starboard's searchable React interface, summaries, categories, health indicators, comparisons, analytics, and GitHub Pages deployment, then adds a reviewed GitHub List export and a local sync command.
+Adapted from [Starboard](https://github.com/nsalvacao/starboard) (MIT). Designed for non-developers: projects are organized by **what they do** (everyday categories & plain-English summaries) rather than programming language or raw GitHub topics.
 
 ## Features
 
-- Search repositories by name, description, topic, or summary.
-- Filter and sort by category, language, topics, popularity, and activity.
-- Read short project summaries and see archive and activity signals.
-- Review suggested categories and choose which ones to export as a GitHub List plan.
-- Apply an approved plan locally through GitHub CLI. The website never receives a write token.
-- Refresh public stars daily with GitHub Actions and publish through GitHub Pages.
+- **Search & filter** by name, description, summary, everyday category, or your personal notes.
+- **Everyday categories:** `AI Assistants`, `Desktop Apps`, `Phone Apps`, `Privacy & Security`, `System Utilities`, `Self-Hosted`, `Web Tools`, `Data & Research`, `Media & Games`, `Guides & Resources`, and `Other`.
+- **Personal notes & category overrides:** Customize a repo's category or add a note directly in its detail modal (saved in your browser and respected in search, filters, exports, and GitHub List plans).
+- **Watch, Cleanup, Compare, Discover & Analytics tabs:** Spot recently starred active projects, find stale/archived repos, compare up to 6 projects side by side, discover similar unstarred projects (with hide/restore controls), and track growth trends and library health.
+- **Safe GitHub Lists planning:** Review and adjust category assignments in the browser, download an approved JSON plan, and apply (or restore) it locally with `gh auth`. The static website never holds a write token.
+- **Keyboard & mobile friendly:** Expandable mobile search bar, readable mobile card list, dark/light theme toggle, `/` to search, and `Ctrl/Cmd+K` command palette.
 
-## Data and privacy
+## Data and Privacy
 
-The refresh job reads the public stars for `GITHUB_USERNAME` and only stores entries whose repository visibility is explicitly `public`. Private and internal repository details are excluded before the canonical data file is written. The site publishes repository metadata and generated summaries; GitHub credentials are never included in the published site.
+- The refresh job reads public stars via `/users/{GITHUB_USERNAME}/starred` and keeps only repositories whose visibility is explicitly `public`.
+- `scripts/build_site.py` enforces a second privacy gate before publishing `site/public/data/stars.json`.
+- `scripts/discover_similar.py` filters out non-public sources and suggestions.
+- GitHub credentials are never included in the published site.
+- Enabling the optional `GH_MODELS_PAT` Actions secret (**Models: Read**) unlocks AI-generated plain-English summaries and categories; without it, the pipeline uses cleaned repository descriptions/README snippets and local category rules.
+- Repository content is treated as untrusted input in the enrichment prompt and safely escaped in the UI (no raw HTML injection; `https://`-only external links; spreadsheet formula neutralization in CSV exports).
 
-The GitHub Models enrichment step uses the optional `GH_MODELS_PAT` Actions secret. Without it, the dashboard still builds with repository descriptions, README excerpts, and local category suggestions. Add a fine-grained token with **Models: Read** permission under **Settings → Secrets and variables → Actions** to enable generated summaries and categories.
+## Automation
 
-Repository content is treated as untrusted input by the enrichment prompt. Review summaries before relying on them.
+- **Daily refresh** (`.github/workflows/refresh.yml`): Runs daily at 04:00 UTC, on code pushes (ignoring `**.md` and `LICENSE`), and manually via **Actions → Refresh GitHub Stars Dashboard**. Runs `pytest`, fetches public stars, enriches, updates rolling 365-day history, commits/pushes, then builds and deploys GitHub Pages.
+- **Weekly discovery** (`.github/workflows/discover.yml`): Runs Mondays at 05:00 UTC and manually via **Actions → Rebuild Discovery Suggestions**. Shares a concurrency group with `refresh.yml` to prevent race conditions.
 
-## GitHub setup
+## Local Development
 
-The repository is configured for Pages with **Settings → Pages → Build and deployment → GitHub Actions**. The daily refresh can also be started manually from **Actions → Refresh GitHub Stars Dashboard → Run workflow**.
-
-The workflow uses its repository-scoped `GITHUB_TOKEN` to read public GitHub data and update this repository's generated data. It does not need a personal GitHub token. `GH_MODELS_PAT` is optional and is only used for model enrichment.
-
-## Local development
-
-Requirements: Python 3.11+, Node.js 20+, and an authenticated GitHub CLI session.
+Requirements: Python 3.11+, Node.js 20+, and (for fetching/syncing) an authenticated GitHub CLI session.
 
 ```bash
+# Python pipeline & tests
 pip install -r requirements.txt
+pytest -q
+
 export GITHUB_TOKEN="$(gh auth token)"
 export GITHUB_USERNAME=OptiLabResearch
 python scripts/fetch_stars.py
 python scripts/enrich_stars.py
 python scripts/build_history.py
 python scripts/build_site.py
+python scripts/discover_similar.py
 
+# Frontend
 cd site
 npm ci
-npm run dev
+npm run dev          # dev server
+npm run test:run     # unit tests
+npm run lint         # ESLint
+npm run build        # type-check + production bundle for /github-stars-dashboard/
 ```
 
-For a production build, use `npm run build`. Vite is configured for the Pages path `/github-stars-dashboard/`.
+## Sync Approved Categories to GitHub Lists
 
-## Sync approved categories to GitHub Lists
+1. In the dashboard, click **Review list plan**, adjust categories or uncheck items, and download `github-stars-lists-plan.json`.
+2. Preview locally (no changes made):
+   ```bash
+   python scripts/sync_github_lists.py --plan /path/to/github-stars-lists-plan.json
+   ```
+3. Apply (backs up current memberships to ignored `list-sync-backups/` with `0o600` permissions, preserves existing lists, creates missing public lists up to GitHub's 32-list / 32-char limits, and verifies the result):
+   ```bash
+   python scripts/sync_github_lists.py --plan /path/to/github-stars-lists-plan.json --apply
+   ```
+4. Revert from a backup if needed:
+   ```bash
+   python scripts/sync_github_lists.py --restore list-sync-backups/<file>.json --apply
+   ```
 
-In the dashboard, choose **Review list plan**, adjust or deselect assignments, then download the approved JSON plan. From this repository's directory, preview it first:
+If GitHub reports a missing scope, run `gh auth refresh --hostname github.com --scopes user` and retry the preview.
 
-```bash
-python scripts/sync_github_lists.py --plan /path/to/github-stars-lists-plan.json
-```
+## Documentation
 
-After reviewing the preview, add `--apply` to create missing public lists and assign the selected public repositories:
+- [AGENTS.md](AGENTS.md) — Architecture, commands, and invariants for AI agents and contributors.
+- [CHANGELOG.md](CHANGELOG.md) — Summary of changes and fixes.
+- [ROADMAP.md](ROADMAP.md) — Planned improvements and next steps.
 
-```bash
-python scripts/sync_github_lists.py --plan /path/to/github-stars-lists-plan.json --apply
-```
+## Upstream and License
 
-The command uses the existing `gh auth` session. It checks that the plan is for the authenticated account, checks every repository is currently starred and public, backs up current list memberships locally, preserves existing memberships, and verifies the result. It never stars or unstars repositories and never deletes lists. Backups are stored under the ignored `list-sync-backups/` directory.
-
-If GitHub reports that the CLI token lacks the required scope, refresh it with `gh auth refresh --hostname github.com --scopes user`, then rerun the preview.
-
-## Upstream and license
-
-This repository is adapted from [nsalvacao/starboard](https://github.com/nsalvacao/starboard). The upstream MIT license is retained in [LICENSE](LICENSE).
+Adapted from [nsalvacao/starboard](https://github.com/nsalvacao/starboard). The upstream MIT license is retained in [LICENSE](LICENSE).

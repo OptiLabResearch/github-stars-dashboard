@@ -47,14 +47,14 @@ describe('ListSyncPlanButton', () => {
     const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
     Object.defineProperty(URL, 'createObjectURL', { configurable: true, value: createObjectURL });
     Object.defineProperty(URL, 'revokeObjectURL', { configurable: true, value: vi.fn() });
-    const repos = [makeRepo('org/first', 'CLI/Tooling'), makeRepo('org/second', 'AI/ML')];
+    const repos = [makeRepo('org/first', 'System Utilities'), makeRepo('org/second', 'AI Assistants')];
 
     render(<ListSyncPlanButton repos={repos} />);
     await user.click(screen.getByRole('button', { name: /review list plan/i }));
 
     const dialog = screen.getByRole('dialog');
     await user.click(within(dialog).getByRole('checkbox', { name: /approve org\/first/i }));
-    await user.selectOptions(within(dialog).getByRole('combobox', { name: /github list for org\/second/i }), 'CLI/Tooling');
+    await user.selectOptions(within(dialog).getByRole('combobox', { name: /github list for org\/second/i }), 'System Utilities');
     await user.click(within(dialog).getByRole('button', { name: /download approved plan/i }));
 
     expect(createObjectURL).toHaveBeenCalledOnce();
@@ -62,7 +62,7 @@ describe('ListSyncPlanButton', () => {
     expect(JSON.parse(await downloadedBlob!.text())).toMatchObject({
       version: 1,
       username: 'OptiLabResearch',
-      assignments: [{ repository: 'org/second', list: 'CLI/Tooling' }],
+      assignments: [{ repository: 'org/second', list: 'System Utilities' }],
     });
     expect(click).toHaveBeenCalledOnce();
     click.mockRestore();
