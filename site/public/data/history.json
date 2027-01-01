@@ -13108,5 +13108,1110 @@
         "forks_count": 3920
       }
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "repos": [
+      {
+        "full_name": "0x4m4/hexstrike-ai",
+        "stargazers_count": 17604,
+        "forks_count": 3580
+      },
+      {
+        "full_name": "ActivityWatch/activitywatch",
+        "stargazers_count": 20319,
+        "forks_count": 1143
+      },
+      {
+        "full_name": "ActivityWatch/aw-watcher-web",
+        "stargazers_count": 590,
+        "forks_count": 111
+      },
+      {
+        "full_name": "Alex313031/thorium",
+        "stargazers_count": 7742,
+        "forks_count": 315
+      },
+      {
+        "full_name": "Alishahryar1/free-claude-code",
+        "stargazers_count": 83167,
+        "forks_count": 12863
+      },
+      {
+        "full_name": "AprilNEA/OpenLogi",
+        "stargazers_count": 28232,
+        "forks_count": 1176
+      },
+      {
+        "full_name": "AutoDarkMode/Windows-Auto-Night-Mode",
+        "stargazers_count": 9990,
+        "forks_count": 313
+      },
+      {
+        "full_name": "BartoszCichecki/LenovoLegionToolkit",
+        "stargazers_count": 7496,
+        "forks_count": 404
+      },
+      {
+        "full_name": "BerriAI/litellm",
+        "stargazers_count": 66498,
+        "forks_count": 14614
+      },
+      {
+        "full_name": "Bill-Stewart/SyncthingWindowsSetup",
+        "stargazers_count": 4868,
+        "forks_count": 229
+      },
+      {
+        "full_name": "ChaoticSi1ence/SlimBrave-Neo",
+        "stargazers_count": 917,
+        "forks_count": 25
+      },
+      {
+        "full_name": "ChrisTitusTech/winutil",
+        "stargazers_count": 69470,
+        "forks_count": 4031
+      },
+      {
+        "full_name": "ClearURLs/Addon",
+        "stargazers_count": 5195,
+        "forks_count": 159
+      },
+      {
+        "full_name": "Companion-Inc/feynman",
+        "stargazers_count": 11152,
+        "forks_count": 1171
+      },
+      {
+        "full_name": "DIYgod/RSSHub",
+        "stargazers_count": 47905,
+        "forks_count": 10335
+      },
+      {
+        "full_name": "DeedleFake/trayscale",
+        "stargazers_count": 1118,
+        "forks_count": 50
+      },
+      {
+        "full_name": "DevEmperor/DictateKeyboard",
+        "stargazers_count": 380,
+        "forks_count": 157
+      },
+      {
+        "full_name": "DietrichGebert/ponytail",
+        "stargazers_count": 223491,
+        "forks_count": 13360
+      },
+      {
+        "full_name": "DnsChanger/dnsChanger-desktop",
+        "stargazers_count": 1403,
+        "forks_count": 119
+      },
+      {
+        "full_name": "Droid-ify/client",
+        "stargazers_count": 8006,
+        "forks_count": 252
+      },
+      {
+        "full_name": "DryKillLogic/stremio-account-bootstrapper",
+        "stargazers_count": 294,
+        "forks_count": 28
+      },
+      {
+        "full_name": "DuarteSantos8/openGym",
+        "stargazers_count": 28418,
+        "forks_count": 3942
+      },
+      {
+        "full_name": "DuarteSantos8/openNutrition",
+        "stargazers_count": 422,
+        "forks_count": 72
+      },
+      {
+        "full_name": "ErrorFlynn/ytdlp-interface",
+        "stargazers_count": 3544,
+        "forks_count": 187
+      },
+      {
+        "full_name": "FlareSolverr/FlareSolverr",
+        "stargazers_count": 16662,
+        "forks_count": 1347
+      },
+      {
+        "full_name": "Genymobile/scrcpy",
+        "stargazers_count": 159882,
+        "forks_count": 14624
+      },
+      {
+        "full_name": "Glorktelligence/Claude-AI-Export-Renderer",
+        "stargazers_count": 22,
+        "forks_count": 3
+      },
+      {
+        "full_name": "HKUDS/Vibe-Trading",
+        "stargazers_count": 45110,
+        "forks_count": 7022
+      },
+      {
+        "full_name": "JanDeDobbeleer/oh-my-posh",
+        "stargazers_count": 23940,
+        "forks_count": 2825
+      },
+      {
+        "full_name": "Jeysef/KDE-Windows-Modern",
+        "stargazers_count": 131,
+        "forks_count": 19
+      },
+      {
+        "full_name": "Jon-Becker/prediction-market-analysis",
+        "stargazers_count": 4028,
+        "forks_count": 554
+      },
+      {
+        "full_name": "JuhLabs/juhradial-mx",
+        "stargazers_count": 189,
+        "forks_count": 21
+      },
+      {
+        "full_name": "Lanshuns/Qwacky",
+        "stargazers_count": 233,
+        "forks_count": 13
+      },
+      {
+        "full_name": "LenovoLegionToolkit-Team/LenovoLegionToolkit",
+        "stargazers_count": 2983,
+        "forks_count": 141
+      },
+      {
+        "full_name": "Loongphy/codex-auth",
+        "stargazers_count": 2966,
+        "forks_count": 171
+      },
+      {
+        "full_name": "Loongphy/codext",
+        "stargazers_count": 174,
+        "forks_count": 18
+      },
+      {
+        "full_name": "MBombeck/HealthLog",
+        "stargazers_count": 455,
+        "forks_count": 59
+      },
+      {
+        "full_name": "MM2-0/Kvaesitso",
+        "stargazers_count": 5590,
+        "forks_count": 356
+      },
+      {
+        "full_name": "Manho/Panelize",
+        "stargazers_count": 103,
+        "forks_count": 35
+      },
+      {
+        "full_name": "MetrolistGroup/Metrolist",
+        "stargazers_count": 17012,
+        "forks_count": 1829
+      },
+      {
+        "full_name": "NeoApplications/Neo-Store",
+        "stargazers_count": 5950,
+        "forks_count": 203
+      },
+      {
+        "full_name": "NevaMind-AI/memUBot",
+        "stargazers_count": 469,
+        "forks_count": 54
+      },
+      {
+        "full_name": "NoFxAiOS/nofx",
+        "stargazers_count": 13508,
+        "forks_count": 3119
+      },
+      {
+        "full_name": "NousResearch/hermes-agent",
+        "stargazers_count": 278665,
+        "forks_count": 64080
+      },
+      {
+        "full_name": "NuvioMedia/NuvioDesktop",
+        "stargazers_count": 2470,
+        "forks_count": 525
+      },
+      {
+        "full_name": "OpenByteInc/QuantDinger",
+        "stargazers_count": 14786,
+        "forks_count": 2996
+      },
+      {
+        "full_name": "OpenRouterTeam/skills",
+        "stargazers_count": 358,
+        "forks_count": 79
+      },
+      {
+        "full_name": "OpenTodoApp/OpenTodo",
+        "stargazers_count": 2251,
+        "forks_count": 225
+      },
+      {
+        "full_name": "Past-da-king/rmblr",
+        "stargazers_count": 25,
+        "forks_count": 1
+      },
+      {
+        "full_name": "PintaProject/Pinta",
+        "stargazers_count": 4221,
+        "forks_count": 426
+      },
+      {
+        "full_name": "RSSNext/Folo",
+        "stargazers_count": 39602,
+        "forks_count": 2182
+      },
+      {
+        "full_name": "Raival-e/Prism-File-Explorer",
+        "stargazers_count": 1396,
+        "forks_count": 91
+      },
+      {
+        "full_name": "Raphire/Win11Debloat",
+        "stargazers_count": 68002,
+        "forks_count": 3035
+      },
+      {
+        "full_name": "Shubhamsaboo/awesome-llm-apps",
+        "stargazers_count": 150213,
+        "forks_count": 22226
+      },
+      {
+        "full_name": "SpotX-Official/SpotX",
+        "stargazers_count": 24174,
+        "forks_count": 1203
+      },
+      {
+        "full_name": "SpotX-Official/SpotX-Bash",
+        "stargazers_count": 6838,
+        "forks_count": 245
+      },
+      {
+        "full_name": "StockSharp/StockSharp",
+        "stargazers_count": 11342,
+        "forks_count": 2350
+      },
+      {
+        "full_name": "TELLYHUBCLOUD/qBittorrent-Search-Plugins",
+        "stargazers_count": 4,
+        "forks_count": 1
+      },
+      {
+        "full_name": "Taiizor/Sucrose",
+        "stargazers_count": 1692,
+        "forks_count": 79
+      },
+      {
+        "full_name": "TauricResearch/TradingAgents",
+        "stargazers_count": 128152,
+        "forks_count": 24352
+      },
+      {
+        "full_name": "TeamAmaze/AmazeFileManager",
+        "stargazers_count": 6549,
+        "forks_count": 1738
+      },
+      {
+        "full_name": "The-Vibe-Company/quivr",
+        "stargazers_count": 39733,
+        "forks_count": 3714
+      },
+      {
+        "full_name": "TheAlexDev23/power-options",
+        "stargazers_count": 381,
+        "forks_count": 4
+      },
+      {
+        "full_name": "ThePhaseless/Byparr",
+        "stargazers_count": 2281,
+        "forks_count": 129
+      },
+      {
+        "full_name": "TomaszBojanowski/openExpress",
+        "stargazers_count": 64,
+        "forks_count": 7
+      },
+      {
+        "full_name": "Twigpine/openclaude",
+        "stargazers_count": 34901,
+        "forks_count": 9124
+      },
+      {
+        "full_name": "VoltAgent/awesome-claude-code-subagents",
+        "stargazers_count": 27637,
+        "forks_count": 3176
+      },
+      {
+        "full_name": "YerongAI/Office-Tool",
+        "stargazers_count": 15057,
+        "forks_count": 1110
+      },
+      {
+        "full_name": "YishenTu/claudian",
+        "stargazers_count": 16456,
+        "forks_count": 1152
+      },
+      {
+        "full_name": "aandrew-me/ytDownloader",
+        "stargazers_count": 10954,
+        "forks_count": 965
+      },
+      {
+        "full_name": "agalwood/Motrix",
+        "stargazers_count": 60350,
+        "forks_count": 5271
+      },
+      {
+        "full_name": "amir1376/ab-download-manager",
+        "stargazers_count": 20180,
+        "forks_count": 1077
+      },
+      {
+        "full_name": "anilbeesetti/nextplayer",
+        "stargazers_count": 5122,
+        "forks_count": 462
+      },
+      {
+        "full_name": "anomalyco/models.dev",
+        "stargazers_count": 8242,
+        "forks_count": 2561
+      },
+      {
+        "full_name": "ansible/awx",
+        "stargazers_count": 15702,
+        "forks_count": 3702
+      },
+      {
+        "full_name": "anthropics/skills",
+        "stargazers_count": 214163,
+        "forks_count": 25000
+      },
+      {
+        "full_name": "arpanghosh8453/garmin-grafana",
+        "stargazers_count": 3596,
+        "forks_count": 252
+      },
+      {
+        "full_name": "assafelovic/gpt-researcher",
+        "stargazers_count": 31433,
+        "forks_count": 4429
+      },
+      {
+        "full_name": "astashov/liftosaur",
+        "stargazers_count": 828,
+        "forks_count": 146
+      },
+      {
+        "full_name": "atilaahmettaner/tradingmcp",
+        "stargazers_count": 5438,
+        "forks_count": 1047
+      },
+      {
+        "full_name": "aviaryan/SpeechTranscribeAndroid",
+        "stargazers_count": 10,
+        "forks_count": 0
+      },
+      {
+        "full_name": "awesome-selfhosted/awesome-selfhosted",
+        "stargazers_count": 352100,
+        "forks_count": 16339
+      },
+      {
+        "full_name": "axcore/tartube",
+        "stargazers_count": 3247,
+        "forks_count": 174
+      },
+      {
+        "full_name": "bassidus/protonpass-bitwarden-sync",
+        "stargazers_count": 3,
+        "forks_count": 0
+      },
+      {
+        "full_name": "beemdevelopment/Aegis",
+        "stargazers_count": 13992,
+        "forks_count": 663
+      },
+      {
+        "full_name": "bitwarden/clients",
+        "stargazers_count": 14592,
+        "forks_count": 2376
+      },
+      {
+        "full_name": "bleachbit/bleachbit",
+        "stargazers_count": 7958,
+        "forks_count": 500
+      },
+      {
+        "full_name": "block/buzz",
+        "stargazers_count": 38305,
+        "forks_count": 4983
+      },
+      {
+        "full_name": "bmad-code-org/BMAD-METHOD",
+        "stargazers_count": 57597,
+        "forks_count": 6312
+      },
+      {
+        "full_name": "bookorbit/bookorbit",
+        "stargazers_count": 9295,
+        "forks_count": 724
+      },
+      {
+        "full_name": "brahmkshatriya/echo",
+        "stargazers_count": 3692,
+        "forks_count": 272
+      },
+      {
+        "full_name": "brave/brave-browser",
+        "stargazers_count": 24678,
+        "forks_count": 3333
+      },
+      {
+        "full_name": "ccusage/ccusage",
+        "stargazers_count": 20125,
+        "forks_count": 1005
+      },
+      {
+        "full_name": "celenityy/nextdns-settings",
+        "stargazers_count": 61,
+        "forks_count": 0
+      },
+      {
+        "full_name": "cheaper-inference/OmniRoute",
+        "stargazers_count": 98593,
+        "forks_count": 15837
+      },
+      {
+        "full_name": "christian-fei/my-yt",
+        "stargazers_count": 1160,
+        "forks_count": 94
+      },
+      {
+        "full_name": "cjpais/Handy",
+        "stargazers_count": 44510,
+        "forks_count": 4358
+      },
+      {
+        "full_name": "cloudflare/moltworker",
+        "stargazers_count": 9929,
+        "forks_count": 1680
+      },
+      {
+        "full_name": "clsid2/mpc-hc",
+        "stargazers_count": 16572,
+        "forks_count": 706
+      },
+      {
+        "full_name": "codenamedevan/pinescriptv6",
+        "stargazers_count": 335,
+        "forks_count": 154
+      },
+      {
+        "full_name": "contains-studio/agents",
+        "stargazers_count": 12430,
+        "forks_count": 2462
+      },
+      {
+        "full_name": "crimera/piko",
+        "stargazers_count": 6539,
+        "forks_count": 340
+      },
+      {
+        "full_name": "d2phap/ImageGlass",
+        "stargazers_count": 15566,
+        "forks_count": 790
+      },
+      {
+        "full_name": "d4nj1/TLPUI",
+        "stargazers_count": 1372,
+        "forks_count": 85
+      },
+      {
+        "full_name": "datalab-to/marker",
+        "stargazers_count": 41387,
+        "forks_count": 3019
+      },
+      {
+        "full_name": "debpalash/VoiceStudio",
+        "stargazers_count": 139088,
+        "forks_count": 15606
+      },
+      {
+        "full_name": "digimezzo/dopamine",
+        "stargazers_count": 2509,
+        "forks_count": 173
+      },
+      {
+        "full_name": "driftywinds/mixplorer-releases",
+        "stargazers_count": 531,
+        "forks_count": 8
+      },
+      {
+        "full_name": "dundee/gdu",
+        "stargazers_count": 6316,
+        "forks_count": 304
+      },
+      {
+        "full_name": "dunderrrrrr/blocket_api",
+        "stargazers_count": 51,
+        "forks_count": 10
+      },
+      {
+        "full_name": "earendil-works/pi",
+        "stargazers_count": 130996,
+        "forks_count": 17084
+      },
+      {
+        "full_name": "eliasfloreteng/bitwarden_find_duplicates",
+        "stargazers_count": 86,
+        "forks_count": 14
+      },
+      {
+        "full_name": "ente/ente",
+        "stargazers_count": 31521,
+        "forks_count": 2054
+      },
+      {
+        "full_name": "evan-kolberg/prediction-market-backtesting",
+        "stargazers_count": 1337,
+        "forks_count": 214
+      },
+      {
+        "full_name": "every-app/open-seo",
+        "stargazers_count": 31888,
+        "forks_count": 4686
+      },
+      {
+        "full_name": "eythaann/Seelen-UI",
+        "stargazers_count": 19411,
+        "forks_count": 752
+      },
+      {
+        "full_name": "fenrus75/powertop",
+        "stargazers_count": 1371,
+        "forks_count": 145
+      },
+      {
+        "full_name": "firecrawl/firecrawl",
+        "stargazers_count": 227796,
+        "forks_count": 11888
+      },
+      {
+        "full_name": "floccusaddon/floccus",
+        "stargazers_count": 8884,
+        "forks_count": 361
+      },
+      {
+        "full_name": "germondai/trawl",
+        "stargazers_count": 1475,
+        "forks_count": 98
+      },
+      {
+        "full_name": "getarcaneapp/arcane",
+        "stargazers_count": 11390,
+        "forks_count": 518
+      },
+      {
+        "full_name": "ggml-org/llama.cpp",
+        "stargazers_count": 141505,
+        "forks_count": 28256
+      },
+      {
+        "full_name": "glanceapp/community-widgets",
+        "stargazers_count": 937,
+        "forks_count": 227
+      },
+      {
+        "full_name": "gokadzev/Musify",
+        "stargazers_count": 4643,
+        "forks_count": 466
+      },
+      {
+        "full_name": "google-research/timesfm",
+        "stargazers_count": 36784,
+        "forks_count": 3663
+      },
+      {
+        "full_name": "gtsteffaniak/filebrowser",
+        "stargazers_count": 9815,
+        "forks_count": 654
+      },
+      {
+        "full_name": "hagezi/dns-blocklists",
+        "stargazers_count": 30365,
+        "forks_count": 915
+      },
+      {
+        "full_name": "hindsightai/hindsight",
+        "stargazers_count": 78624,
+        "forks_count": 9523
+      },
+      {
+        "full_name": "hovancik/stretchly",
+        "stargazers_count": 6731,
+        "forks_count": 607
+      },
+      {
+        "full_name": "iwsen/arbetsformedlingen-mcp",
+        "stargazers_count": 1,
+        "forks_count": 0
+      },
+      {
+        "full_name": "jo-inc/camofox-browser",
+        "stargazers_count": 12916,
+        "forks_count": 1320
+      },
+      {
+        "full_name": "jozef-barton/the-kitchen",
+        "stargazers_count": 57,
+        "forks_count": 3
+      },
+      {
+        "full_name": "junhoyeo/tokscale",
+        "stargazers_count": 6148,
+        "forks_count": 506
+      },
+      {
+        "full_name": "jurplel/qView",
+        "stargazers_count": 3871,
+        "forks_count": 242
+      },
+      {
+        "full_name": "karakeep-app/karakeep",
+        "stargazers_count": 31643,
+        "forks_count": 1784
+      },
+      {
+        "full_name": "kardolus/chatgpt-cli",
+        "stargazers_count": 979,
+        "forks_count": 73
+      },
+      {
+        "full_name": "kil0bit-kb/kil0bit-system-monitor",
+        "stargazers_count": 274,
+        "forks_count": 19
+      },
+      {
+        "full_name": "koala73/worldmonitor",
+        "stargazers_count": 96708,
+        "forks_count": 14824
+      },
+      {
+        "full_name": "lbjlaq/Antigravity-Manager",
+        "stargazers_count": 35974,
+        "forks_count": 3727
+      },
+      {
+        "full_name": "leekleak/traffic-light",
+        "stargazers_count": 1009,
+        "forks_count": 46
+      },
+      {
+        "full_name": "lfnovo/open-notebook",
+        "stargazers_count": 43492,
+        "forks_count": 5039
+      },
+      {
+        "full_name": "lidge-jun/opencodex",
+        "stargazers_count": 19266,
+        "forks_count": 1599
+      },
+      {
+        "full_name": "linkwarden/linkwarden",
+        "stargazers_count": 20911,
+        "forks_count": 940
+      },
+      {
+        "full_name": "linshenkx/prompt-optimizer",
+        "stargazers_count": 44358,
+        "forks_count": 4956
+      },
+      {
+        "full_name": "linx-systems/clamui",
+        "stargazers_count": 434,
+        "forks_count": 31
+      },
+      {
+        "full_name": "ljbotero/Bitwarden-Vault-Cleaner",
+        "stargazers_count": 46,
+        "forks_count": 9
+      },
+      {
+        "full_name": "lollipopkit/ServerBox",
+        "stargazers_count": 9522,
+        "forks_count": 636
+      },
+      {
+        "full_name": "lout33/symbiotic-ai",
+        "stargazers_count": 738,
+        "forks_count": 71
+      },
+      {
+        "full_name": "massgravel/Microsoft-Activation-Scripts",
+        "stargazers_count": 205371,
+        "forks_count": 19181
+      },
+      {
+        "full_name": "maxrave-dev/SimpMusic",
+        "stargazers_count": 15418,
+        "forks_count": 932
+      },
+      {
+        "full_name": "memstechtips/UnattendedWinstall",
+        "stargazers_count": 6038,
+        "forks_count": 550
+      },
+      {
+        "full_name": "memstechtips/Winhance",
+        "stargazers_count": 16109,
+        "forks_count": 743
+      },
+      {
+        "full_name": "microsoft/AI-For-Beginners",
+        "stargazers_count": 72379,
+        "forks_count": 14209
+      },
+      {
+        "full_name": "mksglu/context-mode",
+        "stargazers_count": 45510,
+        "forks_count": 2995
+      },
+      {
+        "full_name": "mohabdelkarim/free-model-pulse",
+        "stargazers_count": 1,
+        "forks_count": 0
+      },
+      {
+        "full_name": "mpvnet-player/mpv.net",
+        "stargazers_count": 5684,
+        "forks_count": 234
+      },
+      {
+        "full_name": "mrojas-mx/pine-script-v6-kb",
+        "stargazers_count": 4,
+        "forks_count": 0
+      },
+      {
+        "full_name": "nejib1/Free-LLM",
+        "stargazers_count": 1527,
+        "forks_count": 224
+      },
+      {
+        "full_name": "nesquena/hermes-webui",
+        "stargazers_count": 19947,
+        "forks_count": 2905
+      },
+      {
+        "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "stargazers_count": 177652,
+        "forks_count": 18335
+      },
+      {
+        "full_name": "ngosang/trackerslist",
+        "stargazers_count": 56175,
+        "forks_count": 6538
+      },
+      {
+        "full_name": "open-free-llm-api/awesome-freellm-apis",
+        "stargazers_count": 7175,
+        "forks_count": 1140
+      },
+      {
+        "full_name": "open-webui/open-webui",
+        "stargazers_count": 162644,
+        "forks_count": 23556
+      },
+      {
+        "full_name": "openai/skills",
+        "stargazers_count": 30949,
+        "forks_count": 2239
+      },
+      {
+        "full_name": "openclaw/openclaw",
+        "stargazers_count": 397241,
+        "forks_count": 83359
+      },
+      {
+        "full_name": "openwrt/openwrt",
+        "stargazers_count": 30003,
+        "forks_count": 13882
+      },
+      {
+        "full_name": "pbakaus/impeccable",
+        "stargazers_count": 134871,
+        "forks_count": 8269
+      },
+      {
+        "full_name": "pear-devs/pear-desktop",
+        "stargazers_count": 34317,
+        "forks_count": 2109
+      },
+      {
+        "full_name": "peazip/PeaZip",
+        "stargazers_count": 8403,
+        "forks_count": 439
+      },
+      {
+        "full_name": "peteonrails/voxtype",
+        "stargazers_count": 1958,
+        "forks_count": 263
+      },
+      {
+        "full_name": "pingdotgg/t3code",
+        "stargazers_count": 119927,
+        "forks_count": 19465
+      },
+      {
+        "full_name": "plastic-labs/honcho",
+        "stargazers_count": 8664,
+        "forks_count": 1038
+      },
+      {
+        "full_name": "pmxt-dev/pmxt",
+        "stargazers_count": 2256,
+        "forks_count": 288
+      },
+      {
+        "full_name": "public-apis/public-apis",
+        "stargazers_count": 507723,
+        "forks_count": 58156
+      },
+      {
+        "full_name": "punassuming/gpt-boost",
+        "stargazers_count": 7,
+        "forks_count": 1
+      },
+      {
+        "full_name": "qarmin/czkawka",
+        "stargazers_count": 36967,
+        "forks_count": 1352
+      },
+      {
+        "full_name": "qbittorrent/search-plugins",
+        "stargazers_count": 7372,
+        "forks_count": 635
+      },
+      {
+        "full_name": "quik-sms/quik",
+        "stargazers_count": 2999,
+        "forks_count": 215
+      },
+      {
+        "full_name": "ramensoftware/windhawk",
+        "stargazers_count": 10974,
+        "forks_count": 312
+      },
+      {
+        "full_name": "researchxxl/syncthing-android",
+        "stargazers_count": 3795,
+        "forks_count": 164
+      },
+      {
+        "full_name": "reyamira/models",
+        "stargazers_count": 528,
+        "forks_count": 22
+      },
+      {
+        "full_name": "rtk-ai/rtk",
+        "stargazers_count": 92050,
+        "forks_count": 5989
+      },
+      {
+        "full_name": "rustdesk/rustdesk",
+        "stargazers_count": 139030,
+        "forks_count": 22962
+      },
+      {
+        "full_name": "sam-ben77/book-haven",
+        "stargazers_count": 37,
+        "forks_count": 5
+      },
+      {
+        "full_name": "searxng/searxng",
+        "stargazers_count": 41028,
+        "forks_count": 3758
+      },
+      {
+        "full_name": "semaphoreui/semaphore",
+        "stargazers_count": 14673,
+        "forks_count": 1387
+      },
+      {
+        "full_name": "sgoley/sub-notes-public",
+        "stargazers_count": 3,
+        "forks_count": 0
+      },
+      {
+        "full_name": "shakaran/whatly",
+        "stargazers_count": 41,
+        "forks_count": 4
+      },
+      {
+        "full_name": "shundhammer/qdirstat",
+        "stargazers_count": 2706,
+        "forks_count": 174
+      },
+      {
+        "full_name": "siteboon/claudecodeui",
+        "stargazers_count": 15190,
+        "forks_count": 2269
+      },
+      {
+        "full_name": "soupslurpr/AppVerifier",
+        "stargazers_count": 1304,
+        "forks_count": 67
+      },
+      {
+        "full_name": "stablyai/orca",
+        "stargazers_count": 229081,
+        "forks_count": 15006
+      },
+      {
+        "full_name": "stefan-jansen/machine-learning-for-trading",
+        "stargazers_count": 22873,
+        "forks_count": 5937
+      },
+      {
+        "full_name": "strawberrymusicplayer/strawberry",
+        "stargazers_count": 4168,
+        "forks_count": 399
+      },
+      {
+        "full_name": "sumatrapdfreader/sumatrapdf",
+        "stargazers_count": 18421,
+        "forks_count": 2150
+      },
+      {
+        "full_name": "super-productivity/super-productivity",
+        "stargazers_count": 25090,
+        "forks_count": 2553
+      },
+      {
+        "full_name": "tashfeenahmed/freellmapi",
+        "stargazers_count": 71261,
+        "forks_count": 11127
+      },
+      {
+        "full_name": "the-momentum/open-wearables",
+        "stargazers_count": 2974,
+        "forks_count": 585
+      },
+      {
+        "full_name": "thtbee/nectarlink",
+        "stargazers_count": 11640,
+        "forks_count": 895
+      },
+      {
+        "full_name": "transmission/transmission",
+        "stargazers_count": 15653,
+        "forks_count": 1549
+      },
+      {
+        "full_name": "traycerai/traycer",
+        "stargazers_count": 1933,
+        "forks_count": 248
+      },
+      {
+        "full_name": "unclecode/crawl4ai",
+        "stargazers_count": 89665,
+        "forks_count": 9474
+      },
+      {
+        "full_name": "undergroundwires/privacy.sexy",
+        "stargazers_count": 6242,
+        "forks_count": 315
+      },
+      {
+        "full_name": "varietywalls/variety",
+        "stargazers_count": 1747,
+        "forks_count": 209
+      },
+      {
+        "full_name": "vercel-labs/web-interface-guidelines",
+        "stargazers_count": 1579,
+        "forks_count": 109
+      },
+      {
+        "full_name": "virgiliojr94/book-to-skill",
+        "stargazers_count": 41458,
+        "forks_count": 4460
+      },
+      {
+        "full_name": "walidboulanouar/freefall",
+        "stargazers_count": 48509,
+        "forks_count": 7889
+      },
+      {
+        "full_name": "winsiderss/systeminformer",
+        "stargazers_count": 16909,
+        "forks_count": 1859
+      },
+      {
+        "full_name": "wizdom13/WizeStream",
+        "stargazers_count": 572,
+        "forks_count": 22
+      },
+      {
+        "full_name": "woheller69/whoBIRD",
+        "stargazers_count": 962,
+        "forks_count": 50
+      },
+      {
+        "full_name": "wshobson/agents",
+        "stargazers_count": 44328,
+        "forks_count": 4701
+      },
+      {
+        "full_name": "wslyvh/paperweight",
+        "stargazers_count": 600,
+        "forks_count": 53
+      },
+      {
+        "full_name": "yokoffing/NextDNS-Config",
+        "stargazers_count": 3411,
+        "forks_count": 78
+      },
+      {
+        "full_name": "yokoffing/filterlists",
+        "stargazers_count": 3713,
+        "forks_count": 88
+      },
+      {
+        "full_name": "yorkeccak/finance",
+        "stargazers_count": 935,
+        "forks_count": 123
+      },
+      {
+        "full_name": "ytmdesktop/ytmdesktop",
+        "stargazers_count": 6908,
+        "forks_count": 668
+      },
+      {
+        "full_name": "zed-industries/zed",
+        "stargazers_count": 97992,
+        "forks_count": 12311
+      },
+      {
+        "full_name": "zghanw/aws-ai-business-strategist",
+        "stargazers_count": 54,
+        "forks_count": 7
+      },
+      {
+        "full_name": "zhanghai/MaterialFiles",
+        "stargazers_count": 9958,
+        "forks_count": 854
+      },
+      {
+        "full_name": "zhongyang219/TrafficMonitor",
+        "stargazers_count": 47545,
+        "forks_count": 3925
+      }
+    ]
   }
 ]
